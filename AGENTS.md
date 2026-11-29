@@ -5,7 +5,7 @@ These rules apply to every session, including after a compact or checkpoint. Bef
 ---
 
 <!-- BEGIN:AGENTS.shared -->
-<!-- source: @grasdouble/lufa_config_agents@1.1.7 — DO NOT EDIT this block manually, run `pnpm sync:agents` -->
+<!-- source: @grasdouble/lufa_config_agents@1.1.8 — DO NOT EDIT this block manually, run `pnpm sync:agents` -->
 
 # Shared Agent Rules — Grasdouble Ecosystem
 
@@ -74,6 +74,21 @@ Before implementing anything, evaluate the request critically:
 - ✅ "Splitting this into two components makes sense, but it will require changing the parent interface — is that acceptable?"
 - ❌ Silently implementing a pattern that conflicts with the existing codebase
 - ❌ Asking for validation on every trivial decision (adding a CSS class, fixing a typo)
+
+---
+
+## Git — No commits, no staging, no destructive operations
+
+Never create git commits and never stage files. Leave all git operations to the user. **This rule also applies to any sub-agent or background agent you launch — always instruct sub-agents explicitly to never run `git commit` or `git add`.**
+
+- ✅ `git diff`, `git status`, `git log`, `git stash`
+- ❌ `git add` — never; staging is the user's responsibility
+- ❌ `git commit` — never, even when asked to "save" or "apply" changes
+- ❌ Launching a sub-agent without explicitly telling it "never run git commit or git add"
+- ❌ `git rebase` — rewrites history
+- ❌ `git reset --hard` — destroys uncommitted work
+- ❌ `git push --force` / `git push --force-with-lease` — overwrites remote
+- ❌ `git clean -fd` — permanently deletes untracked files
 
 ---
 
@@ -276,6 +291,11 @@ When a change touches an `.mjs` Playwright spec under `packages/slm-container/__
 
 - ✅ From the repository root: `rtk pnpm exec eslint --max-warnings 0 packages/slm-container/__tests__/bootstrap.browser.spec.mjs`
 - ❌ Treating a passing Playwright run or `pnpm lint` in the container as proof that the spec passes pre-commit lint.
+
+Before reporting `Check-lint` as covered by local validation, run `rtk pnpm sync:agents` from the root and include any generated `AGENTS.md` update. The CI job checks shared agent rules independently of ESLint, TypeScript, and Prettier.
+
+- ✅ Run `rtk pnpm sync:agents` alongside the relevant quality commands.
+- ❌ Treat passing `rtk pnpm all:lint` as proof that `Check-lint` will pass.
 
 **On failure:** Stop. Fix the error. Re-run the failing command. Do not stage with `git add` or report to the user until the relevant commands pass. Never edit generated files (`dist/`, `node_modules/`, `.pnpm-store/`, `*.map`, `*.d.ts` in build output) to work around a failure.
 
