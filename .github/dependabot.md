@@ -88,6 +88,31 @@ gh pr merge <pr-number> --squash --auto
 - Consider creating a separate branch for testing
 - Update code if breaking changes are present
 
+### Central approval and automatic merge
+
+[Lufa-CICD](https://github.com/grasdouble/Lufa-CICD/actions/workflows/dependabot-reviewer.yml)
+can approve same-repository Dependabot npm pull requests with stable patches
+or minors at `1.0.0` and above, or stable patches on `0.x`. Every update in a
+group must qualify. GitHub Actions updates and other out-of-policy updates
+require human review.
+
+GitHub must count the app's approval on the exact, up-to-date commit, and
+`Check-lint`, `Check-test`, and `validate-changesets` must pass on that commit.
+The shared merge workflow squashes the approved revision, then dispatches the
+existing Changesets release workflow. Production FTP deployments stay manual.
+
+After the reviewer registration and local workflows land, update the existing
+[main ruleset](rulesets/main.yml); GitHub does not apply the file automatically.
+
+```sh
+ruby -rjson -ryaml -e 'puts JSON.generate(YAML.safe_load(File.read(ARGV.fetch(0))))' .github/rulesets/main.yml \
+  | gh api --method PUT repos/grasdouble/sebastien-lemouillour.fr/rulesets/16681908 --input -
+```
+
+Keep using the existing Dependabot Changeset secret. Do not copy the reviewer
+app key or give the app a ruleset bypass. Disable `Global:Tools:Dependabot:merge`
+to pause automatic merging.
+
 ### Disabling Specific Updates
 
 If you need to prevent Dependabot from updating a specific dependency, add an `ignore` configuration:
