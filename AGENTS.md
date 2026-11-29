@@ -5,7 +5,7 @@ These rules apply to every session, including after a compact or checkpoint. Bef
 ---
 
 <!-- BEGIN:AGENTS.shared -->
-<!-- source: @grasdouble/lufa_config_agents@1.1.8 — DO NOT EDIT this block manually, run `pnpm sync:agents` -->
+<!-- source: @grasdouble/lufa_config_agents@1.1.9 — DO NOT EDIT this block manually, run `pnpm sync:agents` -->
 
 # Shared Agent Rules — Grasdouble Ecosystem
 
@@ -74,21 +74,6 @@ Before implementing anything, evaluate the request critically:
 - ✅ "Splitting this into two components makes sense, but it will require changing the parent interface — is that acceptable?"
 - ❌ Silently implementing a pattern that conflicts with the existing codebase
 - ❌ Asking for validation on every trivial decision (adding a CSS class, fixing a typo)
-
----
-
-## Git — No commits, no staging, no destructive operations
-
-Never create git commits and never stage files. Leave all git operations to the user. **This rule also applies to any sub-agent or background agent you launch — always instruct sub-agents explicitly to never run `git commit` or `git add`.**
-
-- ✅ `git diff`, `git status`, `git log`, `git stash`
-- ❌ `git add` — never; staging is the user's responsibility
-- ❌ `git commit` — never, even when asked to "save" or "apply" changes
-- ❌ Launching a sub-agent without explicitly telling it "never run git commit or git add"
-- ❌ `git rebase` — rewrites history
-- ❌ `git reset --hard` — destroys uncommitted work
-- ❌ `git push --force` / `git push --force-with-lease` — overwrites remote
-- ❌ `git clean -fd` — permanently deletes untracked files
 
 ---
 
