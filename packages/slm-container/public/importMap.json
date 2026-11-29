@@ -11,7 +11,7 @@
     "@grasdouble/slm_parcel_header-bar": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_header-bar@1.1.6",
     "@grasdouble/slm_parcel_landing-page": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_landing-page@1.2.17",
     "@grasdouble/slm_parcel_professional-experience": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_professional-experience@1.0.14",
-    "@grasdouble/lufa_design-system": "https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system@3.5.0",
-    "@grasdouble/lufa_design-system-themes/": "https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system-themes@1.1.11/"
+    "@grasdouble/lufa_design-system": "https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system@4.1.1",
+    "@grasdouble/lufa_design-system-themes/": "https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system-themes@1.1.12/"
   }
 }

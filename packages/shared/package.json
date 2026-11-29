@@ -26,20 +26,20 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.3.0",
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitest/coverage-v8": "^5.1.0",
-    "eslint": "^10.14.0",
+    "@types/react": "^19.3.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
     "happy-dom": "^21.0.4",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "19.3.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vitest": "^5.1.0"
+    "typescript-cli": "npm:typescript@^7.0.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "@grasdouble/lufa_design-system": "^3.4.0",
+    "@grasdouble/lufa_design-system": "^4.1.1",
     "react": "^19.0.0",
-    "react-i18next": "^17.0.8"
+    "react-i18next": "^18.0.3"
   }
 }

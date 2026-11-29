@@ -99,3 +99,19 @@ test('mounts the experience parcel on direct navigation', async ({ page }) => {
   await expect(page.locator('#lufa-container h1')).toBeVisible();
   await expect(page.locator('#startup-error')).toBeHidden();
 });
+
+test('switches languages across parcels and keeps the selection on navigation', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Compétences', exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Switch language to English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { name: 'Skills', exact: true })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Experience', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Professional Experience', exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Switch language to French' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.getByRole('heading', { name: 'Expérience professionnelle', exact: true })).toBeVisible();
+});

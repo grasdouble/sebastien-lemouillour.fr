@@ -5,7 +5,7 @@ These rules apply to every session, including after a compact or checkpoint. Bef
 ---
 
 <!-- BEGIN:AGENTS.shared -->
-<!-- source: @grasdouble/lufa_config_agents@1.1.7 — DO NOT EDIT this block manually, run `pnpm sync:agents` -->
+<!-- source: @grasdouble/lufa_config_agents@1.1.9 — DO NOT EDIT this block manually, run `pnpm sync:agents` -->
 
 # Shared Agent Rules — Grasdouble Ecosystem
 
@@ -276,6 +276,11 @@ When a change touches an `.mjs` Playwright spec under `packages/slm-container/__
 
 - ✅ From the repository root: `rtk pnpm exec eslint --max-warnings 0 packages/slm-container/__tests__/bootstrap.browser.spec.mjs`
 - ❌ Treating a passing Playwright run or `pnpm lint` in the container as proof that the spec passes pre-commit lint.
+
+Before reporting `Check-lint` as covered by local validation, run `rtk pnpm sync:agents` from the root and include any generated `AGENTS.md` update. The CI job checks shared agent rules independently of ESLint, TypeScript, and Prettier.
+
+- ✅ Run `rtk pnpm sync:agents` alongside the relevant quality commands.
+- ❌ Treat passing `rtk pnpm all:lint` as proof that `Check-lint` will pass.
 
 **On failure:** Stop. Fix the error. Re-run the failing command. Do not stage with `git add` or report to the user until the relevant commands pass. Never edit generated files (`dist/`, `node_modules/`, `.pnpm-store/`, `*.map`, `*.d.ts` in build output) to work around a failure.
 
