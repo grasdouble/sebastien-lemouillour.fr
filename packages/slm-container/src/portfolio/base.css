@@ -1,0 +1,96 @@
+:root[data-portfolio-style] {
+  --lufa-semantic-ui-background-page: var(--portfolio-bg);
+  --lufa-semantic-ui-background-surface-default: var(--portfolio-surface);
+  --lufa-semantic-ui-background-surface-raised: var(--portfolio-raised);
+  --lufa-semantic-ui-background-surface-active: var(--portfolio-raised);
+  --lufa-semantic-ui-text-primary: var(--portfolio-text);
+  --lufa-semantic-ui-text-secondary: var(--portfolio-muted);
+  --lufa-semantic-ui-text-tertiary: var(--portfolio-muted);
+  --lufa-semantic-ui-border-default: var(--portfolio-border);
+  --lufa-semantic-ui-border-strong: var(--portfolio-accent);
+  --lufa-semantic-ui-border-radius-default: var(--portfolio-radius);
+  --lufa-semantic-ui-border-radius-large: var(--portfolio-radius);
+  --lufa-core-typography-body-font-family: var(--portfolio-body-font);
+  --lufa-core-typography-heading-font-family: var(--portfolio-heading-font);
+  --lufa-component-button-type-solid-variant-primary-background-default: var(--portfolio-accent);
+  --lufa-component-button-type-solid-variant-primary-background-hover: color-mix(
+    in srgb,
+    var(--portfolio-accent),
+    var(--portfolio-text) 12%
+  );
+  --lufa-component-button-type-solid-variant-primary-background-active: var(
+    --lufa-component-button-type-solid-variant-primary-background-hover
+  );
+  --lufa-component-button-type-solid-variant-primary-text: var(--portfolio-on-accent);
+  --lufa-component-button-type-solid-variant-neutral-background-default: var(--portfolio-raised);
+  --lufa-component-button-type-solid-variant-neutral-background-hover: var(--portfolio-surface);
+  --lufa-component-button-type-solid-variant-neutral-background-active: var(--portfolio-surface);
+  --lufa-component-button-type-solid-variant-neutral-text: var(--portfolio-text);
+  --lufa-component-button-type-outline-background-default: transparent;
+  --lufa-component-button-type-outline-background-hover: var(--portfolio-surface);
+  --lufa-component-button-type-outline-border-default: var(--portfolio-muted);
+  --lufa-component-button-type-outline-border-hover: var(--portfolio-accent);
+  --lufa-component-button-type-outline-text-default: var(--portfolio-text);
+  --lufa-component-button-type-outline-text-hover: var(--portfolio-text);
+  --lufa-component-button-type-outline-variant-primary-background-active: var(--portfolio-surface);
+  --lufa-component-button-type-outline-variant-primary-border-active: var(--portfolio-accent);
+  --lufa-component-button-type-outline-variant-neutral-background-active: var(--portfolio-surface);
+  --lufa-component-button-type-outline-variant-neutral-border-active: var(--portfolio-accent);
+  --lufa-component-button-type-ghost-background-hover: var(--portfolio-surface);
+  --lufa-component-button-type-ghost-text-default: var(--portfolio-text);
+  --lufa-component-button-type-ghost-text-hover: var(--portfolio-text);
+}
+
+:root[data-portfolio-style] body {
+  font-family: var(--portfolio-body-font);
+}
+
+:root[data-portfolio-style] :is(#lufa-container, #lufa-header) :focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 3px;
+}
+
+:root[data-portfolio-style] :where(#lufa-home) :is(h1, h2, h3, h4, p) {
+  margin-block: 0;
+}
+
+.portfolio-footer {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+  padding-block: var(--lufa-semantic-ui-spacing-compact);
+  border-block-start: 1px solid var(--portfolio-border);
+}
+
+.portfolio-footer p {
+  margin: 0;
+}
+
+.portfolio-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lufa-semantic-ui-spacing-tight);
+  min-height: 2.75rem;
+  color: var(--portfolio-text);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.portfolio-footer a:hover {
+  color: var(--portfolio-accent);
+}
+
+@media (forced-colors: active) {
+  :root[data-portfolio-style] :is(#lufa-container, #lufa-header) :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-portfolio-style] :is(#lufa-container, #lufa-header) *,
+  :root[data-portfolio-style] :is(#lufa-container, #lufa-header) *::before,
+  :root[data-portfolio-style] :is(#lufa-container, #lufa-header) *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

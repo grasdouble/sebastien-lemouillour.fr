@@ -44,7 +44,6 @@
     ]
   },
   "dependencies": {
-    "@grasdouble/lufa_design-system-themes": "^1.1.12",
     "@grasdouble/slm_shared": "workspace:*",
     "import-map-overrides": "^6.1.0",
     "single-spa": "^6.0.3"

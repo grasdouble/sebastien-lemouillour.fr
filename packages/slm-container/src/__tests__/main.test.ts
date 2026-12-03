@@ -5,29 +5,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { showStartupError } from '../bootstrap';
 
 vi.mock('single-spa', () => ({ registerApplication: vi.fn(), start: vi.fn(), addErrorHandler: vi.fn() }));
-vi.mock('@grasdouble/slm_shared', () => ({ initializeGoogleAnalytics: vi.fn() }));
+vi.mock('@grasdouble/slm_shared', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  initializeGoogleAnalytics: vi.fn(),
+}));
 vi.mock('../bootstrap', () => ({ showStartupError: vi.fn() }));
 vi.mock('../i18n', () => ({}));
 vi.mock('import-map-overrides', () => ({}));
 
 describe('container registration', () => {
-  const getItem = vi.fn();
-  let onThemeChange: () => void;
   beforeEach(() => {
     vi.resetModules();
     vi.clearAllMocks();
-    vi.stubGlobal('localStorage', { getItem: getItem.mockReset().mockReturnValue(null) });
-    vi.stubGlobal(
-      'MutationObserver',
-      class {
-        constructor(callback: () => void) {
-          onThemeChange = callback;
-        }
-        observe = vi.fn();
-      }
-    );
   });
   afterEach(() => {
+    delete document.documentElement.dataset.portfolioStyle;
+    window.history.replaceState(null, '', '/');
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
   });
@@ -45,61 +38,49 @@ describe('container registration', () => {
       expect(typeof active(location('/'))).toBe('boolean');
       active(location('/not-found'));
     }
-    for (const pathname of ['/learn', '/learn/catalog/guide', '/ai/chat']) {
+    for (const pathname of [
+      '/learn',
+      '/learn/catalog/guide',
+      '/ai/chat',
+      '/experience',
+      '/experience/',
+      '/editorial',
+      '/graphic',
+    ]) {
       const active = registrations.filter((registration) =>
         (registration.activeWhen as (location: Location) => boolean)(location(pathname))
       );
       expect(active.map(({ name }) => name)).toEqual(['@grasdouble/slm_parcel_header-bar']);
     }
+    for (const [pathname, parcelName] of [
+      ['/', 'landing-page'],
+      ['/signal', 'signal'],
+      ['/signal/kitia', 'signal'],
+    ]) {
+      const active = registrations.filter((registration) =>
+        (registration.activeWhen as (location: Location) => boolean)(location(pathname))
+      );
+      expect(active.map(({ name }) => name)).toEqual([
+        '@grasdouble/slm_parcel_header-bar',
+        `@grasdouble/slm_parcel_${parcelName}`,
+      ]);
+    }
     const preview = registrations[0];
     expect((preview.activeWhen as (location: Location) => boolean)(location('/loader'))).toBe(true);
     expect(await (preview.app as () => Promise<unknown>)()).toBeTruthy();
-    const parcel = registrations[1];
+    const parcel = registrations.find(({ name }) => name === '@grasdouble/slm_parcel_landing-page');
+    expect(parcel).toBeTruthy();
     // The module specifier is deliberately unresolved by the Node test environment.
-    await (parcel.app as () => Promise<unknown>)().catch(() => undefined);
+    await (parcel!.app as () => Promise<unknown>)().catch(() => undefined);
     const handler = vi.mocked(addErrorHandler).mock.calls[0][0];
     handler(Object.assign(new Error('CDN unavailable'), { appOrParcelName: 'landing-page' }));
     expect(showStartupError).toHaveBeenCalledOnce();
   });
 
-  it('loads every supported theme and announces when styles are ready', async () => {
+  it('initializes the appearance from a directly opened child view', async () => {
+    window.history.replaceState(null, '', '/signal/kitia');
     await import('../main');
-    const ready = vi.fn();
-    document.addEventListener('lufa-theme-ready', ready);
-    for (const theme of [
-      'ocean',
-      'forest',
-      'matrix',
-      'cyberpunk',
-      'sunset',
-      'nordic',
-      'volcano',
-      'coffee',
-      'volt',
-      'steampunk',
-      'lufa',
-    ]) {
-      document.documentElement.setAttribute('data-theme', theme);
-      onThemeChange();
-      await vi.waitFor(() => expect(ready).toHaveBeenLastCalledWith(expect.objectContaining({ detail: { theme } })));
-    }
-    document.documentElement.removeAttribute('data-theme');
-    onThemeChange();
-    document.removeEventListener('lufa-theme-ready', ready);
-  });
 
-  it('uses the stored theme in production', async () => {
-    vi.stubEnv('DEV', false);
-    getItem.mockReturnValue('lufa');
-    await import('../main');
-    expect(start).toHaveBeenCalledOnce();
-  });
-
-  it('starts with the default theme when storage is unavailable', async () => {
-    getItem.mockImplementation(() => {
-      throw new Error('Denied');
-    });
-    await import('../main');
-    expect(start).toHaveBeenCalledOnce();
+    expect(document.documentElement.dataset.portfolioStyle).toBe('signal');
   });
 });

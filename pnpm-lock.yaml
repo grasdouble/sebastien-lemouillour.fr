@@ -418,7 +418,7 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.2)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.0(@types/node@26.6.2)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
 
-  packages/parcels/professional-experience:
+  packages/parcels/signal:
     dependencies:
       '@grasdouble/slm_shared':
         specifier: workspace:*
@@ -433,24 +433,12 @@ importers:
       '@grasdouble/lufa_config_tsconfig':
         specifier: ^0.1.6
         version: 0.1.6
-      '@grasdouble/lufa_config_vitest':
-        specifier: ^2.0.4
-        version: 2.0.4(vitest@5.1.2)
       '@grasdouble/lufa_design-system':
         specifier: ^4.1.1
         version: 4.1.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@grasdouble/slm_plugin_vite_sitemap-generator':
-        specifier: workspace:*
-        version: link:../../plugins/vite/sitemap-generator
       '@ianvs/prettier-plugin-sort-imports':
         specifier: ^4.7.1
         version: 4.7.1(prettier@3.10.1)(supports-color@8.1.1)
-      '@testing-library/dom':
-        specifier: ^10.4.2
-        version: 10.4.2
-      '@testing-library/react':
-        specifier: ^16.3.3
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -460,9 +448,6 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.0
         version: 6.3.0(vite@8.4.0(@types/node@26.6.2)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
-      '@vitest/coverage-v8':
-        specifier: ^5.1.2
-        version: 5.1.2(vitest@5.1.2)
       eslint:
         specifier: ^10.16.0
         version: 10.16.0(supports-color@8.1.1)
@@ -475,9 +460,6 @@ importers:
       eslint-plugin-react-refresh:
         specifier: ^0.5.8
         version: 0.5.8(eslint@10.16.0(supports-color@8.1.1))
-      happy-dom:
-        specifier: ^21.0.4
-        version: 21.0.4
       i18next:
         specifier: ^27.2.10
         version: 27.2.10(@typescript/typescript6@6.0.2)
@@ -520,9 +502,6 @@ importers:
       vite-plugin-externalize-deps:
         specifier: ^0.10.0
         version: 0.10.0(vite@8.4.0(@types/node@26.6.2)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.2)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.0(@types/node@26.6.2)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
 
   packages/plugins/vite/import-map-injector:
     devDependencies:
@@ -683,6 +662,9 @@ importers:
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -692,6 +674,12 @@ importers:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+      i18next:
+        specifier: ^27.2.10
+        version: 27.2.10(@typescript/typescript6@6.0.2)
+      i18next-browser-languagedetector:
+        specifier: ^8.3.1
+        version: 8.3.1
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -713,9 +701,6 @@ importers:
 
   packages/slm-container:
     dependencies:
-      '@grasdouble/lufa_design-system-themes':
-        specifier: ^1.1.12
-        version: 1.1.12
       '@grasdouble/slm_shared':
         specifier: workspace:*
         version: link:../shared
@@ -1256,9 +1241,6 @@ packages:
     resolution: {integrity: sha512-b6d6l5L5FmdKSZZUH+186PXik3qfV1/LMHid6HivFM/Q78EJlFQK6nSMl9doe5QZzHNcIicnlHmDOK51rWVPsw==, tarball: https://npm.pkg.github.com/download/@grasdouble/lufa_config_vitest/2.0.4/d161873b2e7de3f82c970fbaee30408aec7345d6}
     peerDependencies:
       vitest: ^5.0.0
-
-  '@grasdouble/lufa_design-system-themes@1.1.12':
-    resolution: {integrity: sha512-NQPY/wArRrZG+Oz9Be1WqeCCSj/BC6Bxz4PbIzzZkOLm8/5MXaMMPwJLCNxdneiVqNy+96ftvW7LKBoebBQDsw==, tarball: https://npm.pkg.github.com/download/@grasdouble/lufa_design-system-themes/1.1.12/d30e3188bb81b96f07d94fff25d339d3c9fef853}
 
   '@grasdouble/lufa_design-system-tokens@2.0.1':
     resolution: {integrity: sha512-vOz9EoV9GyBKqKeNIZd7BpGjujqHMnLQb1lC8Nb1G2+AWqWZrKIGhJGAAPbQZRTKjVUymqTqnIEGG9lTFgl8Eg==, tarball: https://npm.pkg.github.com/download/@grasdouble/lufa_design-system-tokens/2.0.1/26d9df0aea8396b11abfec42c8699d778791b785}
@@ -3756,10 +3738,6 @@ snapshots:
   '@grasdouble/lufa_config_vitest@2.0.4(vitest@5.1.2)':
     dependencies:
       vitest: 5.1.2(@types/node@26.6.2)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.0(@types/node@26.6.2)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
-
-  '@grasdouble/lufa_design-system-themes@1.1.12':
-    dependencies:
-      '@grasdouble/lufa_design-system-tokens': 2.0.1
 
   '@grasdouble/lufa_design-system-tokens@2.0.1': {}
 

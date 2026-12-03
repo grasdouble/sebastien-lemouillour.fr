@@ -1,51 +1,53 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Box, DotNav, useScrollSpy } from '@grasdouble/lufa_design-system';
+import { Box } from '@grasdouble/lufa_design-system';
 
-import './i18n';
+import '@grasdouble/slm_shared/portfolio-i18n';
 
 import { usePageSeo } from '@grasdouble/slm_shared';
+import { PortfolioFooter, PortfolioSkills, usePortfolioFragment } from '@grasdouble/slm_shared/portfolio';
 
 import styles from './App.module.css';
+
+import './Studio.css';
+
 import {
   ContactSection,
-  FooterSection,
+  ExperienceSection,
+  FeaturedWorkSection,
   HeroSection,
-  ProjectsSection,
+  ResponsibilitiesSection,
   SectionDivider,
-  SkillsSection,
 } from './components';
-import { SECTION_LABEL_KEY, SECTIONS } from './constants';
 
 function App() {
   const { t } = useTranslation('landing-page');
+  usePortfolioFragment();
 
   usePageSeo({
-    title: 'sebastien-lemouillour.fr',
+    title: t('seo.title'),
     description: t('seo.description'),
     url: 'https://sebastien-lemouillour.fr',
   });
 
-  const sectionIds = [...SECTIONS];
-  const navSections = SECTIONS.map((id) => ({ id, label: t(SECTION_LABEL_KEY[id]) }));
-
-  const { activeId, scrollTo } = useScrollSpy({ ids: sectionIds });
-
   return (
     <Box id="lufa-home" className={styles['lufa-home']}>
-      <DotNav sections={navSections} activeId={activeId} onSelect={scrollTo} position="right" />
-
-      <main>
+      <main className="portfolio-main">
         <HeroSection />
-        <SectionDivider />
-        <SkillsSection />
-        <SectionDivider />
-        <ProjectsSection />
-        <SectionDivider />
-        <ContactSection />
+        <div className="portfolio-content">
+          <ExperienceSection />
+          <SectionDivider />
+          <ResponsibilitiesSection />
+          <SectionDivider />
+          <PortfolioSkills />
+          <SectionDivider />
+          <FeaturedWorkSection />
+          <SectionDivider />
+          <ContactSection />
+        </div>
       </main>
-      <FooterSection />
+      <PortfolioFooter />
     </Box>
   );
 }

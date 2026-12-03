@@ -1,1 +1,8 @@
-export { ContactSection, FooterSection, HeroSection, ProjectsSection, SectionDivider, SkillsSection } from './sections';
+export {
+  ContactSection,
+  ExperienceSection,
+  FeaturedWorkSection,
+  HeroSection,
+  ResponsibilitiesSection,
+  SectionDivider,
+} from './sections';

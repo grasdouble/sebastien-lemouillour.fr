@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js';
@@ -31,6 +32,11 @@ export default defineConfig({
       preserveEntrySignatures: 'strict',
     },
     sourcemap: true,
+    rolldownOptions: {
+      output: {
+        banner: `/*!\n${readFileSync(new URL('../../shared/src/portfolio/assets/skills/THIRD_PARTY_NOTICES', import.meta.url), 'utf8')}*/`,
+      },
+    },
   },
   server: {
     port: 4101,

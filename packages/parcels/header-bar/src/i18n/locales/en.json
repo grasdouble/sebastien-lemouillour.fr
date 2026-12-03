@@ -1,12 +1,10 @@
 {
-  "nav": {
-    "home": "Home",
-    "experience": "Experience"
+  "preferences": {
+    "label": "Display preferences"
   },
-  "aria": {
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "mainNav": "Main navigation",
-    "mobileNav": "Mobile navigation"
+  "style": {
+    "label": "Portfolio version",
+    "studio": "Studio",
+    "signal": "Signal"
   }
 }

@@ -6,7 +6,10 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./portfolio": "./src/portfolio/index.ts",
+    "./portfolio-i18n": "./src/portfolio/i18n.ts",
+    "./portfolio-routes": "./src/portfolioStyle.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
@@ -27,9 +30,12 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "happy-dom": "^21.0.4",
+    "i18next": "^27.2.10",
+    "i18next-browser-languagedetector": "^8.3.1",
     "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "19.3.1",

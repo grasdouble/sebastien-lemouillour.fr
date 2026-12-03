@@ -1,99 +1,48 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import type { ThemeMode, ThemeName } from '@grasdouble/lufa_design-system';
-import { Box, Button, useTheme } from '@grasdouble/lufa_design-system';
+import { getPortfolioStyle, PORTFOLIO_PATHS, PORTFOLIO_STYLES } from '@grasdouble/slm_shared/portfolio-routes';
 
 import styles from './ThemeSelector.module.css';
 
-type ThemeEntry = {
-  id: string;
-  label: string;
-  emoji: string;
-};
-
-const THEMES: ThemeEntry[] = [
-  { id: 'lufa', label: 'Default', emoji: '⚪' },
-  { id: 'ocean', label: 'Ocean', emoji: '🌊' },
-  { id: 'forest', label: 'Forest', emoji: '🌿' },
-  { id: 'matrix', label: 'Matrix', emoji: '💻' },
-  { id: 'cyberpunk', label: 'Cyberpunk', emoji: '🤖' },
-  { id: 'sunset', label: 'Sunset', emoji: '🌅' },
-  { id: 'nordic', label: 'Nordic', emoji: '❄️' },
-  { id: 'volcano', label: 'Volcano', emoji: '🌋' },
-  { id: 'coffee', label: 'Coffee', emoji: '☕' },
-  { id: 'volt', label: 'Volt', emoji: '⚡' },
-  { id: 'steampunk', label: 'Steampunk', emoji: '⚙️' },
-];
-
-const MODE_CYCLE: ThemeMode[] = ['light', 'dark', 'auto'];
-const MODE_EMOJI: Record<ThemeMode, string> = { light: '☀️', dark: '🌙', auto: '🔄', 'high-contrast': '◐' };
-
 export function ThemeSelector() {
-  const { theme, mode, setTheme, setMode } = useTheme({
-    defaultTheme: 'ocean' as ThemeName,
-    defaultMode: 'light',
-  });
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation('header-bar');
+  const current = getPortfolioStyle(window.location.pathname);
+  const label = t('style.label');
+  const activeLabel = current ? t(`style.${current}`) : undefined;
+  const disclosure = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    if (open) document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [open]);
+    const element = disclosure.current;
+    if (!element) return;
 
-  const cycleMode = () => {
-    const next = MODE_CYCLE[(MODE_CYCLE.indexOf(mode) + 1) % MODE_CYCLE.length];
-    setMode(next);
-  };
+    const closeOutside = (event: PointerEvent) => {
+      if (element.open && event.target instanceof Node && !element.contains(event.target)) element.open = false;
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !element.open) return;
+      element.open = false;
+      element.querySelector('summary')?.focus();
+    };
+
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, []);
 
   return (
-    <div ref={containerRef} className={styles['theme-selector']}>
-      <Box className={styles['trigger-row']}>
-        <Button
-          type={open ? 'solid' : 'outline'}
-          variant="neutral"
-          size="sm"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Open theme selector"
-          aria-expanded={open}
-        >
-          🎨
-        </Button>
-        <Button
-          type="outline"
-          variant="neutral"
-          size="sm"
-          onClick={cycleMode}
-          aria-label={`Switch color mode (current: ${mode})`}
-        >
-          {MODE_EMOJI[mode]}
-        </Button>
-      </Box>
-      {open && (
-        <Box className={styles['theme-panel']}>
-          {THEMES.map(({ id, label, emoji }) => (
-            <Button
-              key={id}
-              type={theme === id ? 'solid' : 'ghost'}
-              variant="neutral"
-              size="sm"
-              onClick={() => {
-                setTheme(id as ThemeName);
-                setOpen(false);
-              }}
-              aria-label={`Select ${label} theme`}
-              aria-pressed={theme === id}
-            >
-              {emoji} {label}
-            </Button>
-          ))}
-        </Box>
-      )}
-    </div>
+    <details ref={disclosure} className={styles.switcher} data-portfolio-switcher="">
+      <summary aria-label={activeLabel ? `${label} — ${activeLabel}` : label}>{activeLabel ?? label}</summary>
+      <nav className={styles.options} aria-label={label}>
+        {PORTFOLIO_STYLES.map((style) => (
+          <a key={style} href={PORTFOLIO_PATHS[style]} aria-current={current === style ? 'true' : undefined}>
+            {t(`style.${style}`)}
+          </a>
+        ))}
+      </nav>
+    </details>
   );
 }

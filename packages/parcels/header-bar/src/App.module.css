@@ -1,6 +1,10 @@
-/* header-bar root wrapper */
+.preferences {
+  width: min(100% - 2rem, 78rem);
+  margin-inline: auto;
+  padding-block: 0.375rem 0.25rem;
+}
 
-.lufa-header-bar {
-  background-color: var(--lufa-semantic-ui-background-surface-default);
-  border-bottom: 1px solid var(--lufa-semantic-ui-border-default);
+.preferences button[aria-pressed] {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
 }

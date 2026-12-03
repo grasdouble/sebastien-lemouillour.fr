@@ -1,92 +1,56 @@
-import React, { useEffect, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { Box, Container, Stack, Text } from '@grasdouble/lufa_design-system';
+import { Box, Button, Cluster, Container, Stack, Text } from '@grasdouble/lufa_design-system';
+import { diorama, dioramaMobile, PORTFOLIO_NAME } from '@grasdouble/slm_shared/portfolio';
 
-import dioramaDesktop from '../../../assets/diorama-desktop.webp?inline';
-import dioramaMobile from '../../../assets/diorama-mobile.webp?inline';
-import sectionStyles from '../section.module.css';
-import { HeroCanvas } from './HeroCanvas';
 import styles from './HeroSection.module.css';
 
 export function HeroSection() {
   const { t } = useTranslation('landing-page');
-  const [showCanvas, setShowCanvas] = useState(false);
-
-  useEffect(() => {
-    if ('requestIdleCallback' in window) {
-      const id = requestIdleCallback(() => setShowCanvas(true));
-      return () => cancelIdleCallback(id);
-    }
-    const id = setTimeout(() => setShowCanvas(true), 200);
-    return () => clearTimeout(id);
-  }, []);
 
   return (
-    <Box id="hero" as="section" className={styles['section-hero']}>
-      {showCanvas && <HeroCanvas />}
-      <Stack direction="vertical" spacing="spacious" align="center">
-        <Stack direction="vertical" spacing="default" align="center">
-          <img
-            src={dioramaDesktop}
-            srcSet={`${dioramaMobile} 320w, ${dioramaDesktop} 512w`}
-            sizes="(max-width: 639px) 160px, (max-width: 767px) 192px, 256px"
-            alt=""
-            aria-hidden="true"
-            className={styles['hero-logo']}
-            fetchPriority="high"
-            loading="eager"
-          />
-          <Stack direction="vertical" spacing="none" align="center">
-            <Text as="h1" variant="h1" weight="bold" align="center" color="primary">
-              Sébastien LE MOUILLOUR
+    <Box id="hero" as="section" tabIndex={-1} className={styles['section-hero']}>
+      <Container size="lg" className={styles['hero-layout']} data-portfolio-hero-layout="">
+        <Stack direction="vertical" spacing="comfortable" align="start" data-portfolio-hero-copy="">
+          <Stack direction="vertical" spacing="compact">
+            <Text as="h1" variant="h1" weight="bold">
+              {PORTFOLIO_NAME}
             </Text>
-            <Text as="p" variant="h4" weight="medium" align="center" color="secondary">
+            <Text as="p" variant="h4" weight="semibold" color="secondary" data-portfolio-role="">
               {t('hero.subtitle')}
             </Text>
           </Stack>
+          <Text as="p" variant="body-large" color="secondary">
+            {t('hero.intro')}
+          </Text>
+          <Text as="p" variant="body" color="secondary">
+            {t('hero.personal')}
+          </Text>
+          <Cluster spacing="compact" data-portfolio-hero-actions="">
+            <Button as="a" href="#experience" appearance="outline" variant="neutral">
+              {t('hero.experience')}
+            </Button>
+            <Button as="a" href="#skills" appearance="outline" variant="neutral">
+              {t('hero.skills')}
+            </Button>
+            <Button as="a" href="#contact" appearance="outline" variant="neutral">
+              {t('contact.title')}
+            </Button>
+          </Cluster>
         </Stack>
-        <Container size="md">
-          <Stack direction="vertical" spacing="default" align="center">
-            <Box className={sectionStyles['section-title-accent']} />
-            <Text as="p" variant="body-large" align="center" color="secondary">
-              {t('about.p1')}
-            </Text>
-            <Text as="p" variant="body-large" align="center" color="secondary">
-              {t('about.p2')}
-            </Text>
-            <Text as="p" variant="body-large" align="center" color="secondary">
-              <Trans
-                i18nKey="about.p3"
-                t={t}
-                components={{
-                  github1: (
-                    <strong>
-                      <a
-                        href="https://github.com/noofreuuuh"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles['hero-link']}
-                      />
-                    </strong>
-                  ),
-                  github2: (
-                    <strong>
-                      <a
-                        href="https://github.com/smouillour"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles['hero-link']}
-                      />
-                    </strong>
-                  ),
-                  strong: <strong />,
-                }}
-              />
-            </Text>
-          </Stack>
-        </Container>
-      </Stack>
+        <img
+          src={diorama}
+          srcSet={`${dioramaMobile} 320w, ${diorama} 512w`}
+          sizes="(max-width: 34rem) 96px, 112px"
+          width={512}
+          height={512}
+          alt=""
+          aria-hidden="true"
+          className={styles['hero-logo']}
+          data-portfolio-diorama=""
+        />
+      </Container>
     </Box>
   );
 }

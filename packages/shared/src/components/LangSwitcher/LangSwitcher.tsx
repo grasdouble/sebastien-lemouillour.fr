@@ -15,26 +15,28 @@ export function LangSwitcher() {
   };
 
   return (
-    <Cluster>
+    <Cluster spacing="tight">
       <Button
-        type={currentLang === 'fr' ? 'solid' : 'outline'}
+        appearance={currentLang === 'fr' ? 'solid' : 'outline'}
         variant="neutral"
         size="sm"
-        data-active={currentLang === 'fr'}
+        aria-pressed={currentLang === 'fr'}
         onClick={() => changeLang('fr')}
-        aria-label="Switch language to French"
+        lang="fr"
+        aria-label="FR — Français"
       >
-        🇫🇷
+        FR
       </Button>
       <Button
-        type={currentLang === 'en' ? 'solid' : 'outline'}
+        appearance={currentLang === 'en' ? 'solid' : 'outline'}
         variant="neutral"
         size="sm"
-        data-active={currentLang === 'en'}
+        aria-pressed={currentLang === 'en'}
         onClick={() => changeLang('en')}
-        aria-label="Switch language to English"
+        lang="en"
+        aria-label="EN — English"
       >
-        🇬🇧
+        EN
       </Button>
     </Cluster>
   );

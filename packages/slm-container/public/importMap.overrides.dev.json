@@ -10,8 +10,7 @@
     "clsx": "http://localhost:4099/clsx.mjs",
     "@grasdouble/slm_parcel_header-bar": "http://localhost:4100/src/parcel.tsx",
     "@grasdouble/slm_parcel_landing-page": "http://localhost:4101/src/parcel.tsx",
-    "@grasdouble/slm_parcel_professional-experience": "http://localhost:4102/src/parcel.tsx",
-    "@grasdouble/lufa_design-system": "http://localhost:4099/lufa-design-system.mjs",
-    "@grasdouble/lufa_design-system-themes/": "http://localhost:4099/lufa-design-system-themes/"
+    "@grasdouble/slm_parcel_signal": "http://localhost:4104/src/parcel.tsx",
+    "@grasdouble/lufa_design-system": "http://localhost:4099/lufa-design-system.mjs"
   }
 }

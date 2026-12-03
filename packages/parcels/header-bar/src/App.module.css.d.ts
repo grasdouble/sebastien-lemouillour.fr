@@ -1,4 +1,4 @@
 declare const styles: {
-  readonly ['lufa-header-bar']: string;
+  readonly preferences: string;
 };
 export default styles;

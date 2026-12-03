@@ -1,61 +1,28 @@
-/* Hero section — full-screen with gradient background */
 .section-hero {
-  position: relative;
-  isolation: isolate;
-  min-height: 90vh;
-  display: flex;
-  flex-direction: column;
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.5rem;
   align-items: center;
-  justify-content: center;
-  padding: 4rem 1.5rem;
-  text-align: center;
-  background: radial-gradient(
-    ellipse 100% 60% at 50% -5%,
-    var(--lufa-semantic-ui-background-subtle) 0%,
-    var(--lufa-semantic-ui-background-page) 100%
-  );
 }
 
 .hero-logo {
-  width: 16rem;
-  height: 16rem;
-}
-
-.hero-link {
-  color: var(--lufa-semantic-ui-text-primary);
-  text-decoration: none;
-  border-bottom: var(--lufa-semantic-ui-border-width-thin) solid var(--lufa-semantic-ui-border-default);
-  transition: border-color var(--lufa-semantic-ui-transition-duration-fast)
-    var(--lufa-semantic-ui-transition-timing-function-default);
-}
-
-.hero-link:hover {
-  border-color: var(--lufa-semantic-ui-text-primary);
+  width: min(100%, 22rem);
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: center;
 }
 
 /* < md / 768px — aligns with --lufa-primitive-breakpoint-md, see DS issue #10 */
 @media (max-width: 767px) {
-  .section-hero {
-    padding: 3rem 1.25rem;
-    justify-content: flex-start;
-    padding-top: 5rem;
+  .hero-layout {
+    grid-template-columns: 1fr;
   }
 
   .hero-logo {
     width: 12rem;
-    height: 12rem;
-  }
-}
-
-/* < sm / 640px — aligns with --lufa-primitive-breakpoint-sm, see DS issue #10 */
-@media (max-width: 639px) {
-  .section-hero {
-    padding: 4.5rem 1rem 2.5rem;
-    justify-content: flex-start;
-  }
-
-  .hero-logo {
-    width: 10rem;
-    height: 10rem;
   }
 }

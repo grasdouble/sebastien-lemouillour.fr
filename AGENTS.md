@@ -308,6 +308,15 @@ Parcel bundles are distributed via CDN as single files. Dynamic imports (`await 
 
 ---
 
+## Portfolio variants — Separate interaction models
+
+When portfolio variants need different information architecture or interactions, give them independently routed parcels and share content, not page structure.
+
+- ✅ Let a chapter-based portfolio and a route-based section index own their markup, navigation, and styles; reuse the bilingual copy, assets, and factual data.
+- ❌ Add global style flags or hidden duplicate controls to one landing page when variants need different navigation or content order.
+
+---
+
 ## Test files — Colocalize in `__tests__` at the same level as source
 
 All test files must be placed in a `__tests__` folder **at the same directory level as the file being tested**, not in a central location.
@@ -418,3 +427,12 @@ Use the workflow's built-in token to download Lufa packages so Dependabot-trigge
 - ✅ For cross-repository packages, grant `sebastien-lemouillour.fr` **Read** access under each package's **Manage Actions access** settings.
 - ❌ Require `LUFA_CI_SECRET_READ` solely for package downloads or recommend duplicating that PAT into Dependabot secrets before considering `GITHUB_TOKEN`.
 - ✅ Evaluate credentials used for pushing commits or triggering other workflows separately; package download access does not establish that those operations can use the same token.
+
+---
+
+## Portfolio navigation — Distinguish profile actions from the section directory
+
+When a request compares profile links in Studio and Signal, inspect the actions inside the profile card first. Signal’s section directory is shared across its dedicated views.
+
+- ✅ Add or harmonize profile shortcuts inside `SignalProfile.tsx`; leave the section directory unchanged unless explicitly requested.
+- ❌ Restyle the shared directory to implement a request about the profile card.

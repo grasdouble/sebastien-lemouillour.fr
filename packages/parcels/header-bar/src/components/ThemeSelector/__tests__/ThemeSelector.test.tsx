@@ -1,25 +1,23 @@
 import React from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-
-import type * as DesignSystem from '@grasdouble/lufa_design-system';
 
 import { ThemeSelector } from '../ThemeSelector';
 
-const setMode = vi.hoisted(() => vi.fn());
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
-vi.mock('@grasdouble/lufa_design-system', async (importOriginal) => ({
-  ...(await importOriginal<typeof DesignSystem>()),
-  useTheme: () => ({ theme: 'ocean', mode: 'high-contrast', setTheme: vi.fn(), setMode }),
-}));
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, '', '/');
+});
 
-afterEach(cleanup);
+it('identifies the active version even from an inner view and links to the other versions', () => {
+  window.history.replaceState(null, '', '/signal/kitia');
+  const { container } = render(<ThemeSelector />);
+  container.querySelector('details')!.open = true;
+  const options = within(screen.getByRole('navigation', { name: 'style.label' }));
 
-it('displays a restored high-contrast mode and lets the user return to light mode', () => {
-  render(<ThemeSelector />);
-
-  const button = screen.getByRole('button', { name: 'Switch color mode (current: high-contrast)' });
-  expect(button.textContent?.trim()).not.toBe('');
-  fireEvent.click(button);
-  expect(setMode).toHaveBeenCalledWith('light');
+  expect(options.getByRole('link', { name: 'style.signal' }).getAttribute('aria-current')).toBe('true');
+  expect(options.getAllByRole('link')).toHaveLength(2);
+  expect(options.getByRole('link', { name: 'style.studio' }).getAttribute('href')).toBe('/');
 });

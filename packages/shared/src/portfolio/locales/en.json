@@ -1,0 +1,182 @@
+{
+  "hero": {
+    "subtitle": "Principal Software Engineer — frontend specialist",
+    "intro": "At Qlik, I work on frontend architecture and production reliability while supporting the engineering team.",
+    "personal": "Outside work, I enjoy time with my family, swimming, and playing squash.",
+    "experience": "Experience",
+    "skills": "Skills",
+    "sectionIndex": "Portfolio sections"
+  },
+  "signal": {
+    "hub": "Index",
+    "profile": "Profile",
+    "profileLinks": "Profile shortcuts",
+    "personalTitle": "Outside work",
+    "kicker": "Engineering / Nantes / France",
+    "indexGroups": {
+      "career": "Career",
+      "projects": "Projects",
+      "connect": "Get in touch"
+    },
+    "shortcuts": {
+      "profile": "What I work on and a bit about me",
+      "experience": "My career, from early roles to Qlik",
+      "kitia": "Why I designed it to show files before installation",
+      "grasdouble": "The catalog of my tools and experiments",
+      "contact": "Where to find me and get in touch"
+    },
+    "kitia": {
+      "title": "Inside the catalog",
+      "caption": "Kitia terminal dashboard · Sample data",
+      "steps": {
+        "search": {
+          "title": "Narrow the search",
+          "description": "Search by name, or filter by resource type, catalog, and license. I kept those controls above the results so you can change the search without losing sight of the list."
+        },
+        "review": {
+          "title": "Read the source",
+          "description": "Preview / audit lets you read the selected resource’s files before anything is installed. I made this a separate action so inspecting a resource never commits you to adding it."
+        },
+        "install": {
+          "title": "Choose where it goes",
+          "description": "Installation is a separate decision: add the resource to the project or install it for your user account, depending on the target tool. It then appears in Inventory."
+        }
+      }
+    },
+    "grasdouble": {
+      "kicker": "Personal projects",
+      "destinations": "Where to explore",
+      "catalog": {
+        "title": "Project catalog",
+        "description": "Discover the tools, websites, and experiments published through Grasdouble."
+      },
+      "repositories": {
+        "title": "GitHub repositories",
+        "description": "Browse the source code and public repositories."
+      }
+    },
+    "career": {
+      "current": "Current role",
+      "previous": "Previous milestones",
+      "archive": "Career archive"
+    },
+    "contact": {
+      "message": "Let’s talk",
+      "invitation": "For an opportunity, a collaboration, or a conversation about frontend engineering.",
+      "code": "Profiles and code"
+    }
+  },
+  "skills": {
+    "title": "Technical skills",
+    "intro": "Tools and practices I’ve used at work or in my own projects.",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "groups": {
+      "frontend": "Frontend",
+      "architecture": "Architecture",
+      "quality": "Testing and quality",
+      "tooling": "Tooling",
+      "ai": "AI"
+    },
+    "practices": {
+      "designSystems": "Design systems",
+      "microfrontends": "Micro-frontends",
+      "monorepos": "Monorepos",
+      "terminalInterfaces": "Terminal interfaces (CLI/TUI)",
+      "agentAuthoring": "Creating AI agents",
+      "skillAuthoring": "Authoring skills"
+    }
+  },
+  "responsibilities": {
+    "title": "Areas of focus",
+    "architecture": {
+      "title": "Frontend architecture",
+      "description": "Designing and evolving React and TypeScript applications, working on both the features and the architecture that supports them."
+    },
+    "quality": {
+      "title": "Quality and reliability",
+      "description": "Improving testing and product stability. At Talend, that meant reducing deployment risk on the TMC cloud platform."
+    },
+    "teams": {
+      "title": "Supporting engineering teams",
+      "description": "Helping the team make technical decisions and deliver complex features, from design through release."
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "present": "Present",
+    "earlier": "Explore my earlier career",
+    "entries": {
+      "qlik": {
+        "role": "Transition to Qlik",
+        "description": "After Qlik acquired Talend, I continued as Principal Software Engineer within the same team."
+      },
+      "talendPrincipal": {
+        "role": "Principal Software Engineer",
+        "description": "I took on frontend architecture work, supported the engineering team, and improved the quality and stability of TMC."
+      },
+      "talendSenior": {
+        "role": "From Frontend Developer to Senior",
+        "description": "At Talend, I led complex TMC features and worked to reduce production risk."
+      },
+      "infotel": {
+        "role": "Full-stack Developer",
+        "description": "Building Angular and Ionic applications for Bureau Veritas marked my shift towards frontend development."
+      },
+      "erdf": {
+        "role": "Technical Lead — ERDF TAMARIS",
+        "description": "I coordinated the team’s move from Paris to Nantes and led maintenance of the field activity scheduling application."
+      },
+      "poleEmploi": {
+        "role": "Software Engineer — Pôle Emploi",
+        "description": "I trained new team members and helped rebuild the search module for GUPPI, a job-offer repository."
+      },
+      "ministry": {
+        "role": "Software Engineer — Ministry of the Interior",
+        "description": "I progressed from maintaining four applications to owning an application and leading a six-person team."
+      },
+      "iminfo": {
+        "role": "Programmer Analyst",
+        "description": "I created and delivered Java and jQuery training and contributed to a train black-box analysis project for Faiveley Transport."
+      }
+    }
+  },
+  "kitia": {
+    "eyebrow": "Case study",
+    "problem": "I designed Kitia to make it easier to manage skills, agents, and instructions across development tools.",
+    "imageAlt": "Catalog in Kitia’s terminal dashboard, with search filters, results, and a preview of the selected resource.",
+    "link": "Discover Kitia"
+  },
+  "grasdouble": {
+    "description": "Grasdouble is the GitHub organization where I publish my projects and experiments.",
+    "link": "Explore Grasdouble projects"
+  },
+  "studioProjects": {
+    "preview": "Kitia catalog · Terminal dashboard",
+    "decision": "Review before installing",
+    "rationale": "I separated finding a resource from installing it so you can read its files before adding anything to a project. The inventory lets you see what was added later.",
+    "steps": {
+      "find": "Find a resource",
+      "review": "Preview its files",
+      "install": "Choose where to install it"
+    },
+    "catalogLabel": "Project catalog · grasdouble.fr",
+    "catalogDescription": "Browse the tools, websites, and experiments I publish through Grasdouble."
+  },
+  "contact": {
+    "title": "Contact",
+    "tagline": "An opportunity, a collaboration, or just want to chat?",
+    "linkedin": "Contact me on LinkedIn",
+    "githubPersonal": "Personal GitHub",
+    "githubPro": "Professional GitHub"
+  },
+  "footer": {
+    "source": "Site source code",
+    "top": "Back to top",
+    "index": "Signal index"
+  },
+  "seo": {
+    "title": "Sébastien Le Mouillour — Principal Software Engineer",
+    "description": "Portfolio of Sébastien Le Mouillour, Principal Software Engineer specializing in frontend: career timeline, frontend architecture, and the design of Kitia."
+  }
+}

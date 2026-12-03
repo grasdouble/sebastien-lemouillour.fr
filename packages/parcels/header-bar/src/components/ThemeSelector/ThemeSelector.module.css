@@ -1,26 +1,40 @@
-/* Inline dans le header — pas de position fixed */
-
-.theme-selector {
+.switcher {
   position: relative;
+  font-size: 0.875rem;
 }
 
-.trigger-row {
-  display: flex;
-  gap: var(--lufa-semantic-ui-spacing-compact);
-}
-
-.theme-panel {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.5rem;
-  background: var(--lufa-semantic-ui-background-page);
-  border: var(--lufa-semantic-ui-border-width-thin) solid var(--lufa-semantic-ui-border-default);
-  border-radius: var(--lufa-semantic-ui-border-radius-small);
-  box-shadow: var(--lufa-semantic-ui-shadow-medium);
+.switcher > summary {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--lufa-semantic-ui-text-secondary);
+  border-radius: var(--lufa-semantic-ui-border-radius-default);
+  background: var(--lufa-semantic-ui-background-surface-default);
+  color: var(--lufa-semantic-ui-text-primary);
+  cursor: pointer;
   white-space: nowrap;
-  z-index: 200;
+}
+
+.options {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  display: grid;
+  min-width: 7rem;
+  padding: 0.25rem;
+  border: 1px solid var(--lufa-semantic-ui-border-default);
+  border-radius: var(--lufa-semantic-ui-border-radius-default);
+  background: var(--lufa-semantic-ui-background-surface-raised);
+}
+
+.options a {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--lufa-semantic-ui-text-primary);
+  text-decoration: none;
+}
+
+.options a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

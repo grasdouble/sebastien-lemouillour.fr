@@ -1,13 +1,10 @@
 import React from 'react';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { PROJECTS } from '../../../data/projects';
-import { SKILLS } from '../../../data/skills';
 import { ContactSection } from '../ContactSection/ContactSection';
-import { FooterSection } from '../FooterSection/FooterSection';
-import { ProjectsSection } from '../ProjectsSection/ProjectsSection';
-import { SkillsSection } from '../SkillsSection/SkillsSection';
+import { FeaturedWorkSection } from '../FeaturedWorkSection/FeaturedWorkSection';
+import { ResponsibilitiesSection } from '../ResponsibilitiesSection/ResponsibilitiesSection';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'fr' } }),
@@ -15,7 +12,6 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@grasdouble/lufa_design-system', () => ({
-  Badge: ({ children }: React.PropsWithChildren) => <span>{children}</span>,
   Box: ({ children, ...props }: React.PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>) => (
     <div {...props}>{children}</div>
   ),
@@ -29,7 +25,6 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
     </a>
   ),
   Card: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
-  Cluster: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   Container: ({
     children,
     as: As = 'div',
@@ -38,28 +33,21 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
     <As {...props}>{children}</As>
   ),
   Stack: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
-  Text: ({ children, as: As = 'span' }: React.PropsWithChildren<{ as?: React.ElementType }>) => <As>{children}</As>,
+  Text: ({ children, as: As = 'span', id }: React.PropsWithChildren<{ as?: React.ElementType; id?: string }>) => (
+    <As id={id}>{children}</As>
+  ),
+  Divider: () => <hr />,
 }));
 
-describe('FooterSection', () => {
+describe('ResponsibilitiesSection', () => {
   afterEach(cleanup);
-  it('renders current year and i18n key', () => {
-    render(<FooterSection />);
+  it('presents the three areas of responsibility', () => {
+    render(<ResponsibilitiesSection />);
 
-    expect(screen.getByText(new RegExp(String(new Date().getFullYear())))).toBeTruthy();
-    expect(screen.getByText('footer.built')).toBeTruthy();
-  });
-});
-
-describe('SkillsSection', () => {
-  afterEach(cleanup);
-  it('renders all skill badges', () => {
-    render(<SkillsSection />);
-
-    expect(screen.getByText('skills.title')).toBeTruthy();
-    for (const { label } of SKILLS) {
-      expect(screen.getByText(label)).toBeTruthy();
-    }
+    expect(screen.getByRole('region', { name: 'responsibilities.title' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'responsibilities.architecture.title' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'responsibilities.quality.title' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'responsibilities.teams.title' })).toBeTruthy();
   });
 });
 
@@ -75,14 +63,18 @@ describe('ContactSection', () => {
   });
 });
 
-describe('ProjectsSection', () => {
+describe('FeaturedWorkSection', () => {
   afterEach(cleanup);
-  it('renders all project titles and links', () => {
-    render(<ProjectsSection />);
+  it('links the case study and the catalog to different destinations', () => {
+    render(<FeaturedWorkSection />);
 
-    expect(screen.getByText('projects.title')).toBeTruthy();
-    for (const { title } of PROJECTS) {
-      expect(screen.getByText(title)).toBeTruthy();
-    }
+    const kitia = within(screen.getByRole('region', { name: 'Kitia' }));
+    expect(kitia.getByRole('img', { name: 'kitia.imageAlt' })).toBeTruthy();
+    expect(kitia.getByRole('link', { name: 'kitia.link' }).getAttribute('href')).toBe('https://kitia.grasdouble.fr/');
+
+    const catalog = within(screen.getByRole('region', { name: 'Grasdouble' }));
+    const link = catalog.getByRole('link', { name: 'grasdouble.link' });
+    expect(link.getAttribute('href')).toBe('https://grasdouble.fr/#projets');
+    expect(within(link).getByRole('heading', { name: 'Grasdouble' })).toBeTruthy();
   });
 });

@@ -6,3 +6,9 @@
   background-color: var(--lufa-semantic-ui-border-default);
   border-radius: var(--lufa-semantic-ui-border-radius-full);
 }
+
+.responsibilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}

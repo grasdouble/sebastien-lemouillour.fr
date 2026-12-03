@@ -1,12 +1,10 @@
 {
-  "nav": {
-    "home": "Accueil",
-    "experience": "Expérience"
+  "preferences": {
+    "label": "Préférences d’affichage"
   },
-  "aria": {
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
-    "mainNav": "Navigation principale",
-    "mobileNav": "Navigation mobile"
+  "style": {
+    "label": "Version du portfolio",
+    "studio": "Studio",
+    "signal": "Signal"
   }
 }

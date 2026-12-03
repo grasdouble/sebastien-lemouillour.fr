@@ -1,6 +1,5 @@
 declare const styles: {
-  readonly ['theme-selector']: string;
-  readonly ['trigger-row']: string;
-  readonly ['theme-panel']: string;
+  readonly switcher: string;
+  readonly options: string;
 };
 export default styles;
