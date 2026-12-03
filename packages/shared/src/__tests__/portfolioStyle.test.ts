@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest';
 
-import { getPortfolioStyle } from '../portfolioStyle';
+import { isStudioPath } from '../portfolioStyle';
 
-it('maps direct routes and Signal destinations to the correct parcel', () => {
-  expect(getPortfolioStyle('/')).toBe('studio');
-  expect(getPortfolioStyle('/editorial/')).toBeUndefined();
-  expect(getPortfolioStyle('/graphic')).toBeUndefined();
-  expect(getPortfolioStyle('/signal')).toBe('signal');
-  expect(getPortfolioStyle('/signal/kitia/')).toBe('signal');
-  expect(getPortfolioStyle('/signal/unknown')).toBeUndefined();
-  expect(getPortfolioStyle('/experience')).toBeUndefined();
-});
+it.each(['/', '/studio/experience/', '/studio/skills', '/studio/projects', '/studio/contact'])(
+  'recognizes %s as a Studio URL',
+  (path) => expect(isStudioPath(path)).toBe(true)
+);
+
+it.each(['/studio/unknown', '/editorial/', '/graphic', '/signal', '/signal/kitia/', '/experience'])(
+  'excludes unrecognized or retired URL %s',
+  (path) => expect(isStudioPath(path)).toBe(false)
+);

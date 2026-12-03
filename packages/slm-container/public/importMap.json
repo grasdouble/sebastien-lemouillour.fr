@@ -10,7 +10,6 @@
     "clsx": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm-vendors@3.0.0/clsx.mjs",
     "@grasdouble/slm_parcel_header-bar": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_header-bar@1.1.6",
     "@grasdouble/slm_parcel_landing-page": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_landing-page@1.2.17",
-    "@grasdouble/slm_parcel_signal": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_signal@0.0.0",
     "@grasdouble/lufa_design-system": "https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system@4.1.1"
   }
 }

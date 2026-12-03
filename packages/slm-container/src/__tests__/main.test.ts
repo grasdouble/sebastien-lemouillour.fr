@@ -31,7 +31,7 @@ describe('container registration', () => {
     const registrations = vi
       .mocked(registerApplication)
       .mock.calls.map(([config]) => config as RegisterApplicationConfig);
-    expect(registrations).toHaveLength(4);
+    expect(registrations).toHaveLength(3);
     const location = (pathname: string) => ({ pathname }) as Location;
     for (const registration of registrations) {
       const active = registration.activeWhen as (location: Location) => boolean;
@@ -46,23 +46,21 @@ describe('container registration', () => {
       '/experience/',
       '/editorial',
       '/graphic',
+      '/signal',
+      '/signal/unknown',
     ]) {
       const active = registrations.filter((registration) =>
         (registration.activeWhen as (location: Location) => boolean)(location(pathname))
       );
       expect(active.map(({ name }) => name)).toEqual(['@grasdouble/slm_parcel_header-bar']);
     }
-    for (const [pathname, parcelName] of [
-      ['/', 'landing-page'],
-      ['/signal', 'signal'],
-      ['/signal/kitia', 'signal'],
-    ]) {
+    for (const pathname of ['/', '/studio/skills']) {
       const active = registrations.filter((registration) =>
         (registration.activeWhen as (location: Location) => boolean)(location(pathname))
       );
       expect(active.map(({ name }) => name)).toEqual([
         '@grasdouble/slm_parcel_header-bar',
-        `@grasdouble/slm_parcel_${parcelName}`,
+        '@grasdouble/slm_parcel_landing-page',
       ]);
     }
     const preview = registrations[0];
@@ -77,10 +75,23 @@ describe('container registration', () => {
     expect(showStartupError).toHaveBeenCalledOnce();
   });
 
-  it('initializes the appearance from a directly opened child view', async () => {
-    window.history.replaceState(null, '', '/signal/kitia');
+  it('redirects a retired project URL before initializing the Studio appearance', async () => {
+    window.history.replaceState(null, '', '/signal/kitia/?source=legacy');
     await import('../main');
 
-    expect(document.documentElement.dataset.portfolioStyle).toBe('signal');
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
+      '/studio/projects?source=legacy#kitia'
+    );
+    expect(document.documentElement.dataset.portfolioStyle).toBe('studio');
+  });
+
+  it('resolves a legacy project link before activating the Studio parcel', async () => {
+    window.history.replaceState(null, '', '/graphic/?source=legacy#grasdouble');
+    await import('../main');
+
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
+      '/studio/projects?source=legacy#grasdouble'
+    );
+    expect(document.documentElement.dataset.portfolioStyle).toBe('studio');
   });
 });

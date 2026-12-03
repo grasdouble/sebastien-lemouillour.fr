@@ -5,12 +5,18 @@ import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js';
 import { externalizeDeps } from 'vite-plugin-externalize-deps';
 
 import sitemapPlugin from '@grasdouble/slm_plugin_vite_sitemap-generator';
+import { getStudioPath, STUDIO_SECTIONS } from '@grasdouble/slm_shared/portfolio-routes';
 
 export default defineConfig({
   plugins: [
     react(),
     cssInjectedByJsPlugin(),
-    sitemapPlugin({ urls: [{ loc: '/', changefreq: 'monthly', priority: '1.0' }] }),
+    sitemapPlugin({
+      urls: [
+        { loc: '/', changefreq: 'monthly', priority: '1.0' },
+        ...STUDIO_SECTIONS.map((section) => ({ loc: getStudioPath(section), changefreq: 'monthly' })),
+      ],
+    }),
     externalizeDeps({
       deps: false,
       devDeps: false,

@@ -12,7 +12,7 @@ export function ContactSection() {
     <Container id="contact" as="section" size="lg" paddingBlock="spacious">
       <Stack direction="vertical" spacing="comfortable" align="center">
         <Stack direction="vertical" spacing="compact" align="center">
-          <Text as="h2" variant="h2" weight="bold" align="center" color="primary">
+          <Text as="h1" variant="h1" weight="bold" align="center" color="primary">
             {t('contact.title')}
           </Text>
           <Box className={sectionStyles['section-title-accent']} />

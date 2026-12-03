@@ -3,10 +3,9 @@ import { useTranslation } from 'react-i18next';
 
 import { Cluster, Link, Text } from '@grasdouble/lufa_design-system';
 
-import { PORTFOLIO_PATHS } from '../portfolioStyle';
 import { PORTFOLIO_NAME } from './view';
 
-export function PortfolioFooter({ returnToIndex = false }: { returnToIndex?: boolean }) {
+export function PortfolioFooter() {
   const { t } = useTranslation('landing-page');
 
   return (
@@ -19,9 +18,8 @@ export function PortfolioFooter({ returnToIndex = false }: { returnToIndex?: boo
           <Link href="https://github.com/grasdouble/sebastien-lemouillour.fr" variant="underline">
             {t('footer.source')} <span aria-hidden="true">↗</span>
           </Link>
-          <Link href={returnToIndex ? PORTFOLIO_PATHS.signal : '#hero'} variant="underline">
-            {returnToIndex ? t('footer.index') : t('footer.top')}{' '}
-            <span aria-hidden="true">{returnToIndex ? '←' : '↑'}</span>
+          <Link href="#hero" variant="underline">
+            {t('footer.top')} <span aria-hidden="true">↑</span>
           </Link>
         </Cluster>
       </Cluster>

@@ -17,13 +17,16 @@ export function ExperienceSection() {
   return (
     <Container id="experience" as="section" size="lg" paddingBlock="spacious" aria-labelledby="experience-title">
       <Stack direction="vertical" spacing="comfortable">
-        <Text id="experience-title" as="h2" variant="h2" weight="bold">
+        <Text id="experience-title" as="h1" variant="h1" weight="bold">
           {t('experience.title')}
+        </Text>
+        <Text as="p" variant="body-large" color="secondary">
+          {t('hero.intro')}
         </Text>
         <ol className={styles.timeline} aria-labelledby="experience-title" role="list">
           <li className={styles['timeline-item']}>
             <Stack direction="vertical" spacing="default">
-              <Text as="h3" variant="h3" weight="semibold">
+              <Text as="h2" variant="h3" weight="semibold">
                 Talend → Qlik
               </Text>
               <ol className={styles.milestones} role="list">
@@ -34,7 +37,7 @@ export function ExperienceSection() {
                       {id === 'qlik' && <span>{t('experience.present')}</span>}
                     </Text>
                     <Stack direction="vertical" spacing="tight">
-                      <Text as="h4" variant="h5" weight="semibold">
+                      <Text as="h3" variant="h5" weight="semibold">
                         {t(`experience.entries.${id}.role`)}
                       </Text>
                       <Text as="p" variant="body" color="secondary">
@@ -48,7 +51,7 @@ export function ExperienceSection() {
           </li>
           <li className={styles['timeline-item']}>
             <Stack direction="vertical" spacing="tight">
-              <Text as="h3" variant="h4" weight="semibold">
+              <Text as="h2" variant="h4" weight="semibold">
                 Infotel · {t('experience.entries.infotel.role')}
               </Text>
               <Text as="p" variant="caption" color="secondary">
@@ -66,7 +69,7 @@ export function ExperienceSection() {
             {EARLIER_ROLES.map(({ id, company, start, end }) => (
               <li key={id} className={styles['timeline-item']}>
                 <Stack direction="vertical" spacing="tight">
-                  <Text as="h3" variant="h5" weight="semibold">
+                  <Text as="h2" variant="h5" weight="semibold">
                     {company} · {t(`experience.entries.${id}.role`)}
                   </Text>
                   <Text as="p" variant="caption" color="secondary">

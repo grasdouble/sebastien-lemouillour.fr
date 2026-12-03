@@ -1,56 +1,67 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Box, Button, Cluster, Container, Stack, Text } from '@grasdouble/lufa_design-system';
-import { diorama, dioramaMobile, PORTFOLIO_NAME } from '@grasdouble/slm_shared/portfolio';
+import { Container, Stack, Text } from '@grasdouble/lufa_design-system';
+import { PORTFOLIO_NAME } from '@grasdouble/slm_shared/portfolio';
 
+import { StudioNavigation } from '../../../StudioNavigation';
 import styles from './HeroSection.module.css';
+
+const nameBreak = PORTFOLIO_NAME.lastIndexOf(' ');
+const namePrefix = PORTFOLIO_NAME.slice(0, nameBreak);
+const nameEnd = PORTFOLIO_NAME.slice(nameBreak + 1);
+
+function replayLogo(event: React.PointerEvent<SVGSVGElement>) {
+  if (event.pointerType !== 'mouse') return;
+
+  const strokes = event.currentTarget.getAnimations({ subtree: true });
+  let firstStroke = Infinity;
+  for (const stroke of strokes) {
+    if (stroke.playState !== 'finished') return;
+    firstStroke = Math.min(firstStroke, stroke.effect?.getTiming().delay ?? 0);
+  }
+
+  // Skip the opening pause while keeping the stagger between strokes.
+  for (const stroke of strokes) {
+    stroke.currentTime = firstStroke;
+    stroke.play();
+  }
+}
 
 export function HeroSection() {
   const { t } = useTranslation('landing-page');
 
   return (
-    <Box id="hero" as="section" tabIndex={-1} className={styles['section-hero']}>
-      <Container size="lg" className={styles['hero-layout']} data-portfolio-hero-layout="">
-        <Stack direction="vertical" spacing="comfortable" align="start" data-portfolio-hero-copy="">
-          <Stack direction="vertical" spacing="compact">
-            <Text as="h1" variant="h1" weight="bold">
-              {PORTFOLIO_NAME}
-            </Text>
-            <Text as="p" variant="h4" weight="semibold" color="secondary" data-portfolio-role="">
-              {t('hero.subtitle')}
-            </Text>
-          </Stack>
-          <Text as="p" variant="body-large" color="secondary">
-            {t('hero.intro')}
-          </Text>
-          <Text as="p" variant="body" color="secondary">
-            {t('hero.personal')}
-          </Text>
-          <Cluster spacing="compact" data-portfolio-hero-actions="">
-            <Button as="a" href="#experience" appearance="outline" variant="neutral">
-              {t('hero.experience')}
-            </Button>
-            <Button as="a" href="#skills" appearance="outline" variant="neutral">
-              {t('hero.skills')}
-            </Button>
-            <Button as="a" href="#contact" appearance="outline" variant="neutral">
-              {t('contact.title')}
-            </Button>
-          </Cluster>
-        </Stack>
-        <img
-          src={diorama}
-          srcSet={`${dioramaMobile} 320w, ${diorama} 512w`}
-          sizes="(max-width: 34rem) 96px, 112px"
-          width={512}
-          height={512}
-          alt=""
-          aria-hidden="true"
-          className={styles['hero-logo']}
-          data-portfolio-diorama=""
-        />
-      </Container>
-    </Box>
+    <Container size="lg" className={styles['hero-layout']} data-portfolio-hero-layout="">
+      <Stack direction="vertical" spacing="comfortable" align="start" data-portfolio-hero-copy="">
+        <Text as="h1" variant="h1" weight="medium">
+          {namePrefix}{' '}
+          <span className={styles['hero-name-end']}>
+            {nameEnd}
+            <svg
+              aria-hidden="true"
+              className={styles['hero-logo']}
+              viewBox="0 0 48 48"
+              width="48"
+              height="48"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              onPointerEnter={replayLogo}
+            >
+              <path d="m16 18-7 6 7 6" pathLength="1" />
+              <path d="m28 13-8 22" pathLength="1" />
+              <path d="m32 18 7 6-7 6" pathLength="1" data-studio-wave-source="" />
+            </svg>
+          </span>
+        </Text>
+        <Text as="p" variant="body-large" data-portfolio-role="">
+          {t('hero.subtitle')}
+        </Text>
+        <StudioNavigation />
+      </Stack>
+    </Container>
   );
 }

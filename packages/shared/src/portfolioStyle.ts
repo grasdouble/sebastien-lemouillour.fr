@@ -1,16 +1,16 @@
-export const PORTFOLIO_PATHS = {
-  studio: '/',
-  signal: '/signal',
-} as const;
+export const STUDIO_HOME_PATH = '/';
+export const STUDIO_SECTIONS = ['experience', 'skills', 'projects', 'contact'] as const;
+export type StudioSection = (typeof STUDIO_SECTIONS)[number];
 
-export type PortfolioStyle = keyof typeof PORTFOLIO_PATHS;
-export const PORTFOLIO_STYLES = Object.keys(PORTFOLIO_PATHS) as PortfolioStyle[];
-export const SIGNAL_SECTIONS = ['profile', 'experience', 'kitia', 'grasdouble', 'contact'] as const;
+export function getStudioPath(section: StudioSection) {
+  return `/studio/${section}`;
+}
 
-export function getPortfolioStyle(pathname: string): PortfolioStyle | undefined {
-  const path = pathname.replace(/\/$/, '') || '/';
-  const direct = PORTFOLIO_STYLES.find((style) => PORTFOLIO_PATHS[style] === path);
-  if (direct) return direct;
-  if (SIGNAL_SECTIONS.some((section) => path === `${PORTFOLIO_PATHS.signal}/${section}`)) return 'signal';
-  return undefined;
+export function getStudioSection(pathname: string) {
+  const path = pathname.replace(/\/$/, '');
+  return STUDIO_SECTIONS.find((section) => getStudioPath(section) === path);
+}
+
+export function isStudioPath(pathname: string) {
+  return pathname === STUDIO_HOME_PATH || getStudioSection(pathname) !== undefined;
 }

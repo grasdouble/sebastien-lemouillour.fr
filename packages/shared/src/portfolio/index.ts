@@ -1,4 +1,4 @@
-export { diorama, dioramaMobile, grasdoublePanda, kitiaCatalog } from './assets';
+export { grasdoublePanda, kitiaCatalog } from './assets';
 export { EARLIER_ROLES, INFOTEL, RECENT_MILESTONES } from './experienceContent';
 export { PortfolioFooter } from './PortfolioFooter';
 export { PortfolioSkills } from './PortfolioSkills';

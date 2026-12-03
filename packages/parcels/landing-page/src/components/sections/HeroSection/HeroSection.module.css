@@ -1,28 +1,49 @@
-.section-hero {
-  padding-block: clamp(4rem, 9vw, 8rem);
+.hero-layout {
+  width: 100%;
+  min-width: 0;
+  padding-block: clamp(2rem, 8vh, 5rem);
 }
 
-.hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 1.5rem;
-  align-items: center;
+.hero-name-end {
+  white-space: nowrap;
 }
 
 .hero-logo {
-  width: min(100%, 22rem);
+  display: inline-block;
+  width: 0.96em;
   height: auto;
-  aspect-ratio: 1;
-  justify-self: center;
+  margin-inline-start: 0.12em;
+  vertical-align: -0.24em;
+  color: var(--portfolio-accent);
+  filter: drop-shadow(0 0.2rem 0.18rem rgb(0 0 0 / 65%))
+    drop-shadow(0 0 0.4rem color-mix(in srgb, currentColor 35%, transparent));
 }
 
-/* < md / 768px — aligns with --lufa-primitive-breakpoint-md, see DS issue #10 */
-@media (max-width: 767px) {
-  .hero-layout {
-    grid-template-columns: 1fr;
+.hero-logo path:nth-child(2) {
+  stroke: var(--portfolio-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-logo path {
+    stroke-dasharray: 1;
+    animation: studio-logo-draw 480ms ease-out 1.62s both;
   }
 
-  .hero-logo {
-    width: 12rem;
+  .hero-logo path:nth-child(2) {
+    animation-delay: 1.82s;
+  }
+
+  .hero-logo path:nth-child(3) {
+    animation-delay: 2.02s;
+  }
+}
+
+@keyframes studio-logo-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
   }
 }

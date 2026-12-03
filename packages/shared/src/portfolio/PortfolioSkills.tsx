@@ -96,7 +96,7 @@ export function PortfolioSkills() {
   return (
     <section id="skills" aria-labelledby="portfolio-skills-title" tabIndex={-1}>
       <Stack direction="vertical" spacing="compact">
-        <Text as="h2" id="portfolio-skills-title" variant="h4">
+        <Text as="h1" id="portfolio-skills-title" variant="h1">
           {t('skills.title')}
         </Text>
         <p>{t('skills.intro')}</p>
@@ -107,7 +107,7 @@ export function PortfolioSkills() {
               <Card key={id} padding="sm" radius="md" shadow="none">
                 <Stack direction="vertical" spacing="compact">
                   <Cluster spacing="tight" align="center" justify="space-between">
-                    <Text as="h3" id={headingId} variant="h5" weight="semibold">
+                    <Text as="h2" id={headingId} variant="h5" weight="semibold">
                       {t(`skills.groups.${id}`)}
                     </Text>
                     <span className="portfolio-skill-count">{t('skills.count', { count: skills.length })}</span>

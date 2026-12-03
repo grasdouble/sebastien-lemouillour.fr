@@ -7,63 +7,15 @@
     "skills": "Compétences",
     "sectionIndex": "Sections du portfolio"
   },
-  "signal": {
-    "hub": "Sommaire",
-    "profile": "Profil",
-    "profileLinks": "Raccourcis du profil",
-    "personalTitle": "En dehors du travail",
-    "kicker": "Ingénierie / Nantes / France",
-    "indexGroups": {
-      "career": "Parcours",
-      "projects": "Projets",
-      "connect": "Échanger"
-    },
-    "shortcuts": {
-      "profile": "Mes domaines d’intervention et quelques mots sur moi",
-      "experience": "Mon parcours, de mes premières missions à Qlik",
-      "kitia": "Pourquoi j’ai choisi de montrer les fichiers avant l’installation",
-      "grasdouble": "Le catalogue de mes outils et expérimentations",
-      "contact": "Où me trouver et comment me contacter"
-    },
-    "kitia": {
-      "title": "Dans le catalogue",
-      "caption": "Interface terminal de Kitia · Données de démonstration",
-      "steps": {
-        "search": {
-          "title": "Affiner la recherche",
-          "description": "On peut chercher par nom ou filtrer par type de ressource, catalogue et licence. J’ai placé ces filtres au-dessus des résultats pour qu’on puisse ajuster la recherche sans perdre la liste de vue."
-        },
-        "review": {
-          "title": "Lire les fichiers source",
-          "description": "Preview / audit permet de lire les fichiers de la ressource sélectionnée avant toute installation. J’en ai fait une action distincte : inspecter une ressource n’engage pas à l’ajouter."
-        },
-        "install": {
-          "title": "Choisir où l’installer",
-          "description": "L’installation est une décision à part : on peut ajouter la ressource au projet ou l’installer pour son compte utilisateur, selon l’outil cible. Elle apparaît ensuite dans l’inventaire."
-        }
-      }
-    },
-    "grasdouble": {
-      "kicker": "Projets personnels",
-      "destinations": "Où les retrouver",
-      "catalog": {
-        "title": "Catalogue de projets",
-        "description": "Découvrir les outils, sites et expérimentations publiés via Grasdouble."
-      },
-      "repositories": {
-        "title": "Dépôts GitHub",
-        "description": "Parcourir le code source et les dépôts publics."
-      }
-    },
-    "career": {
-      "current": "Poste actuel",
-      "previous": "Étapes précédentes",
-      "archive": "Début de parcours"
-    },
-    "contact": {
-      "message": "Pour échanger",
-      "invitation": "Pour discuter d’une opportunité, d’une collaboration ou d’un sujet frontend.",
-      "code": "Profils et code"
+  "studio": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "personal": "En dehors du travail",
+    "descriptions": {
+      "experience": "Le parcours professionnel de Sébastien Le Mouillour et ses domaines d’intervention en ingénierie frontend.",
+      "skills": "Les compétences techniques, outils et pratiques d’ingénierie de Sébastien Le Mouillour.",
+      "projects": "Le cas d’étude Kitia et le catalogue des projets Grasdouble.",
+      "contact": "Contacter Sébastien Le Mouillour sur LinkedIn ou retrouver ses profils GitHub."
     }
   },
   "skills": {
@@ -172,8 +124,7 @@
   },
   "footer": {
     "source": "Code du site",
-    "top": "Haut de page",
-    "index": "Sommaire de Signal"
+    "top": "Haut de page"
   },
   "seo": {
     "title": "Sébastien Le Mouillour — Principal Software Engineer",

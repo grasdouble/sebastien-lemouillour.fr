@@ -1,10 +1,5 @@
 {
-  "preferences": {
-    "label": "Préférences d’affichage"
-  },
-  "style": {
-    "label": "Version du portfolio",
-    "studio": "Studio",
-    "signal": "Signal"
+  "language": {
+    "label": "Langue"
   }
 }

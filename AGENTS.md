@@ -430,9 +430,11 @@ Use the workflow's built-in token to download Lufa packages so Dependabot-trigge
 
 ---
 
-## Portfolio navigation — Distinguish profile actions from the section directory
+## Studio background — Trigger the ripple from the completed logo
 
-When a request compares profile links in Studio and Signal, inspect the actions inside the profile card first. Signal’s section directory is shared across its dedicated views.
+On fine-pointer devices the Studio bands evolve over a fixed glyph grid unless reduced motion is enabled. The last stroke of the code mark triggers a wave through the same field on opening and after a hover replay.
 
-- ✅ Add or harmonize profile shortcuts inside `SignalProfile.tsx`; leave the section directory unchanged unless explicitly requested.
-- ❌ Restyle the shared directory to implement a request about the profile card.
+- ✅ Keep the opening drawing and ripple around the 2.5-second mark, and keep the field static with reduced motion or on touch-only devices.
+- ✅ Respond to the cursor by revealing and hiding glyphs along bands on the existing grid.
+- ✅ Treat `animationend` with zero elapsed time as a rewind, not as the completion of a logo redraw.
+- ❌ Repel glyphs into a circular hole, run a separate opening ripple timer, or trigger a ripple from ordinary pointer movement.

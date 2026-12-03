@@ -19,43 +19,57 @@
   text-rendering: optimizeLegibility;
 }
 
-:root[data-portfolio-style='studio'] .portfolio-main {
-  display: grid;
-  grid-template-columns: minmax(17rem, 0.66fr) minmax(0, 1.34fr);
-  align-items: start;
-  gap: clamp(2rem, 4vw, 3.75rem);
-  width: min(100% - 3rem, 78rem);
-  margin-inline: auto;
-  padding-block: clamp(1.75rem, 4vh, 3.5rem);
+#lufa-home:has([data-studio-home]) {
+  --studio-field-background: color-mix(in srgb, var(--portfolio-bg) 92%, black);
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--studio-field-background);
 }
 
-:root[data-portfolio-style='studio'] #hero {
-  align-self: stretch;
-  min-width: 0;
-  padding: 0;
-  scroll-margin-block-start: 1.5rem;
-}
-
-:root[data-portfolio-style='studio'] [data-portfolio-hero-layout] {
-  padding: clamp(1.5rem, 2.5vw, 2.5rem);
-  border: 1px solid var(--portfolio-border);
-  border-block-start: 2px solid var(--portfolio-accent);
-  border-radius: var(--portfolio-radius);
-  background: var(--portfolio-surface);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lufa-semantic-ui-spacing-comfortable);
+.studio-glyph-field {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  color: var(--portfolio-text);
+  pointer-events: none;
+}
+
+.portfolio-main,
+.studio-page-header {
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
   min-width: 0;
 }
 
-:root[data-portfolio-style='studio'] [data-portfolio-hero-copy] {
-  min-width: 0;
-  gap: var(--lufa-semantic-ui-spacing-default);
-  container-type: inline-size;
+.portfolio-main {
+  flex: 1;
+  padding-block-end: 3rem;
+  scroll-margin-block-start: 1rem;
+}
+
+:root[data-portfolio-style='studio'] #lufa-home .portfolio-main:focus {
+  outline: none;
+}
+
+.portfolio-main[data-studio-home] {
+  display: grid;
+  align-content: center;
+  min-block-size: calc(100svh - 4.5rem);
+  padding-block-end: 0;
+}
+
+.studio-page-header {
+  margin-block: 0.75rem 1.5rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--portfolio-border);
 }
 
 :root[data-portfolio-style='studio'] [data-portfolio-hero-copy] h1,
+:root[data-portfolio-style='studio'] .portfolio-content h1,
 :root[data-portfolio-style='studio'] .portfolio-content h2,
 :root[data-portfolio-style='studio'] .portfolio-content h3 {
   color: var(--portfolio-text);
@@ -64,9 +78,11 @@
 }
 
 :root[data-portfolio-style='studio'] [data-portfolio-hero-copy] h1 {
-  font-size: clamp(2.5rem, 3.4vw, 3.75rem);
-  text-wrap: balance;
+  font-family: var(--lufa-core-typography-code-font-family, ui-monospace, monospace);
+  font-size: clamp(2.15rem, 6vw, 3.5rem);
   line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 :root[data-portfolio-style='studio'] [data-portfolio-hero-copy] p {
@@ -82,27 +98,59 @@
   line-height: 1.4;
 }
 
-:root[data-portfolio-style='studio'] [data-portfolio-hero-actions] {
-  display: grid;
-  gap: var(--lufa-semantic-ui-spacing-compact);
-  width: 100%;
-}
-
-:root[data-portfolio-style='studio'] [data-portfolio-hero-actions] > a {
+.studio-navigation a {
   min-height: 2.75rem;
-  padding-inline: var(--lufa-semantic-ui-spacing-tight);
-  font-size: 0.875rem;
+  padding-inline: var(--lufa-semantic-ui-spacing-compact);
+  color: var(--portfolio-text);
+  font-family: var(--lufa-core-typography-code-font-family, ui-monospace, monospace);
 }
 
-@container (min-width: 19rem) {
-  :root[data-portfolio-style='studio'] [data-portfolio-hero-actions] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.studio-navigation a:is(:hover, :focus-visible, [aria-current='page']) {
+  background: var(--portfolio-raised);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.studio-navigation a:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 2px;
+}
+
+.studio-navigation a span[aria-hidden='true'] {
+  color: var(--portfolio-accent);
+}
+
+@media (width < 26rem) {
+  [data-studio-home] .studio-navigation > div {
+    display: grid;
+    justify-items: start;
+    gap: 0;
   }
 }
 
-:root[data-portfolio-style='studio'] [data-portfolio-diorama] {
-  width: min(100%, 7rem);
-  justify-self: center;
+[data-studio-motion='down'] {
+  --studio-enter-offset: 0.875rem;
+}
+
+[data-studio-motion='up'] {
+  --studio-enter-offset: -0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-studio-motion] {
+    animation: studio-page-enter 210ms ease-out;
+  }
+
+  .studio-navigation a {
+    transition: background-color 140ms ease-out;
+  }
+}
+
+@keyframes studio-page-enter {
+  from {
+    opacity: 0.65;
+    transform: translateY(var(--studio-enter-offset, 0));
+  }
 }
 
 :root[data-portfolio-style='studio'] .portfolio-content {
@@ -120,9 +168,9 @@
   scroll-margin-block-start: 1.5rem;
 }
 
-:root[data-portfolio-style='studio'] #experience {
-  padding-block-start: 0;
-  border-block-start: 0;
+:root[data-portfolio-style='studio'] .portfolio-content h1 {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.1;
 }
 
 :root[data-portfolio-style='studio'] .portfolio-content h2 {
@@ -180,7 +228,7 @@
   padding-inline: var(--lufa-semantic-ui-spacing-default);
 }
 
-:root[data-portfolio-style='studio'] #skills h2 {
+:root[data-portfolio-style='studio'] #skills h1 {
   font-weight: 700;
 }
 
@@ -194,7 +242,7 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-#skills .portfolio-skill-groups h3 {
+#skills .portfolio-skill-groups :is(h2, h3) {
   font-size: 1.05rem;
 }
 
@@ -246,32 +294,7 @@
   display: none;
 }
 
-@media (width > 56rem) and (min-height: 48rem) {
-  :root[data-portfolio-style='studio'] [data-portfolio-hero-layout] {
-    position: sticky;
-    inset-block-start: 1.5rem;
-  }
-}
-
 @media (max-width: 56rem) {
-  :root[data-portfolio-style='studio'] .portfolio-main {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    width: min(100% - 2rem, 52rem);
-    padding-block: 1rem 3rem;
-  }
-
-  :root[data-portfolio-style='studio'] [data-portfolio-hero-layout] {
-    padding: clamp(1.25rem, 6vw, 2rem);
-    grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.45fr);
-    align-items: center;
-    gap: 1rem;
-  }
-
-  :root[data-portfolio-style='studio'] [data-portfolio-hero-copy] h1 {
-    font-size: clamp(2.2rem, 10vw, 3.8rem);
-  }
-
   :root[data-portfolio-style='studio'] .portfolio-content {
     gap: 1rem;
   }
@@ -282,17 +305,11 @@
 }
 
 @media (max-width: 34rem) {
-  :root[data-portfolio-style='studio'] [data-portfolio-hero-layout],
   :root[data-portfolio-style='studio'] [data-portfolio-responsibility] {
     grid-template-columns: minmax(0, 1fr);
   }
 
   :root[data-portfolio-style='studio'] [data-portfolio-responsibility] {
     gap: var(--lufa-semantic-ui-spacing-tight);
-  }
-
-  :root[data-portfolio-style='studio'] [data-portfolio-diorama] {
-    width: min(100%, 6rem);
-    justify-self: start;
   }
 }

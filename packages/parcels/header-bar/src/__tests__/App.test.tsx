@@ -21,12 +21,11 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
 describe('App', () => {
   afterEach(cleanup);
 
-  it('offers language and version preferences together', () => {
+  it('offers language preferences', () => {
     render(<App />);
 
-    const preferences = within(screen.getByRole('group', { name: 'preferences.label' }));
+    const preferences = within(screen.getByRole('group', { name: 'language.label' }));
     expect(preferences.getByRole('button', { name: 'FR — Français' })).toBeTruthy();
     expect(preferences.getByRole('button', { name: 'EN — English' })).toBeTruthy();
-    expect(preferences.getByLabelText('style.label — style.studio')).toBeTruthy();
   });
 });

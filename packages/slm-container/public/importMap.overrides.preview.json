@@ -10,7 +10,6 @@
     "clsx": "http://localhost:4099/clsx.mjs",
     "@grasdouble/slm_parcel_header-bar": "http://localhost:4100/header-bar.mjs",
     "@grasdouble/slm_parcel_landing-page": "http://localhost:4101/home.mjs",
-    "@grasdouble/slm_parcel_signal": "http://localhost:4104/signal.mjs",
     "@grasdouble/lufa_design-system": "https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system@4.1.1"
   }
 }

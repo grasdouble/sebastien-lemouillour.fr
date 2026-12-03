@@ -1,6 +1,6 @@
 # @grasdouble/slm_parcel_landing-page
 
-The single-page professional portfolio for Sébastien Le Mouillour: frontend engineering profile, career timeline, Kitia case study, link to the Grasdouble project catalog, and contact.
+Studio is Sébastien Le Mouillour’s professional portfolio: a minimal home page and dedicated views for experience, technical skills, projects, and contact.
 
 ## Technology Stack
 
@@ -26,4 +26,4 @@ pnpm --filter @grasdouble/slm_parcel_landing-page build
 
 ## Integration
 
-The [container](../../slm-container/) loads this parcel at `/`. The career timeline is available at `/#experience`.
+The [container](../../slm-container/) loads Studio at `/` and under `/studio/experience`, `/studio/skills`, `/studio/projects`, and `/studio/contact`. Legacy links such as `/#experience` and `/#kitia` open the corresponding view.

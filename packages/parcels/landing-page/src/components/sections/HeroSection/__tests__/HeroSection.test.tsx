@@ -29,20 +29,16 @@ describe('HeroSection', () => {
   it('renders hero title and translated content', () => {
     render(<HeroSection />);
 
-    expect(screen.getByText('Sébastien Le Mouillour')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Sébastien Le Mouillour', level: 1 })).toBeTruthy();
     expect(screen.getByText('hero.subtitle')).toBeTruthy();
-    expect(screen.getByText('hero.intro')).toBeTruthy();
-    expect(screen.getByText('hero.personal')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'hero.experience' }).getAttribute('href')).toBe('#experience');
-    expect(screen.getByRole('link', { name: 'hero.skills' }).getAttribute('href')).toBe('#skills');
-    expect(screen.getByRole('link', { name: 'contact.title' }).getAttribute('href')).toBe('#contact');
+    expect(screen.getByRole('link', { name: 'hero.experience' }).getAttribute('href')).toBe('/studio/experience');
+    expect(screen.getByRole('link', { name: 'hero.skills' }).getAttribute('href')).toBe('/studio/skills');
+    expect(screen.getByRole('link', { name: 'studio.projects' }).getAttribute('href')).toBe('/studio/projects');
+    expect(screen.getByRole('link', { name: 'contact.title' }).getAttribute('href')).toBe('/studio/contact');
   });
 
-  it('renders the diorama image as decorative (aria-hidden)', () => {
-    render(<HeroSection />);
-
-    // Image is decorative — hidden from accessibility tree, no accessible name
-    const img = document.querySelector<HTMLImageElement>('img[aria-hidden="true"]');
-    expect(img).toBeTruthy();
+  it('keeps the decorative code mark out of the accessibility tree', () => {
+    const { container } = render(<HeroSection />);
+    expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
   });
 });

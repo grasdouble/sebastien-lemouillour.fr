@@ -17,9 +17,10 @@ export function LangSwitcher() {
   return (
     <Cluster spacing="tight">
       <Button
-        appearance={currentLang === 'fr' ? 'solid' : 'outline'}
+        appearance={currentLang === 'fr' ? 'solid' : 'ghost'}
         variant="neutral"
         size="sm"
+        radius="full"
         aria-pressed={currentLang === 'fr'}
         onClick={() => changeLang('fr')}
         lang="fr"
@@ -28,9 +29,10 @@ export function LangSwitcher() {
         FR
       </Button>
       <Button
-        appearance={currentLang === 'en' ? 'solid' : 'outline'}
+        appearance={currentLang === 'en' ? 'solid' : 'ghost'}
         variant="neutral"
         size="sm"
+        radius="full"
         aria-pressed={currentLang === 'en'}
         onClick={() => changeLang('en')}
         lang="en"
