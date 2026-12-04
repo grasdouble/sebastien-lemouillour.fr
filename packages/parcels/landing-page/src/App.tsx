@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Container, Stack, Text } from '@grasdouble/lufa_design-system';
@@ -26,7 +27,7 @@ import { StudioPointerField } from './StudioPointerField';
 
 type StudioLocation = {
   section: StudioSection | undefined;
-  motion?: 'down' | 'up' | 'across';
+  motion?: 'down' | 'up' | 'across' | 'snapshot';
 };
 
 const titles = {
@@ -36,18 +37,23 @@ const titles = {
   contact: 'contact.title',
 } as const satisfies Record<StudioSection, string>;
 
+function getDirection(from: StudioSection | undefined, to: StudioSection | undefined) {
+  return !from ? 'down' : !to ? 'up' : 'across';
+}
+
 function App() {
   const { t } = useTranslation('landing-page');
   const [{ section, motion }, setLocation] = useState<StudioLocation>(() => ({
     section: getStudioSection(window.location.pathname),
   }));
   const mainRef = useRef<HTMLElement>(null);
+  const transitionRef = useRef<ViewTransition | null>(null);
 
-  function showSection(next: StudioSection | undefined) {
+  function showSection(next: StudioSection | undefined, snapshot = false) {
     setLocation((previous) =>
       previous.section === next
         ? previous
-        : { section: next, motion: !previous.section ? 'down' : !next ? 'up' : 'across' }
+        : { section: next, motion: snapshot ? 'snapshot' : getDirection(previous.section, next) }
     );
   }
 
@@ -82,8 +88,33 @@ function App() {
     event.preventDefault();
     const next = getStudioSection(link.pathname);
     if (section === next) return;
-    window.history.pushState(null, '', link.href);
-    showSection(next);
+    const visit = (snapshot: boolean) => {
+      window.history.pushState(null, '', link.href);
+      showSection(next, snapshot);
+    };
+
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      visit(false);
+      return;
+    }
+
+    transitionRef.current?.skipTransition();
+    const scene = event.currentTarget;
+    const from = window.location.href;
+    scene.dataset.studioTransition = getDirection(section, next);
+    const transition = document.startViewTransition(() => {
+      if (transitionRef.current === transition && window.location.href === from) {
+        flushSync(() => visit(true));
+      }
+    });
+    transitionRef.current = transition;
+
+    const cleanup = () => {
+      if (transitionRef.current !== transition) return;
+      transitionRef.current = null;
+      delete scene.dataset.studioTransition;
+    };
+    void transition.finished.then(cleanup, cleanup);
   }
 
   const title = section ? t(titles[section]) : PORTFOLIO_NAME;
@@ -109,7 +140,7 @@ function App() {
         tabIndex={-1}
         aria-label={title}
         className="portfolio-main"
-        data-studio-motion={motion}
+        data-studio-motion={motion === 'snapshot' ? undefined : motion}
         data-studio-home={section ? undefined : ''}
       >
         {section ? (

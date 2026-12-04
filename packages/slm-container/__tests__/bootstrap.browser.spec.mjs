@@ -50,6 +50,80 @@ test('starts the production application without enabling devtools', async ({ pag
   expect(errors).toEqual([]);
 });
 
+test('paints the dark shell and the first view without waiting for CDN CSS', async ({ page }) => {
+  const cdnStyles = [];
+  await page.route(`${cdn}/**/style.css`, (route) => {
+    cdnStyles.push(route.request().url());
+    return route.abort();
+  });
+  await page.addInitScript(() => {
+    const sample = () => {
+      const body = document.body;
+      if (body && !document.documentElement.hasAttribute('data-first-shell-color')) {
+        document.documentElement.setAttribute('data-first-shell-color', getComputedStyle(body).backgroundColor);
+      }
+      if (document.querySelector('#lufa-container h1')) {
+        const spacing = getComputedStyle(document.documentElement).getPropertyValue(
+          '--lufa-semantic-ui-spacing-default'
+        );
+        document.documentElement.setAttribute('data-first-view-spacing', spacing.trim());
+      } else {
+        requestAnimationFrame(sample);
+      }
+    };
+    requestAnimationFrame(sample);
+  });
+
+  await page.goto('/');
+  await expect(page.locator('#lufa-container h1')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-first-view-spacing', /\S/);
+  await expect(page.locator('html')).toHaveAttribute('data-first-shell-color', 'rgb(21, 25, 23)');
+  expect(cdnStyles).toEqual([]);
+  await expect(page.getByRole('progressbar')).toBeHidden();
+});
+
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  test(`hands off the loading screen to Studio with motion set to ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    const { promise: landingGate, resolve: releaseLanding } = Promise.withResolvers();
+    await page.route(`${cdn}/@grasdouble/slm_parcel_landing-page@*`, async (route) => {
+      await landingGate;
+      await serveBuild(route);
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const loader = page.getByRole('progressbar');
+    const content = page.locator('#lufa-container');
+    await expect(loader).toBeVisible();
+    await expect(content.getByRole('heading', { level: 1 })).toHaveCount(0);
+
+    if (reducedMotion === 'no-preference') {
+      const crossfade = page.waitForFunction(() => {
+        const splash = document.getElementById('lufa-loader');
+        const content = document.getElementById('lufa-container');
+        const stroke = splash.querySelector('.lufa-loader-stroke');
+        const splashOpacity = Number(getComputedStyle(splash).opacity);
+        const contentOpacity = Number(getComputedStyle(content).opacity);
+        if (splashOpacity <= 0 || splashOpacity >= 1 || contentOpacity <= 0 || contentOpacity >= 1) return false;
+        return { strokeVisibility: getComputedStyle(stroke).visibility };
+      });
+      releaseLanding();
+      const sample = await crossfade;
+      expect(await sample.jsonValue()).toEqual({ strokeVisibility: 'visible' });
+    } else {
+      releaseLanding();
+    }
+
+    await expect(content.getByRole('heading', { level: 1 })).toBeVisible();
+    if (reducedMotion === 'reduce') {
+      await expect(content).toHaveCSS('animation-name', 'none');
+      await expect(page.locator('#lufa-loader')).toHaveCSS('transition-duration', '0s');
+    }
+    await expect(content).toHaveCSS('opacity', '1');
+    await expect(loader).toBeHidden();
+  });
+}
+
 test('still starts when localStorage is denied', async ({ page }) => {
   await page.addInitScript(() => {
     globalThis.Storage.prototype.setItem = () => {
@@ -70,6 +144,7 @@ test('offers a working retry after a CDN outage', async ({ page }) => {
   );
   await page.goto('/');
   await expect(page.getByRole('alert')).toContainText('chargée');
+  await expect(page.getByRole('progressbar')).toBeHidden();
   unavailable = false;
   await page.getByRole('button', { name: 'Réessayer' }).click();
   await expect(page.locator('#lufa-container h1')).toBeVisible();
@@ -122,6 +197,7 @@ test('keeps the Studio intro still and its shortcuts usable with reduced motion'
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await skills.press('Enter');
   await expect(page).toHaveURL('/studio/skills');
+  await expect(page.locator('#lufa-home')).not.toHaveAttribute('data-studio-transition');
   await expect(page.getByRole('main', { name: 'Compétences techniques' })).toBeFocused();
   await expect(glyphs).toHaveCount(0);
   expect(await page.locator('#hero').evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
@@ -157,6 +233,9 @@ test('animates the Studio glyph field and sends ripples from the completed logo 
   await expect.poll(() => glyphs.evaluate((canvas) => canvas.toDataURL())).not.toBe(firstFrame);
   await page.mouse.move(250, 280);
   expect(await readWave()).toEqual({ near: 0, far: 0 });
+  await logo.evaluate((element) =>
+    Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
+  );
 
   await expect.poll(async () => (await readWave()).near).toBeGreaterThan(0);
   expect(
@@ -174,6 +253,9 @@ test('animates the Studio glyph field and sends ripples from the completed logo 
   });
   expect(isRedrawing).toBe(true);
   expect(await readWave()).toEqual({ near: 0, far: 0 });
+  await logo.evaluate((element) =>
+    Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
+  );
   await expect.poll(async () => (await readWave()).near).toBeGreaterThan(0);
   await expect.poll(async () => (await readWave()).far).toBeGreaterThan(0);
 
@@ -195,7 +277,17 @@ test('supports legacy hashes, Studio navigation without a reload, and browser hi
   await expect(page.getByRole('heading', { name: 'Expérience', exact: true })).toBeInViewport();
   const timeOrigin = await page.evaluate(() => performance.timeOrigin);
   const navigation = page.getByRole('navigation', { name: 'Sections du portfolio' });
-  await navigation.getByRole('link', { name: 'Contact' }).click();
+  const contact = navigation.getByRole('link', { name: 'Contact' });
+  await contact.hover();
+  await expect(contact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  const textColor = await page.getByRole('heading', { name: 'Expérience', exact: true }).evaluate((heading) => {
+    return getComputedStyle(heading).color;
+  });
+  await expect(contact).toHaveCSS('color', textColor);
+  await expect
+    .poll(() => contact.locator('.studio-nav-label').evaluate((label) => getComputedStyle(label, '::after').scale))
+    .toMatch(/^1(?: 1)?$/);
+  await contact.click();
   await expect(page).toHaveURL('/studio/contact');
   await expect(page.getByRole('heading', { name: 'Contact', exact: true })).toBeInViewport();
   await expect(page).toHaveTitle('Contact — Sébastien Le Mouillour');
@@ -292,14 +384,49 @@ test('keeps the language when navigating between Studio views', async ({ page })
   await expect(page.getByRole('heading', { name: 'Expérience', exact: true })).toBeVisible();
 });
 
-test('keeps language preferences in the page flow', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 760 });
-  await page.goto('/studio/projects');
+test('places the language switch over the home background without covering the title', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await page.goto('/');
+
   const preferences = page.getByRole('group', { name: 'Langue' });
+  const title = page.getByRole('heading', { level: 1, name: 'Sébastien Le Mouillour' });
+  const glyphs = page.locator('canvas.studio-glyph-field');
+  await expect(title).toBeVisible();
   await expect(preferences).toBeInViewport();
-  await page.locator('#grasdouble').getByRole('link').first().scrollIntoViewIfNeeded();
-  await expect(preferences).not.toBeInViewport();
+  const background = await glyphs.boundingBox();
+  const switcher = await preferences.boundingBox();
+  const heading = await title.boundingBox();
+  expect(background.y).toBe(0);
+  expect(switcher.y + switcher.height).toBeLessThan(heading.y);
+
+  const english = preferences.getByRole('button', { name: 'EN — English' });
+  await english.click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
+
+for (const width of [320, 1024]) {
+  test(`places the language switch over internal Studio pages at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 760 });
+    await page.goto('/studio/projects');
+    const preferences = page.getByRole('group', { name: 'Langue' });
+    const navigation = page.getByRole('navigation', { name: 'Sections du portfolio' });
+    await expect(preferences).toBeInViewport();
+    await expect(navigation).toBeInViewport();
+
+    const studio = await page.locator('#lufa-home').boundingBox();
+    const switcher = await preferences.boundingBox();
+    const links = await navigation.boundingBox();
+    expect(studio.y).toBe(0);
+    if (width === 320) {
+      expect(switcher.y + switcher.height).toBeLessThan(links.y);
+      await page.locator('#grasdouble').getByRole('link').first().scrollIntoViewIfNeeded();
+      await expect(preferences).not.toBeInViewport();
+    } else {
+      expect(links.x + links.width).toBeLessThan(switcher.x);
+      expect(links.y).toBeLessThan(switcher.y + switcher.height);
+    }
+  });
+}
 
 test('opens the earlier career timeline by keyboard on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

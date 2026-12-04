@@ -1,46 +1,89 @@
+#lufa-loader,
+.lufa-loader-preview {
+  display: grid;
+  place-items: center;
+}
+
 #lufa-loader {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: fixed;
-  inset: 0;
-  top: 60px;
+  inset: 3.75rem 0 0;
+  z-index: 1;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  visibility: hidden;
   pointer-events: none;
 }
+
 #lufa-loader.visible {
   opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
 }
-.lufa-loader-dots {
-  display: flex;
-  gap: 10px;
+
+body:has(> #lufa-loader.visible):not(:has(> #lufa-container > *)) > #lufa-header {
+  visibility: hidden;
+}
+
+.lufa-loader-preview {
+  min-block-size: calc(100svh - 3.75rem);
+}
+
+.lufa-loader-prompt {
+  display: inline-flex;
   align-items: center;
+  gap: var(--lufa-semantic-ui-spacing-tight);
+  color: var(--portfolio-accent);
+  font: 1.5rem/1 var(--lufa-core-typography-code-font-family, ui-monospace, monospace);
 }
-.lufa-loader-dots span {
+
+.lufa-loader-track {
+  --loader-track-width: 4.5rem;
+  --loader-stroke-width: 1rem;
+  inline-size: var(--loader-track-width);
+  block-size: 0.125rem;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.lufa-loader-stroke {
   display: block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--lufa-core-color-brand-primary-default);
-  animation: lufa-pulse 1.2s ease-in-out infinite;
+  border-radius: 999px;
+  background-color: var(--portfolio-accent);
+  inline-size: var(--loader-stroke-width);
+  block-size: 100%;
 }
-.lufa-loader-dots span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.lufa-loader-dots span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-@keyframes lufa-pulse {
-  0%,
-  80%,
-  100% {
-    transform: scale(0.5);
-    opacity: 0.3;
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(> #startup-error[hidden]) > #lufa-loader {
+    transition:
+      opacity 220ms ease-out,
+      visibility 220ms;
   }
-  40% {
-    transform: scale(1);
-    opacity: 1;
+
+  body:has(> #lufa-loader.visible ~ #lufa-container #lufa-home) > :is(#lufa-header, #lufa-container) {
+    opacity: 0;
+  }
+
+  body:has(> #lufa-loader:not(.visible) ~ #lufa-container #lufa-home):has(> #startup-error[hidden])
+    > :is(#lufa-header, #lufa-container) {
+    animation: studio-startup-reveal 320ms ease-out;
+  }
+
+  .lufa-loader-stroke {
+    animation: studio-loader-scan 850ms ease-in-out infinite alternate;
+  }
+
+  #lufa-loader:not(.visible) .lufa-loader-stroke {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes studio-startup-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes studio-loader-scan {
+  to {
+    translate: calc(var(--loader-track-width) - var(--loader-stroke-width));
   }
 }

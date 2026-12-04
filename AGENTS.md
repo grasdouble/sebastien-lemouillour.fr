@@ -438,3 +438,12 @@ On fine-pointer devices the Studio bands evolve over a fixed glyph grid unless r
 - ✅ Respond to the cursor by revealing and hiding glyphs along bands on the existing grid.
 - ✅ Treat `animationend` with zero elapsed time as a rewind, not as the completion of a logo redraw.
 - ❌ Repel glyphs into a circular hole, run a separate opening ripple timer, or trigger a ripple from ordinary pointer movement.
+
+---
+
+## Container startup — Load critical CSS before rendering
+
+The initial document must load the shell and Lufa CSS together so that the first view cannot paint before its design tokens are available.
+
+- ✅ Link the container stylesheet from `index.html` and import Lufa’s installed stylesheet there.
+- ❌ Load required Lufa CSS with `preload` and switch the link to `stylesheet` after the page can already render.

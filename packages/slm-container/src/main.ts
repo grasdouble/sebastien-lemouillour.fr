@@ -6,7 +6,6 @@ import { initializeGoogleAnalytics } from '@grasdouble/slm_shared';
 import { getStudioPath, isStudioPath } from '@grasdouble/slm_shared/portfolio-routes';
 
 import './i18n';
-import './reset.css';
 import './portfolio/base.css';
 
 import { showStartupError } from './bootstrap';

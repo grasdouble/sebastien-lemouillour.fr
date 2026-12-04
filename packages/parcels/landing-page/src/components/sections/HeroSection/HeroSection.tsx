@@ -14,12 +14,15 @@ const nameEnd = PORTFOLIO_NAME.slice(nameBreak + 1);
 function replayLogo(event: React.PointerEvent<SVGSVGElement>) {
   if (event.pointerType !== 'mouse') return;
 
-  const strokes = event.currentTarget.getAnimations({ subtree: true });
+  const logo = event.currentTarget;
+  const strokes = logo.getAnimations({ subtree: true });
+  if (strokes.length === 0 || strokes.some((stroke) => stroke.playState !== 'finished')) return;
+
   let firstStroke = Infinity;
   for (const stroke of strokes) {
-    if (stroke.playState !== 'finished') return;
     firstStroke = Math.min(firstStroke, stroke.effect?.getTiming().delay ?? 0);
   }
+  logo.setAttribute('data-logo-replay', '');
 
   // Skip the opening pause while keeping the stagger between strokes.
   for (const stroke of strokes) {

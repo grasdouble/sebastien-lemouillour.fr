@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { createElement, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import type { Root } from 'react-dom/client';
 import { createRoot } from 'react-dom/client';
 
@@ -31,8 +32,10 @@ export function createPortfolioParcel(App: ComponentType) {
     mount: () => {
       const container = document.getElementById('lufa-container');
       if (!container) return Promise.reject(new Error('Portfolio container not found'));
-      root = createRoot(container);
-      root.render(createElement(App));
+      const view = createRoot(container);
+      root = view;
+      // single-spa signals readiness as soon as mount resolves.
+      flushSync(() => view.render(createElement(App)));
       return Promise.resolve();
     },
     unmount: () => {

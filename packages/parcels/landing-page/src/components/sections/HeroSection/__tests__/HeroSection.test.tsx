@@ -16,9 +16,9 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
   }: React.PropsWithChildren<{ as?: React.ElementType } & React.HTMLAttributes<HTMLElement>>) => (
     <As {...props}>{children}</As>
   ),
-  Button: ({ children, href }: React.PropsWithChildren<{ href: string }>) => <a href={href}>{children}</a>,
   Cluster: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   Container: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  Link: ({ children, href }: React.PropsWithChildren<{ href: string }>) => <a href={href}>{children}</a>,
   Stack: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   Text: ({ children, as: As = 'span' }: React.PropsWithChildren<{ as?: React.ElementType }>) => <As>{children}</As>,
 }));

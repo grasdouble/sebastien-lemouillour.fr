@@ -18,8 +18,10 @@ it('mounts and unmounts the active view, and reports a missing host', async () =
   document.body.append(host);
 
   await parcel.bootstrap();
-  await act(parcel.mount);
-  expect(host.querySelector('h1')?.textContent).toBe('Signal');
+  await act(async () => {
+    await parcel.mount();
+    expect(host.querySelector('h1')?.textContent).toBe('Signal');
+  });
   await act(parcel.unmount);
   expect(host.querySelector('h1')).toBeNull();
 });
