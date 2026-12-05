@@ -22,3 +22,5 @@ feat: feature Kitia, Wait What?, Ma Position GPS, and LexiGrid with dedicated pr
 feat: expand the technical skills catalog with AI tools and practices, frontend technologies, and development tooling. Give skills more readable tiles and individual icon animations.
 
 style: refresh the loading screen, page transitions, and interactive home background, with motion reduced or disabled according to user preferences.
+
+test: cover legacy route redirects and refresh unit coverage thresholds for the redesigned portfolio, which is also tested in Chromium.

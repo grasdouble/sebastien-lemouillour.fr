@@ -75,23 +75,31 @@ describe('container registration', () => {
     expect(showStartupError).toHaveBeenCalledOnce();
   });
 
-  it('redirects a retired project URL before initializing the Studio appearance', async () => {
-    window.history.replaceState(null, '', '/signal/kitia/?source=legacy');
+  it.each([
+    ['/signal/kitia/?source=legacy', '/studio/projects?source=legacy#kitia'],
+    ['/graphic/?source=legacy#grasdouble', '/studio/projects?source=legacy#grasdouble'],
+    ['/signal/grasdouble', '/studio/projects#grasdouble'],
+    ['/signal/contact?source=legacy', '/studio/contact?source=legacy'],
+    ['/experience/?source=legacy', '/studio/experience?source=legacy'],
+    ['/signal/experience#responsibilities', '/studio/experience#responsibilities'],
+    ['/#skills', '/studio/skills'],
+    ['/editorial?source=legacy', '/?source=legacy'],
+  ])('normalizes %s to %s before starting the container', async (source, destination) => {
+    window.history.replaceState(null, '', source);
+    // Load the entry point after setting the URL because it normalizes routes at import time.
     await import('../main');
 
-    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
-      '/studio/projects?source=legacy#kitia'
-    );
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe(destination);
     expect(document.documentElement.dataset.portfolioStyle).toBe('studio');
   });
 
-  it('resolves a legacy project link before activating the Studio parcel', async () => {
-    window.history.replaceState(null, '', '/graphic/?source=legacy#grasdouble');
+  it('leaves non-portfolio URLs and their appearance unchanged in production', async () => {
+    vi.stubEnv('DEV', false);
+    window.history.replaceState(null, '', '/learn?source=nav#catalog');
+    // Load the entry point after setting the production URL and environment.
     await import('../main');
 
-    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
-      '/studio/projects?source=legacy#grasdouble'
-    );
-    expect(document.documentElement.dataset.portfolioStyle).toBe('studio');
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe('/learn?source=nav#catalog');
+    expect(document.documentElement.dataset.portfolioStyle).toBeUndefined();
   });
 });
