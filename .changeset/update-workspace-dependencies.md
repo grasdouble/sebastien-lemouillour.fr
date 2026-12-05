@@ -65,6 +65,6 @@ style: give skill tiles more room, with larger icons above single-line labels. S
 
 feat: add Cypress, npm, OpenCode, SPA, and React Router to the skills catalog.
 
-style: reveal skill tiles in sequence and lift each tile on hover while its icon plays a distinct, clearly paced animation. Respect reduced-motion preferences.
+style: reveal skill tiles from fully transparent in a staggered sequence that alternates faster and slower entrances, and lift each tile on hover while its icon plays a distinct animation. Respect reduced-motion preferences.
 
 style: make fourteen skill icon animations easier to follow by giving their shapes more time to move and using distinct sequences.

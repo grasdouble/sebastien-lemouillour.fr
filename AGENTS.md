@@ -447,3 +447,13 @@ The initial document must load the shell and Lufa CSS together so that the first
 
 - ✅ Link the container stylesheet from `index.html` and import Lufa’s installed stylesheet there.
 - ❌ Load required Lufa CSS with `preload` and switch the link to `stylesheet` after the page can already render.
+
+---
+
+## Studio skills — Reveal tiles from fully transparent
+
+The stagger must be visible on first paint, not just detectable in the animation timings.
+
+- ✅ With motion enabled, start every tile at zero opacity, including during its delay. Verify an early tile is noticeably more visible than its neighbor mid-reveal.
+- ✅ With reduced motion enabled, show the tiles at full opacity immediately.
+- ❌ Start the reveal from partial opacity or use distinct durations alone as proof that the stagger is visible.

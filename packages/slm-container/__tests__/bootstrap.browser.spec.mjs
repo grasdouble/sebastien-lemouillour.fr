@@ -539,11 +539,39 @@ test('reveals the skills tiles in sequence when motion is enabled', async ({ pag
   const tiles = page.getByRole('list', { name: 'Frontend' }).getByRole('listitem');
   await expect(tiles.first()).not.toHaveCSS('animation-name', 'none');
 
-  const delays = await tiles.evaluateAll((items) =>
-    items.map((item) => Number.parseFloat(getComputedStyle(item).animationDelay))
+  const [early, next] = await tiles.evaluateAll((items) =>
+    items.slice(0, 2).map((tile) => {
+      const [entrance] = tile.getAnimations();
+      const originalTime = entrance.currentTime;
+      const opacity = [0, 160, 420].map((time) => {
+        entrance.currentTime = time;
+        return Number(getComputedStyle(tile).opacity);
+      });
+      entrance.currentTime = originalTime;
+      return opacity;
+    })
   );
-  expect(delays[1]).toBeGreaterThan(delays[0]);
-  expect(delays.at(-1)).toBeGreaterThan(delays[1]);
+  expect([early[0], next[0], next[1]]).toEqual([0, 0, 0]);
+  expect(early[2]).toBeGreaterThan(0.65);
+  expect(early[2] - next[2]).toBeGreaterThan(0.5);
+
+  const [first, second, ...rest] = await tiles.evaluateAll((items) =>
+    items.map((item) => {
+      const { animationDelay, animationDuration } = getComputedStyle(item);
+      const seconds = (value) => Number.parseFloat(value) / (value.endsWith('ms') ? 1000 : 1);
+      return { delay: seconds(animationDelay), duration: seconds(animationDuration) };
+    })
+  );
+  expect(first.duration).toBeGreaterThanOrEqual(0.5);
+  expect(second.duration - first.duration).toBeGreaterThanOrEqual(0.18);
+  expect(second.duration - rest[0].duration).toBeGreaterThanOrEqual(0.18);
+  expect(second.delay - first.delay).toBeGreaterThanOrEqual(0.04);
+  expect(rest.at(-1).delay).toBeGreaterThan(second.delay);
+  const allTiles = page.getByRole('region', { name: 'Compétences techniques' }).getByRole('listitem');
+  const durations = await allTiles.evaluateAll((items) =>
+    items.map((item) => getComputedStyle(item).animationDuration)
+  );
+  expect(new Set(durations).size).toBe(durations.length);
   await expect(tiles.last()).toHaveCSS('opacity', '1');
 });
 
@@ -626,6 +654,7 @@ test('opens Studio’s technical skills directly and keeps the catalog readable 
   const skills = page.getByRole('region', { name: 'Compétences techniques' });
   await expect(page.getByRole('heading', { level: 1, name: 'Compétences techniques' })).toBeInViewport();
   await expect(skills.getByRole('listitem').first()).toHaveCSS('animation-name', 'none');
+  await expect(skills.getByRole('listitem').first()).toHaveCSS('opacity', '1');
   for (const [group, label] of [
     ['Tests et qualité', 'Cypress'],
     ['Outillage', 'npm'],
