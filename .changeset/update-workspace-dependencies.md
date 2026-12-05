@@ -68,3 +68,5 @@ feat: add Cypress, npm, OpenCode, SPA, and React Router to the skills catalog.
 style: reveal skill tiles from fully transparent in a staggered sequence that alternates faster and slower entrances, and lift each tile on hover while its icon plays a distinct animation. Respect reduced-motion preferences.
 
 style: make fourteen skill icon animations easier to follow by giving their shapes more time to move and using distinct sequences.
+
+feat: highlight the role of team AI point of contact in Studio’s areas of focus and Qlik experience, including training and sharing best practices.

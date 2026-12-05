@@ -41,13 +41,16 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
 
 describe('ResponsibilitiesSection', () => {
   afterEach(cleanup);
-  it('presents the three areas of responsibility', () => {
+  it('leads with the AI point of contact and retains the other areas of responsibility', () => {
     render(<ResponsibilitiesSection />);
 
     expect(screen.getByRole('region', { name: 'responsibilities.title' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'responsibilities.architecture.title' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'responsibilities.quality.title' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'responsibilities.teams.title' })).toBeTruthy();
+    expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'responsibilities.ai.title',
+      'responsibilities.architecture.title',
+      'responsibilities.quality.title',
+      'responsibilities.teams.title',
+    ]);
   });
 });
 

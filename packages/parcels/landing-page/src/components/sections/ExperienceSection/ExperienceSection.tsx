@@ -17,9 +17,6 @@ export function ExperienceSection({ headingId }: { headingId: string }) {
   return (
     <Container id="experience" as="section" size="lg" aria-labelledby={headingId}>
       <Stack direction="vertical" spacing="comfortable">
-        <Text as="p" variant="body-large" color="secondary">
-          {t('hero.intro')}
-        </Text>
         <ol className={styles.timeline} aria-labelledby={headingId} role="list">
           <li className={styles['timeline-item']}>
             <Stack direction="vertical" spacing="default">

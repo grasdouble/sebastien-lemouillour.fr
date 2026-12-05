@@ -1,7 +1,6 @@
 {
   "hero": {
-    "subtitle": "Principal Software Engineer — frontend specialist",
-    "intro": "At Qlik, I work on frontend architecture and production reliability while supporting the engineering team.",
+    "subtitle": "Principal Frontend Engineer — Engineering with AI",
     "personal": "Outside work, I enjoy time with my family, swimming, and playing squash.",
     "experience": "Experience",
     "skills": "Skills",
@@ -40,6 +39,10 @@
   },
   "responsibilities": {
     "title": "Areas of focus",
+    "ai": {
+      "title": "AI point of contact",
+      "description": "I help the team bring AI into its development workflow by exploring tools, setting up training, sharing best practices, and identifying where AI can make a real difference."
+    },
     "architecture": {
       "title": "Frontend architecture",
       "description": "Designing and evolving React and TypeScript applications, working on both the features and the architecture that supports them."
@@ -60,7 +63,7 @@
     "entries": {
       "qlik": {
         "role": "Transition to Qlik",
-        "description": "After Qlik acquired Talend, I continued as Principal Software Engineer within the same team."
+        "description": "After Qlik acquired Talend, I continued as Principal Software Engineer on the same team. I’m also the team’s AI point of contact: I set up training and share best practices to help colleagues bring AI into their development workflow."
       },
       "talendPrincipal": {
         "role": "Principal Software Engineer",

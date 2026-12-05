@@ -340,6 +340,14 @@ test('redirects retired portfolio URLs to Studio and retains shared section link
   await page.goto('/#responsibilities');
   await expect(page).toHaveURL('/studio/experience#responsibilities');
   await expect(page.getByRole('heading', { name: 'Domaines d’intervention' })).toBeInViewport();
+  const responsibilities = page.getByRole('region', { name: 'Domaines d’intervention' });
+  await expect(responsibilities.getByRole('heading', { level: 3 }).first()).toHaveText('Référent IA');
+  await expect(responsibilities.getByText(/formations.*bonnes pratiques/)).toBeVisible();
+  await page.getByRole('button', { name: 'EN — English' }).click();
+  const areasOfFocus = page.getByRole('region', { name: 'Areas of focus' });
+  await expect(areasOfFocus.getByRole('heading', { level: 3 }).first()).toHaveText('AI point of contact');
+  await expect(areasOfFocus.getByText(/training.*best practices/)).toBeVisible();
+  await page.getByRole('button', { name: 'FR — Français' }).click();
   await page.goto('/#contact');
   await expect(page).toHaveURL('/studio/contact');
   await expect(page.getByRole('heading', { level: 1, name: 'Contact' })).toBeInViewport();

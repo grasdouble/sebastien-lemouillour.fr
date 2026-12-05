@@ -5,7 +5,7 @@ import { Card, Container, Stack, Text } from '@grasdouble/lufa_design-system';
 
 import styles from '../section.module.css';
 
-const RESPONSIBILITIES = ['architecture', 'quality', 'teams'] as const;
+const RESPONSIBILITIES = ['ai', 'architecture', 'quality', 'teams'] as const;
 
 export function ResponsibilitiesSection() {
   const { t } = useTranslation('landing-page');
