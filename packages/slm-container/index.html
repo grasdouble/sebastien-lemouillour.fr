@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="lufa">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sebastien-lemouillour.fr</title>
+    <meta name="color-scheme" content="dark" />
+    <title>Sébastien Le Mouillour — Principal Software Engineer</title>
     <!-- Preconnect to external origins used by design system and parcels -->
     <link rel="preconnect" href="https://cdn.sebastien-lemouillour.fr" crossorigin />
     <link rel="dns-prefetch" href="https://cdn.sebastien-lemouillour.fr" />
@@ -12,36 +13,27 @@
     <link rel="dns-prefetch" href="https://esm.sh" />
     <meta
       name="description"
-      content="Portfolio de Sébastien Lemouillour — expériences, tutoriels techniques sur l'IA, le tooling et l'architecture front-end."
+      content="Portfolio de Sébastien Le Mouillour, Principal Software Engineer spécialisé en frontend : parcours professionnel, architecture frontend et conception de Kitia."
     />
     <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://sebastien-lemouillour.fr" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="sebastien-lemouillour.fr" />
-    <meta property="og:title" content="sebastien-lemouillour.fr" />
+    <meta property="og:title" content="Sébastien Le Mouillour — Principal Software Engineer" />
     <meta
       property="og:description"
-      content="Portfolio de Sébastien Lemouillour — expériences, tutoriels techniques sur l'IA, le tooling et l'architecture front-end."
+      content="Portfolio de Sébastien Le Mouillour, Principal Software Engineer spécialisé en frontend : parcours professionnel, architecture frontend et conception de Kitia."
     />
     <meta property="og:url" content="https://sebastien-lemouillour.fr" />
-    <!-- Load design system CSS asynchronously to eliminate render-blocking (410ms saving) -->
-    <link
-      rel="preload"
-      href="https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system@%LUFA_DS_VERSION%/style.css"
-      as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
-    />
+    <link rel="stylesheet" href="/src/reset.css" />
   </head>
   <body>
     <import-map-overrides-full show-when-local-storage="devtools"></import-map-overrides-full>
     <div id="lufa-header"></div>
-    <div id="lufa-loader" aria-hidden="true">
-      <div class="lufa-loader-dots">
-        <span></span>
-        <span></span>
-        <span></span>
+    <div id="lufa-loader" class="visible">
+      <div class="lufa-loader-prompt" role="progressbar" aria-label="Chargement" lang="fr">
+        <span aria-hidden="true">›</span>
+        <span class="lufa-loader-track" aria-hidden="true"><span class="lufa-loader-stroke"></span></span>
       </div>
     </div>
     <div id="lufa-container"></div>

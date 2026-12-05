@@ -1,33 +1,25 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Box, Button, Container, Stack, Text } from '@grasdouble/lufa_design-system';
+import { Button, Container, Stack, Text } from '@grasdouble/lufa_design-system';
 
-import sectionStyles from '../section.module.css';
-
-export function ContactSection() {
+export function ContactSection({ headingId }: { headingId: string }) {
   const { t } = useTranslation('landing-page');
 
   return (
-    <Container id="contact" as="section" size="lg" paddingBlock="spacious">
-      <Stack direction="vertical" spacing="comfortable" align="center">
-        <Stack direction="vertical" spacing="compact" align="center">
-          <Text as="h2" variant="h2" weight="bold" align="center" color="primary">
-            {t('contact.title')}
-          </Text>
-          <Box className={sectionStyles['section-title-accent']} />
-        </Stack>
-        <Text as="p" variant="body-large" align="center" color="secondary">
+    <Container id="contact" as="section" size="lg" aria-labelledby={headingId}>
+      <Stack direction="vertical" spacing="comfortable">
+        <Text as="p" variant="body-large" color="secondary">
           {t('contact.tagline')}
         </Text>
-        <Stack direction="horizontal" spacing="compact" wrap justify="center">
+        <Stack direction="horizontal" spacing="compact" wrap justify="start">
           <Button
             as="a"
             href="https://www.linkedin.com/in/sebastienlemouillour/"
             target="_blank"
             rel="noopener noreferrer"
-            type="solid"
-            variant="info"
+            appearance="solid"
+            variant="primary"
             size="md"
             iconLeft="user"
           >
@@ -38,7 +30,7 @@ export function ContactSection() {
             href="https://github.com/noofreuuuh"
             target="_blank"
             rel="noopener noreferrer"
-            type="outline"
+            appearance="outline"
             variant="neutral"
             size="md"
             iconLeft="external-link"
@@ -50,7 +42,7 @@ export function ContactSection() {
             href="https://github.com/smouillour"
             target="_blank"
             rel="noopener noreferrer"
-            type="outline"
+            appearance="outline"
             variant="neutral"
             size="md"
             iconLeft="external-link"

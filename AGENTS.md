@@ -308,6 +308,15 @@ Parcel bundles are distributed via CDN as single files. Dynamic imports (`await 
 
 ---
 
+## Portfolio variants — Separate interaction models
+
+When portfolio variants need different information architecture or interactions, give them independently routed parcels and share content, not page structure.
+
+- ✅ Let a chapter-based portfolio and a route-based section index own their markup, navigation, and styles; reuse the bilingual copy, assets, and factual data.
+- ❌ Add global style flags or hidden duplicate controls to one landing page when variants need different navigation or content order.
+
+---
+
 ## Test files — Colocalize in `__tests__` at the same level as source
 
 All test files must be placed in a `__tests__` folder **at the same directory level as the file being tested**, not in a central location.
@@ -418,3 +427,33 @@ Use the workflow's built-in token to download Lufa packages so Dependabot-trigge
 - ✅ For cross-repository packages, grant `sebastien-lemouillour.fr` **Read** access under each package's **Manage Actions access** settings.
 - ❌ Require `LUFA_CI_SECRET_READ` solely for package downloads or recommend duplicating that PAT into Dependabot secrets before considering `GITHUB_TOKEN`.
 - ✅ Evaluate credentials used for pushing commits or triggering other workflows separately; package download access does not establish that those operations can use the same token.
+
+---
+
+## Studio background — Trigger the ripple from the completed logo
+
+On fine-pointer devices the Studio bands evolve over a fixed glyph grid unless reduced motion is enabled. The last stroke of the code mark triggers a wave through the same field on opening and after a hover replay.
+
+- ✅ Keep the opening drawing and ripple around the 2.5-second mark, and keep the field static with reduced motion or on touch-only devices.
+- ✅ Respond to the cursor by revealing and hiding glyphs along bands on the existing grid.
+- ✅ Treat `animationend` with zero elapsed time as a rewind, not as the completion of a logo redraw.
+- ❌ Repel glyphs into a circular hole, run a separate opening ripple timer, or trigger a ripple from ordinary pointer movement.
+
+---
+
+## Container startup — Load critical CSS before rendering
+
+The initial document must load the shell and Lufa CSS together so that the first view cannot paint before its design tokens are available.
+
+- ✅ Link the container stylesheet from `index.html` and import Lufa’s installed stylesheet there.
+- ❌ Load required Lufa CSS with `preload` and switch the link to `stylesheet` after the page can already render.
+
+---
+
+## Studio skills — Reveal tiles from fully transparent
+
+The stagger must be visible on first paint, not just detectable in the animation timings.
+
+- ✅ With motion enabled, start every tile at zero opacity, including during its delay. Verify an early tile is noticeably more visible than its neighbor mid-reveal.
+- ✅ With reduced motion enabled, show the tiles at full opacity immediately.
+- ❌ Start the reveal from partial opacity or use distinct durations alone as proof that the stagger is visible.

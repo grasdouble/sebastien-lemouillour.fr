@@ -1,12 +1,5 @@
 {
-  "nav": {
-    "home": "Accueil",
-    "experience": "Expérience"
-  },
-  "aria": {
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
-    "mainNav": "Navigation principale",
-    "mobileNav": "Navigation mobile"
+  "language": {
+    "label": "Langue"
   }
 }

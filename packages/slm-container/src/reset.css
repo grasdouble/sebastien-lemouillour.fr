@@ -1,3 +1,12 @@
+@import '@grasdouble/lufa_design-system/style.css';
+@import './loader.css';
+
+:root {
+  --portfolio-bg: #151917;
+  --portfolio-text: #f0f3ee;
+  --portfolio-accent: #b7df9d;
+}
+
 *,
 *::before,
 *::after {
@@ -8,6 +17,6 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--lufa-semantic-ui-background-page);
-  color: var(--lufa-semantic-ui-text-primary);
+  background-color: var(--portfolio-bg);
+  color: var(--portfolio-text);
 }

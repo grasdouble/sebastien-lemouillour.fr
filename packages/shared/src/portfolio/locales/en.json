@@ -1,0 +1,152 @@
+{
+  "hero": {
+    "subtitle": "Principal Frontend Engineer — Engineering with AI",
+    "personal": "Outside work, I enjoy time with my family, swimming, and playing squash.",
+    "experience": "Experience",
+    "skills": "Skills",
+    "sectionIndex": "Portfolio sections"
+  },
+  "studio": {
+    "home": "Home",
+    "projects": "Projects",
+    "personal": "Outside work",
+    "descriptions": {
+      "experience": "Career timeline and frontend engineering focus of Sébastien Le Mouillour.",
+      "skills": "Technical skills, tools, and engineering practices of Sébastien Le Mouillour.",
+      "projects": "Explore Kitia, Wait What?, Ma Position GPS, LexiGrid, and the Grasdouble project catalog.",
+      "contact": "Contact Sébastien Le Mouillour on LinkedIn or find his GitHub profiles."
+    }
+  },
+  "skills": {
+    "title": "Technical skills",
+    "intro": "Tools and practices I’ve used at work or in my own projects.",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "groups": {
+      "frontend": "Frontend",
+      "architecture": "Architecture",
+      "quality": "Testing and quality",
+      "tooling": "Tooling",
+      "ai": "AI"
+    },
+    "practices": {
+      "designSystems": "Design systems",
+      "microfrontends": "Micro-frontends",
+      "monorepos": "Monorepos",
+      "agentAuthoring": "Creating AI agents",
+      "skillAuthoring": "Authoring skills"
+    }
+  },
+  "responsibilities": {
+    "title": "Areas of focus",
+    "ai": {
+      "title": "AI point of contact",
+      "description": "I help the team bring AI into its development workflow by exploring tools, setting up training, sharing best practices, and identifying where AI can make a real difference."
+    },
+    "architecture": {
+      "title": "Frontend architecture",
+      "description": "Designing and evolving React and TypeScript applications, working on both the features and the architecture that supports them."
+    },
+    "quality": {
+      "title": "Quality and reliability",
+      "description": "Improving testing and product stability. At Talend, that meant reducing deployment risk on the TMC cloud platform."
+    },
+    "teams": {
+      "title": "Supporting engineering teams",
+      "description": "Helping the team make technical decisions and deliver complex features, from design through release."
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "present": "Present",
+    "earlier": "Explore my earlier career",
+    "entries": {
+      "qlik": {
+        "role": "Transition to Qlik",
+        "description": "After Qlik acquired Talend, I continued as Principal Software Engineer on the same team. I’m also the team’s AI point of contact: I set up training and share best practices to help colleagues bring AI into their development workflow."
+      },
+      "talendPrincipal": {
+        "role": "Principal Software Engineer",
+        "description": "I took on frontend architecture work, supported the engineering team, and improved the quality and stability of TMC."
+      },
+      "talendSenior": {
+        "role": "From Frontend Developer to Senior",
+        "description": "At Talend, I led complex TMC features and worked to reduce production risk."
+      },
+      "infotel": {
+        "role": "Full-stack Developer",
+        "description": "Building Angular and Ionic applications for Bureau Veritas marked my shift towards frontend development."
+      },
+      "erdf": {
+        "role": "Technical Lead — ERDF TAMARIS",
+        "description": "I coordinated the team’s move from Paris to Nantes and led maintenance of the field activity scheduling application."
+      },
+      "poleEmploi": {
+        "role": "Software Engineer — Pôle Emploi",
+        "description": "I trained new team members and helped rebuild the search module for GUPPI, a job-offer repository."
+      },
+      "ministry": {
+        "role": "Software Engineer — Ministry of the Interior",
+        "description": "I progressed from maintaining four applications to owning an application and leading a six-person team."
+      },
+      "iminfo": {
+        "role": "Programmer Analyst",
+        "description": "I created and delivered Java and jQuery training and contributed to a train black-box analysis project for Faiveley Transport."
+      }
+    }
+  },
+  "studioProjects": {
+    "featuredTitle": "Featured projects",
+    "visit": "Open {{name}}",
+    "cases": {
+      "wait-what": {
+        "summary": "I pick technical topics from my research, conversations, and reading, then explore them in more depth with AI.",
+        "imageAlt": "Wait What? banner with a technical study index and a magnifying glass.",
+        "caption": "Wait What? · Technical study catalog",
+        "decision": "From topic to report",
+        "rationale": "I give the topic to AI. It researches the subject, analyzes the information it gathers, and writes a report summarizing its findings. You can then read the report in the Wait What? online catalog.",
+        "steps": ["Choose a topic", "Research and analyze", "Write a report"]
+      },
+      "ma-position-gps": {
+        "summary": "Find and share your GPS coordinates, or open them in Google Maps, Waze, or Apple Maps.",
+        "imageAlt": "Ma Position GPS banner with a map and a location pin.",
+        "caption": "Ma Position GPS · Browser geolocation",
+        "decision": "Get a useful position without keeping a history",
+        "rationale": "The service asks for permission, then shows latitude, longitude, and estimated accuracy. It does not keep a location history; sharing or looking up an approximate address is up to you.",
+        "steps": ["Allow location access", "Check coordinates and accuracy", "Share or open in a maps app"]
+      },
+      "lexigrid": {
+        "summary": "Play word search online and find hidden words in a grid of letters.",
+        "imageAlt": "LexiGrid banner with words highlighted in a grid of letters.",
+        "caption": "LexiGrid · Online word search",
+        "decision": "Play at your own pace, without an account",
+        "rationale": "The browser generates puzzles in three sizes and saves progress locally. You can play with a keyboard, mouse, or touchscreen, or print the current puzzle with or without the answers.",
+        "steps": ["Choose a grid size", "Find the hidden words", "Solve the mystery word"]
+      },
+      "kitia": {
+        "summary": "I built Kitia to make it easier to manage and share AI resources (skills, agents, and instructions) across development tools.",
+        "imageAlt": "Catalog in Kitia’s terminal dashboard, with search filters, results, and a preview of the selected resource.",
+        "caption": "Kitia catalog · Terminal dashboard",
+        "decision": "From shared catalogs to your projects",
+        "rationale": "A GitHub repository serves as a catalog you can share with your team. In Kitia, each person can review a resource’s files, install it in a supported tool, and find it again in their inventory.",
+        "steps": ["Add a catalog", "Choose a resource to install", "Find it again in the inventory"]
+      }
+    },
+    "catalogDescription": "Browse the tools, websites, and experiments I publish through Grasdouble."
+  },
+  "contact": {
+    "title": "Contact",
+    "tagline": "An opportunity, a collaboration, or just want to chat?",
+    "linkedin": "Contact me on LinkedIn",
+    "githubPersonal": "Personal GitHub",
+    "githubPro": "Professional GitHub"
+  },
+  "footer": {
+    "source": "Site source code",
+    "top": "Back to top"
+  },
+  "seo": {
+    "title": "Sébastien Le Mouillour — Principal Software Engineer",
+    "description": "Portfolio of Sébastien Le Mouillour, Principal Software Engineer specializing in frontend: career timeline, frontend architecture, and the design of Kitia."
+  }
+}

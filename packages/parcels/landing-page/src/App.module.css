@@ -1,7 +1,13 @@
 /* Lufa Microfrontend Home — root wrapper */
 
 .lufa-home {
-  min-height: 100vh;
-  background-color: var(--lufa-semantic-ui-background-page);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background-color: var(--portfolio-bg, var(--lufa-semantic-ui-background-page));
   color: var(--lufa-semantic-ui-text-primary);
+}
+
+.lufa-home main section[id] {
+  scroll-margin-block-start: 1.5rem;
 }

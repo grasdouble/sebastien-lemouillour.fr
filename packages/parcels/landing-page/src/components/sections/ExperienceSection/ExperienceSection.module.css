@@ -1,0 +1,89 @@
+.timeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lufa-semantic-ui-spacing-comfortable);
+  margin: 0;
+  padding: 0 0 0 var(--lufa-semantic-ui-spacing-default);
+  border-inline-start: 1px solid var(--lufa-semantic-ui-border-default);
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  min-width: 0;
+  padding-inline-start: var(--lufa-semantic-ui-spacing-compact);
+}
+
+.timeline-item::before {
+  position: absolute;
+  top: 0.35rem;
+  inset-inline-start: calc(-1 * var(--lufa-semantic-ui-spacing-default) - 0.3rem);
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--lufa-semantic-ui-border-default);
+  border-radius: var(--lufa-semantic-ui-border-radius-full);
+  background: var(--lufa-semantic-ui-background-page);
+  content: '';
+}
+
+.milestones {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.milestones > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lufa-semantic-ui-spacing-tight);
+  padding: var(--lufa-semantic-ui-spacing-default);
+  border-block-end: 1px solid var(--lufa-semantic-ui-border-default);
+}
+
+.milestones > [data-current] {
+  border: 1px solid var(--lufa-semantic-ui-border-default);
+  border-inline-start: 3px solid var(--lufa-semantic-ui-border-strong);
+  border-radius: var(--lufa-semantic-ui-border-radius-default);
+  background: var(--lufa-semantic-ui-background-surface-default);
+}
+
+.milestone-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--lufa-semantic-ui-spacing-tight);
+}
+
+.milestone-date span {
+  color: var(--lufa-semantic-ui-text-primary);
+  font-weight: 600;
+}
+
+@container (min-width: 24rem) {
+  .milestones > li {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--lufa-semantic-ui-spacing-default);
+  }
+
+  .milestone-date {
+    flex-direction: column;
+  }
+}
+
+.older-experience {
+  border-block-start: 1px solid var(--lufa-semantic-ui-border-default);
+}
+
+.older-experience summary {
+  width: fit-content;
+  padding-block: var(--lufa-semantic-ui-spacing-compact);
+  color: var(--lufa-semantic-ui-text-primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.older-experience[open] .timeline {
+  margin-block-start: var(--lufa-semantic-ui-spacing-default);
+}

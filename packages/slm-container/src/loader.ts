@@ -1,7 +1,3 @@
-import './loader.css';
-
-const DOTS_HTML = `<div class="lufa-loader-dots"><span></span><span></span><span></span></div>`;
-
 const loaderEl = document.getElementById('lufa-loader');
 
 export const showLoader = () => loaderEl?.classList.add('visible');
@@ -11,11 +7,12 @@ export const loaderPreview = {
   bootstrap: () => Promise.resolve(),
   mount: () => {
     const el = document.getElementById('lufa-container');
-    if (!el) return Promise.resolve();
-    el.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:center;height:calc(100vh - 60px);">
-        ${DOTS_HTML}
-      </div>`;
+    const indicator = loaderEl?.firstElementChild;
+    if (!el || !indicator) return Promise.resolve();
+    const preview = document.createElement('div');
+    preview.className = 'lufa-loader-preview';
+    preview.append(indicator.cloneNode(true));
+    el.replaceChildren(preview);
     return Promise.resolve();
   },
   unmount: () => {

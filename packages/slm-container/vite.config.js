@@ -1,14 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { externalizeDeps } from 'vite-plugin-externalize-deps';
 
 import reactPreamblePlugin from '@grasdouble/slm_plugin_vite_react-preamble';
 
 import { PARCELS } from './src/parcels.ts';
-
-const dsPkgPath = resolve(import.meta.dirname, 'node_modules/@grasdouble/lufa_design-system/package.json');
-const dsVersion = JSON.parse(readFileSync(dsPkgPath, 'utf8')).version;
 
 const BASE_URL = 'https://sebastien-lemouillour.fr';
 
@@ -26,8 +21,8 @@ const sitemapGeneratorPlugin = () => ({
   name: 'slm-sitemap-generator',
   generateBundle() {
     const today = new Date().toISOString().split('T')[0];
-    // Exclude always-active parcels (e.g. header-bar) — they have no public routes.
-    const indexEntries = PARCELS.filter((p) => !('alwaysActive' in p)).map(({ name }) => ({
+    // Alternative presentations share the canonical Studio profile.
+    const indexEntries = PARCELS.filter((parcel) => 'path' in parcel && parcel.path === '/').map(({ name }) => ({
       loc: `${BASE_URL}/${name}/sitemap.xml`,
       lastmod: today,
     }));
@@ -35,17 +30,9 @@ const sitemapGeneratorPlugin = () => ({
   },
 });
 
-/** Injects %LUFA_DS_VERSION% in index.html so the CDN stylesheet URL always
- *  matches the version installed by pnpm — no manual sync needed. */
-const dsVersionPlugin = () => ({
-  name: 'lufa-ds-version',
-  transformIndexHtml: (html) => html.replaceAll('%LUFA_DS_VERSION%', dsVersion),
-});
-
 export default defineConfig(() => {
   return {
     plugins: [
-      dsVersionPlugin(),
       sitemapGeneratorPlugin(),
       externalizeDeps({
         deps: false,

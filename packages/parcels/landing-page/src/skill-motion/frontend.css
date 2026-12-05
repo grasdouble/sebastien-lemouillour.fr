@@ -1,0 +1,229 @@
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='React'] path {
+  animation: studio-skill-react-orbits 950ms ease-in-out;
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='React'] circle {
+  animation: studio-skill-react-nucleus 950ms ease-in-out;
+}
+
+@keyframes studio-skill-react-orbits {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes studio-skill-react-nucleus {
+  42% {
+    scale: 1.45;
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='TypeScript'] path:first-of-type {
+  animation: studio-skill-typescript-type 840ms ease-out;
+}
+
+@keyframes studio-skill-typescript-type {
+  0%,
+  14% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  46% {
+    clip-path: inset(0 48% 0 0);
+  }
+
+  58% {
+    clip-path: inset(0 48% 0 0);
+  }
+
+  84%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='React Router'] path:first-of-type {
+  animation: studio-skill-react-router-trace 840ms ease-out;
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='React Router'] path:not(:first-of-type) {
+  animation: studio-skill-react-router-node 630ms ease-out 130ms backwards;
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='React Router'] path:nth-of-type(3) {
+  animation-delay: 210ms;
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='React Router'] path:nth-of-type(4) {
+  animation-delay: 290ms;
+}
+
+@keyframes studio-skill-react-router-trace {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  75%,
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes studio-skill-react-router-node {
+  from {
+    scale: 0.3;
+    opacity: 0.25;
+  }
+
+  55% {
+    scale: 1.2;
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='TanStack Router'] path {
+  animation: studio-skill-tanstack-fork 920ms ease-in-out;
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='TanStack Router'] circle:not(:first-of-type) {
+  animation: studio-skill-tanstack-destination 600ms ease-out 270ms backwards;
+}
+
+@keyframes studio-skill-tanstack-fork {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  80%,
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes studio-skill-tanstack-destination {
+  from {
+    scale: 0.65;
+    opacity: 0.35;
+  }
+
+  62% {
+    scale: 1.3;
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='Redux'] path {
+  animation: studio-skill-redux-loop 900ms ease-in-out;
+}
+
+@keyframes studio-skill-redux-loop {
+  28% {
+    rotate: -26deg;
+    scale: 0.9;
+  }
+
+  70% {
+    rotate: 15deg;
+    scale: 1.05;
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='CSS Modules'] svg {
+  animation: studio-skill-cssmodules-scope 1090ms ease-in-out;
+}
+
+@keyframes studio-skill-cssmodules-scope {
+  from,
+  to {
+    clip-path: inset(0);
+    scale: 1;
+    translate: 0;
+  }
+
+  22% {
+    clip-path: inset(0 62% 0 0);
+    scale: 1.04;
+    translate: -5px 0;
+  }
+
+  68% {
+    clip-path: inset(0);
+    scale: 1.23;
+    translate: 2px 0;
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='Angular'] svg {
+  animation: studio-skill-angular-facet 870ms ease-in-out;
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='Angular'] path:last-of-type {
+  animation: studio-skill-angular-glint 870ms ease-in-out;
+}
+
+@keyframes studio-skill-angular-facet {
+  38% {
+    transform: perspective(65px) rotateY(44deg) rotateZ(-7deg);
+  }
+
+  72% {
+    transform: perspective(65px) rotateY(-12deg) rotateZ(2deg);
+  }
+}
+
+@keyframes studio-skill-angular-glint {
+  34% {
+    opacity: 0.18;
+  }
+
+  66% {
+    opacity: 0.75;
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='Ionic'] path {
+  transform-box: view-box;
+  animation: studio-skill-ionic-satellite 1040ms cubic-bezier(0.35, 0, 0.22, 1);
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='Ionic'] circle {
+  animation: studio-skill-ionic-core 1040ms ease-in-out;
+}
+
+@keyframes studio-skill-ionic-satellite {
+  to {
+    rotate: -360deg;
+  }
+}
+
+@keyframes studio-skill-ionic-core {
+  55% {
+    scale: 0.73;
+    opacity: 0.62;
+  }
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='i18n'] ellipse {
+  animation: studio-skill-i18n-longitude 900ms ease-in-out;
+}
+
+:where(.portfolio-skill-tiles > li:hover) [data-skill-icon='i18n'] path {
+  animation: studio-skill-i18n-latitude 900ms ease-in-out;
+}
+
+@keyframes studio-skill-i18n-longitude {
+  24%,
+  76% {
+    scale: 0.12 1;
+  }
+
+  50% {
+    scale: 1.85 1;
+  }
+}
+
+@keyframes studio-skill-i18n-latitude {
+  50% {
+    scale: 0.86 1.24;
+  }
+}

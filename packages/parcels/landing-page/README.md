@@ -1,15 +1,6 @@
 # @grasdouble/slm_parcel_landing-page
 
-Home page microfrontend for the Lufa platform. Demonstrates Single-SPA microfrontend integration patterns.
-
-## Overview
-
-This microfrontend serves as the landing/home page of the Lufa application. It showcases:
-
-- Independent development and deployment
-- Integration with the main container
-- Use of shared design system components
-- Routing within a microfrontend
+Studio is Sébastien Le Mouillour’s professional portfolio: a minimal home page and dedicated views for experience, technical skills, projects, and contact.
 
 ## Technology Stack
 
@@ -27,7 +18,7 @@ This microfrontend serves as the landing/home page of the Lufa application. It s
 pnpm --filter @grasdouble/slm_parcel_landing-page dev
 
 # Or start with main container
-pnpm app:mf:dev
+pnpm slm:dev
 
 # Build
 pnpm --filter @grasdouble/slm_parcel_landing-page build
@@ -35,9 +26,4 @@ pnpm --filter @grasdouble/slm_parcel_landing-page build
 
 ## Integration
 
-This microfrontend is registered in the [main-container](../main-container/) and loaded at the `/home` route.
-
-## Related
-
-- [Main Container](../main-container/) - Container application
-- [Microfrontends Overview](../README.md) - Architecture documentation
+The [container](../../slm-container/) loads Studio at `/` and under `/studio/experience`, `/studio/skills`, `/studio/projects`, and `/studio/contact`. Legacy links such as `/#experience` and `/#kitia` open the corresponding view.

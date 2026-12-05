@@ -9,7 +9,6 @@
     "i18next-browser-languagedetector": "http://localhost:4099/i18next-browser-languagedetector.mjs",
     "clsx": "http://localhost:4099/clsx.mjs",
     "@grasdouble/slm_parcel_header-bar": "http://localhost:4100/header-bar.mjs",
-    "@grasdouble/slm_parcel_landing-page": "http://localhost:4101/home.mjs",
-    "@grasdouble/slm_parcel_professional-experience": "http://localhost:4102/professional-experience.mjs"
+    "@grasdouble/slm_parcel_landing-page": "http://localhost:4101/home.mjs"
   }
 }

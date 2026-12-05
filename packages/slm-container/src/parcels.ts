@@ -6,10 +6,11 @@
  * runtime and build-time code can import it safely.
  */
 
-export type ParcelConfig = { name: string; alwaysActive: true } | { name: string; path: string };
+import { STUDIO_HOME_PATH } from '@grasdouble/slm_shared/portfolio-routes';
+
+type ParcelConfig = { name: string; alwaysActive: true } | { name: string; path: string };
 
 export const PARCELS: ParcelConfig[] = [
   { name: 'header-bar', alwaysActive: true },
-  { name: 'landing-page', path: '/' },
-  { name: 'professional-experience', path: '/experience' },
+  { name: 'landing-page', path: STUDIO_HOME_PATH },
 ];

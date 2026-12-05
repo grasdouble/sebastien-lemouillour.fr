@@ -1,6 +1,29 @@
-/* header-bar root wrapper */
+.preferences {
+  display: flex;
+  justify-content: flex-end;
+  width: min(100% - 2rem, 78rem);
+  margin-inline: auto;
+  padding-block: 0.375rem 0.25rem;
+}
 
-.lufa-header-bar {
-  background-color: var(--lufa-semantic-ui-background-surface-default);
-  border-bottom: 1px solid var(--lufa-semantic-ui-border-default);
+.switcher {
+  padding: 0.1875rem;
+  border: 1px solid var(--lufa-semantic-ui-border-default);
+  border-radius: 999px;
+  background: var(--lufa-semantic-ui-background-surface-default);
+}
+
+.switcher button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-family: var(--portfolio-heading-font, monospace);
+}
+
+.switcher button[aria-pressed='true'] {
+  background-color: color-mix(
+    in srgb,
+    var(--lufa-semantic-ui-border-strong) 18%,
+    var(--lufa-semantic-ui-background-surface-default)
+  );
+  font-weight: 700;
 }

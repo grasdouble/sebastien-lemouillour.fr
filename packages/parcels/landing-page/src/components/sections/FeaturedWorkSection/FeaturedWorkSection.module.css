@@ -1,0 +1,103 @@
+.featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lufa-semantic-ui-spacing-default);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-grid li {
+  display: grid;
+}
+
+.catalog {
+  grid-column: 1 / -1;
+}
+
+.card-layout {
+  display: grid;
+  gap: var(--lufa-semantic-ui-spacing-compact);
+}
+
+@media (min-width: 40rem) {
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog .card-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}
+
+.project-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--lufa-semantic-ui-border-radius-default);
+}
+
+.project-link {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--lufa-semantic-ui-border-radius-large);
+}
+
+.project-link h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.project-link:is(:hover, :focus-visible) h3 {
+  text-decoration-thickness: 2px;
+}
+
+.case-intro {
+  max-inline-size: 64ch;
+}
+
+.case-preview {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--lufa-semantic-ui-border-default);
+  border-radius: var(--lufa-semantic-ui-border-radius-default);
+  background: var(--lufa-semantic-ui-background-surface-default);
+}
+
+.case-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-preview figcaption {
+  padding: var(--lufa-semantic-ui-spacing-compact) var(--lufa-semantic-ui-spacing-default);
+  border-block-start: 1px solid var(--lufa-semantic-ui-border-default);
+  color: var(--lufa-semantic-ui-text-secondary);
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--lufa-semantic-ui-spacing-compact);
+  margin: 0;
+  padding: 0;
+  list-style: decimal-leading-zero inside;
+}
+
+.workflow li {
+  padding: var(--lufa-semantic-ui-spacing-compact);
+  border: 1px solid var(--lufa-semantic-ui-border-default);
+  border-radius: var(--lufa-semantic-ui-border-radius-default);
+}
+
+.workflow li::marker {
+  color: var(--lufa-semantic-ui-border-strong);
+  font-family: var(--lufa-core-typography-code-font-family);
+  font-size: 0.875rem;
+}

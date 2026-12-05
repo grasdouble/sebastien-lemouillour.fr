@@ -1,80 +1,52 @@
 import type { LifeCycles } from 'single-spa';
 import { addErrorHandler, registerApplication, start } from 'single-spa';
 
+import type { StudioSection } from '@grasdouble/slm_shared/portfolio-routes';
 import { initializeGoogleAnalytics } from '@grasdouble/slm_shared';
+import { getStudioPath, isStudioPath } from '@grasdouble/slm_shared/portfolio-routes';
 
 import './i18n';
-import './reset.css';
+import './portfolio/base.css';
 
 import { showStartupError } from './bootstrap';
 import { hideLoader, loaderPreview, showLoader } from './loader';
 import { PARCELS } from './parcels';
 
-const THEME_STORAGE_KEY = 'lufa-theme-name';
-const DEFAULT_THEME = 'ocean';
+const legacyStudioSections: Partial<Record<string, StudioSection>> = {
+  '#experience': 'experience',
+  '#responsibilities': 'experience',
+  '#skills': 'skills',
+  '#kitia': 'projects',
+  '#grasdouble': 'projects',
+  '#contact': 'contact',
+};
 
-/**
- * Dynamically loads a theme CSS file on demand.
- * The switch-case allows Vite to statically analyze each import and code-split them.
- * The 'lufa' base theme is already included in the DS main style.css — no separate file needed.
- */
-async function loadThemeCss(theme: string): Promise<void> {
-  switch (theme) {
-    case 'ocean':
-      await import('@grasdouble/lufa_design-system-themes/ocean.css');
-      break;
-    case 'forest':
-      await import('@grasdouble/lufa_design-system-themes/forest.css');
-      break;
-    case 'matrix':
-      await import('@grasdouble/lufa_design-system-themes/matrix.css');
-      break;
-    case 'cyberpunk':
-      await import('@grasdouble/lufa_design-system-themes/cyberpunk.css');
-      break;
-    case 'sunset':
-      await import('@grasdouble/lufa_design-system-themes/sunset.css');
-      break;
-    case 'nordic':
-      await import('@grasdouble/lufa_design-system-themes/nordic.css');
-      break;
-    case 'volcano':
-      await import('@grasdouble/lufa_design-system-themes/volcano.css');
-      break;
-    case 'coffee':
-      await import('@grasdouble/lufa_design-system-themes/coffee.css');
-      break;
-    case 'volt':
-      await import('@grasdouble/lufa_design-system-themes/volt.css');
-      break;
-    case 'steampunk':
-      await import('@grasdouble/lufa_design-system-themes/steampunk.css');
-      break;
+function normalizeLegacyStudioLocation() {
+  const { pathname, search, hash } = window.location;
+  const path = pathname.replace(/\/$/, '');
+  const isRetiredHome = /^\/(?:editorial|graphic|signal(?:\/profile)?)$/.test(path);
+  if (path === '/signal/kitia' || path === '/signal/grasdouble') {
+    const project = path.slice('/signal/'.length);
+    window.history.replaceState(window.history.state, '', `${getStudioPath('projects')}${search}#${project}`);
+  } else if (path === '/signal/contact') {
+    window.history.replaceState(window.history.state, '', `${getStudioPath('contact')}${search}${hash}`);
+  } else if (path === '/experience' || path === '/signal/experience') {
+    window.history.replaceState(window.history.state, '', `${getStudioPath('experience')}${search}${hash}`);
+  } else if (pathname === '/' || isRetiredHome) {
+    const section = legacyStudioSections[hash];
+    if (section) {
+      const anchor = hash === `#${section}` ? '' : hash;
+      window.history.replaceState(window.history.state, '', `${getStudioPath(section)}${search}${anchor}`);
+    } else if (isRetiredHome) {
+      window.history.replaceState(window.history.state, '', `/${search}${hash}`);
+    }
   }
 }
 
-function getInitialTheme(): string {
-  try {
-    return localStorage.getItem(THEME_STORAGE_KEY) ?? DEFAULT_THEME;
-  } catch {
-    return DEFAULT_THEME;
-  }
-}
+normalizeLegacyStudioLocation();
+window.addEventListener('hashchange', normalizeLegacyStudioLocation);
 
-// Load the active theme immediately to avoid flash of unstyled content.
-void loadThemeCss(getInitialTheme());
-
-// Load new theme CSS whenever data-theme changes (user switches themes).
-// After the CSS is applied, notify Mermaid diagrams (and any other consumers)
-// that they can safely re-read DS tokens via the `lufa-theme-ready` event.
-new MutationObserver(() => {
-  const theme = document.documentElement.getAttribute('data-theme');
-  if (theme) {
-    void loadThemeCss(theme).then(() => {
-      document.dispatchEvent(new CustomEvent('lufa-theme-ready', { detail: { theme } }));
-    });
-  }
-}).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+if (isStudioPath(window.location.pathname)) document.documentElement.dataset.portfolioStyle = 'studio';
 
 initializeGoogleAnalytics(import.meta.env.VITE_GOOGLE_ANALYTICS_ID);
 
@@ -88,7 +60,7 @@ const loadApp =
 
 function buildActiveWhen(parcel: (typeof PARCELS)[number]): (location: Location) => boolean {
   if ('alwaysActive' in parcel) return () => true;
-  return (location) => location.pathname === parcel.path;
+  return (location: Location) => isStudioPath(location.pathname);
 }
 
 registerApplication({

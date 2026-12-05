@@ -28,13 +28,13 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
     children,
     onClick,
     'aria-label': ariaLabel,
-    'data-active': dataActive,
+    'aria-pressed': pressed,
   }: React.PropsWithChildren<Record<string, unknown>>) => (
     <button
       type="button"
       onClick={onClick as React.MouseEventHandler<HTMLButtonElement> | undefined}
       aria-label={ariaLabel as string | undefined}
-      data-active={String(dataActive)}
+      aria-pressed={pressed as boolean}
     >
       {children}
     </button>
@@ -58,32 +58,32 @@ describe('LangSwitcher', () => {
 
   it('renders FR and EN buttons', () => {
     render(<LangSwitcher />);
-    expect(screen.getByLabelText('Switch language to French')).toBeTruthy();
-    expect(screen.getByLabelText('Switch language to English')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'FR — Français' }).textContent).toBe('FR');
+    expect(screen.getByRole('button', { name: 'EN — English' }).textContent).toBe('EN');
   });
 
   it('shows FR as active when language is French', () => {
     mockState.language = 'fr';
     render(<LangSwitcher />);
-    const frBtn = screen.getByLabelText('Switch language to French');
-    const enBtn = screen.getByLabelText('Switch language to English');
-    expect(frBtn.getAttribute('data-active')).toBe('true');
-    expect(enBtn.getAttribute('data-active')).toBe('false');
+    const frBtn = screen.getByRole('button', { name: 'FR — Français' });
+    const enBtn = screen.getByRole('button', { name: 'EN — English' });
+    expect(frBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(enBtn.getAttribute('aria-pressed')).toBe('false');
   });
 
   it('shows EN as active when language is English', () => {
     mockState.language = 'en';
     render(<LangSwitcher />);
-    const frBtn = screen.getByLabelText('Switch language to French');
-    const enBtn = screen.getByLabelText('Switch language to English');
-    expect(frBtn.getAttribute('data-active')).toBe('false');
-    expect(enBtn.getAttribute('data-active')).toBe('true');
+    const frBtn = screen.getByRole('button', { name: 'FR — Français' });
+    const enBtn = screen.getByRole('button', { name: 'EN — English' });
+    expect(frBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(enBtn.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('calls changeLanguage and dispatches event when clicking EN', () => {
     const dispatchSpy = vi.spyOn(window, 'dispatchEvent');
     render(<LangSwitcher />);
-    fireEvent.click(screen.getByLabelText('Switch language to English'));
+    fireEvent.click(screen.getByRole('button', { name: 'EN — English' }));
 
     expect(mockState.changeLanguage).toHaveBeenCalledWith('en');
     const event = dispatchSpy.mock.calls.at(-1)?.[0] as CustomEvent;
@@ -96,7 +96,7 @@ describe('LangSwitcher', () => {
     mockState.language = 'en';
     const dispatchSpy = vi.spyOn(window, 'dispatchEvent');
     render(<LangSwitcher />);
-    fireEvent.click(screen.getByLabelText('Switch language to French'));
+    fireEvent.click(screen.getByRole('button', { name: 'FR — Français' }));
 
     expect(mockState.changeLanguage).toHaveBeenCalledWith('fr');
     const event = dispatchSpy.mock.calls.at(-1)?.[0] as CustomEvent;

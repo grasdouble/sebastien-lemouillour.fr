@@ -1,17 +1,21 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { Box } from '@grasdouble/lufa_design-system';
+import { LangSwitcher } from '@grasdouble/slm_shared';
 
 import './i18n';
 
 import styles from './App.module.css';
-import { NavBar } from './components';
 
 function App() {
+  const { t } = useTranslation('header-bar');
+
   return (
-    <Box id="lufa-header-bar" className={styles['lufa-header-bar']}>
-      <NavBar />
-    </Box>
+    <div className={styles.preferences}>
+      <div className={styles.switcher} role="group" aria-label={t('language.label')}>
+        <LangSwitcher />
+      </div>
+    </div>
   );
 }
 

@@ -1,0 +1,156 @@
+{
+  "hero": {
+    "subtitle": "Principal Frontend Engineer — Engineering with AI",
+    "personal": "En dehors du code, j’aime passer du temps en famille, nager et jouer au squash.",
+    "experience": "Expérience",
+    "skills": "Compétences",
+    "sectionIndex": "Sections du portfolio"
+  },
+  "studio": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "personal": "En dehors du travail",
+    "descriptions": {
+      "experience": "Le parcours professionnel de Sébastien Le Mouillour et ses domaines d’intervention en ingénierie frontend.",
+      "skills": "Les compétences techniques, outils et pratiques d’ingénierie de Sébastien Le Mouillour.",
+      "projects": "Découvrez Kitia, Wait What?, Ma Position GPS, LexiGrid et le catalogue de projets Grasdouble.",
+      "contact": "Contacter Sébastien Le Mouillour sur LinkedIn ou retrouver ses profils GitHub."
+    }
+  },
+  "skills": {
+    "title": "Compétences techniques",
+    "intro": "Outils et pratiques que j’ai utilisés au travail ou dans mes projets.",
+    "count_one": "{{count}} élément",
+    "count_other": "{{count}} éléments",
+    "groups": {
+      "frontend": "Frontend",
+      "architecture": "Architecture",
+      "quality": "Tests et qualité",
+      "tooling": "Outillage",
+      "ai": "IA"
+    },
+    "practices": {
+      "designSystems": "Design systems",
+      "microfrontends": "Micro-frontends",
+      "monorepos": "Monorepos",
+      "agentAuthoring": "Création d’agents",
+      "skillAuthoring": "Création de skills"
+    }
+  },
+  "responsibilities": {
+    "title": "Domaines d’intervention",
+    "ai": {
+      "title": "Référent IA",
+      "description": "J’aide l’équipe à intégrer l’IA dans son travail de développement : j’explore les outils, mets en place des formations, partage les bonnes pratiques et aide à identifier les usages où l’IA apporte une réelle valeur."
+    },
+    "architecture": {
+      "title": "Architecture frontend",
+      "description": "Concevoir et faire évoluer des applications React et TypeScript, en travaillant aussi bien sur les fonctionnalités que sur l’architecture qui les soutient."
+    },
+    "quality": {
+      "title": "Qualité et fiabilité",
+      "description": "Renforcer les tests et la stabilité du produit. Chez Talend, cela passait par la réduction des risques de mise en production sur la plateforme cloud TMC."
+    },
+    "teams": {
+      "title": "Accompagnement d’équipe",
+      "description": "Aider l’équipe à prendre des décisions techniques et à mener des fonctionnalités complexes, de leur conception à leur livraison."
+    }
+  },
+  "experience": {
+    "title": "Expérience",
+    "present": "Aujourd’hui",
+    "earlier": "Voir le début de mon parcours",
+    "entries": {
+      "qlik": {
+        "role": "Passage chez Qlik",
+        "description": "Après le rachat de Talend, j’ai poursuivi mon travail de Principal Software Engineer au sein de la même équipe. J’y suis aussi référent IA : je mets en place des formations et partage les bonnes pratiques pour aider l’équipe à intégrer l’IA dans son travail de développement."
+      },
+      "talendPrincipal": {
+        "role": "Principal Software Engineer",
+        "description": "J’ai pris en charge des sujets d’architecture frontend, accompagné l’équipe et contribué à la qualité et à la stabilité de TMC."
+      },
+      "talendSenior": {
+        "role": "Du développement frontend au rôle de Senior",
+        "description": "Chez Talend, j’ai piloté des fonctionnalités complexes de TMC et travaillé à réduire les risques en production."
+      },
+      "infotel": {
+        "role": "Développeur fullstack",
+        "description": "Les applications Angular et Ionic pour Bureau Veritas ont marqué mon virage vers le frontend."
+      },
+      "erdf": {
+        "role": "Référent technique — ERDF TAMARIS",
+        "description": "J’ai coordonné le transfert de l’équipe de Paris à Nantes et encadré la maintenance de l’application de planification des interventions terrain."
+      },
+      "poleEmploi": {
+        "role": "Ingénieur développement — Pôle Emploi",
+        "description": "J’ai formé de nouveaux collaborateurs et participé à la refonte du module de consultation du référentiel d’offres d’emploi GUPPI."
+      },
+      "ministry": {
+        "role": "Ingénieur développement — Ministère de l’Intérieur",
+        "description": "De la maintenance de quatre applications à la responsabilité d’application et à l’encadrement d’une équipe de six personnes."
+      },
+      "iminfo": {
+        "role": "Analyste programmeur",
+        "description": "J’ai conçu et animé des formations Java et jQuery et contribué à un projet d’analyse des boîtes noires de trains pour Faiveley Transport."
+      }
+    }
+  },
+  "studioProjects": {
+    "featuredTitle": "Projets à découvrir",
+    "visit": "Ouvrir {{name}}",
+    "cases": {
+      "wait-what": {
+        "summary": "Je choisis des sujets techniques au fil de mes recherches, de mes discussions et de mes lectures, puis je les approfondis avec l’IA.",
+        "imageAlt": "Bannière de Wait What? avec un index d’études techniques et une loupe.",
+        "caption": "Wait What? · Catalogue d’études techniques",
+        "decision": "Du sujet au rapport",
+        "rationale": "Je soumets le sujet à l’IA. Elle mène les recherches, analyse les informations recueillies et rédige un rapport qui synthétise ses conclusions. Vous pouvez ensuite consulter ce rapport dans le catalogue de Wait What? en ligne.",
+        "steps": ["Choisir un sujet", "Rechercher et analyser", "Rédiger un rapport"]
+      },
+      "ma-position-gps": {
+        "summary": "Trouvez et partagez vos coordonnées GPS, ou ouvrez-les dans Google Maps, Waze ou Plans.",
+        "imageAlt": "Bannière de Ma Position GPS avec une carte et un repère de localisation.",
+        "caption": "Ma Position GPS · Géolocalisation dans le navigateur",
+        "decision": "Obtenir une position exploitable sans conserver d’historique",
+        "rationale": "Le service demande votre autorisation, puis affiche la latitude, la longitude et la précision estimée. Il ne conserve aucun historique de localisation ; vous choisissez de partager la position ou de demander une adresse approximative.",
+        "steps": [
+          "Autoriser la localisation",
+          "Vérifier les coordonnées et la précision",
+          "Partager ou ouvrir dans une application de cartographie"
+        ]
+      },
+      "lexigrid": {
+        "summary": "Jouez aux mots mêlés en ligne et retrouvez les mots cachés dans une grille de lettres.",
+        "imageAlt": "Bannière de LexiGrid avec des mots surlignés dans une grille de lettres.",
+        "caption": "LexiGrid · Mots mêlés en ligne",
+        "decision": "Jouer à son rythme, sans compte",
+        "rationale": "Le navigateur génère des grilles en trois tailles et enregistre la progression localement. Vous pouvez jouer au clavier, à la souris ou sur écran tactile, ou imprimer la grille en cours avec ou sans les réponses.",
+        "steps": ["Choisir la taille de la grille", "Trouver les mots cachés", "Découvrir le mot mystère"]
+      },
+      "kitia": {
+        "summary": "J’ai créé Kitia pour faciliter la gestion et le partage de ressources IA (skills, agents et instructions) utilisables dans plusieurs outils de développement.",
+        "imageAlt": "Catalogue dans l’interface terminal de Kitia : filtres de recherche, résultats et aperçu de la ressource sélectionnée.",
+        "caption": "Catalogue Kitia · Interface terminal",
+        "decision": "Du catalogue partagé à vos projets",
+        "rationale": "Un dépôt GitHub sert de catalogue que vous pouvez partager avec votre équipe. Dans Kitia, chacun peut consulter les fichiers d’une ressource, l’installer dans un outil compatible et la retrouver dans son inventaire.",
+        "steps": ["Ajouter un catalogue", "Choisir une ressource à installer", "La retrouver dans l’inventaire"]
+      }
+    },
+    "catalogDescription": "Retrouvez les outils, sites et expérimentations que je publie via Grasdouble."
+  },
+  "contact": {
+    "title": "Contact",
+    "tagline": "Une opportunité, une collaboration, ou juste envie d'échanger ?",
+    "linkedin": "Me contacter sur LinkedIn",
+    "githubPersonal": "GitHub perso",
+    "githubPro": "GitHub pro"
+  },
+  "footer": {
+    "source": "Code du site",
+    "top": "Haut de page"
+  },
+  "seo": {
+    "title": "Sébastien Le Mouillour — Principal Software Engineer",
+    "description": "Portfolio de Sébastien Le Mouillour, Principal Software Engineer spécialisé en frontend : parcours professionnel, architecture frontend et conception de Kitia."
+  }
+}

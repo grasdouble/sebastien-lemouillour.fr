@@ -1,6 +1,6 @@
 export { ContactSection } from './ContactSection/ContactSection';
-export { FooterSection } from './FooterSection/FooterSection';
+export { ExperienceSection } from './ExperienceSection/ExperienceSection';
+export { FeaturedWorkSection } from './FeaturedWorkSection/FeaturedWorkSection';
 export { HeroSection } from './HeroSection/HeroSection';
-export { ProjectsSection } from './ProjectsSection/ProjectsSection';
+export { ResponsibilitiesSection } from './ResponsibilitiesSection/ResponsibilitiesSection';
 export { SectionDivider } from './SectionDivider/SectionDivider';
-export { SkillsSection } from './SkillsSection/SkillsSection';
