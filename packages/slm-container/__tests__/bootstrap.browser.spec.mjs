@@ -517,7 +517,7 @@ test('keeps bilingual Studio section headings aligned at mobile and desktop widt
             hasHorizontalOverflow: document.documentElement.scrollWidth > window.innerWidth,
           };
         });
-        expect(geometry.hasHorizontalOverflow).toBe(false);
+        expect(geometry.hasHorizontalOverflow, `${route.path} at ${width}px (${targetLanguage})`).toBe(false);
         expect(geometry.contentHasTopRule).toBe(false);
         if (baseline) {
           expect(geometry.headingX).toBeCloseTo(baseline.headingX, 0);

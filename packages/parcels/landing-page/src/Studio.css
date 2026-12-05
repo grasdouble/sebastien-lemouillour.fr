@@ -357,6 +357,14 @@
   container-type: inline-size;
 }
 
+:root[data-portfolio-style='studio'] #contact a {
+  max-inline-size: 100%;
+  min-block-size: var(--lufa-semantic-ui-height-md);
+  block-size: auto;
+  padding-block: var(--lufa-semantic-ui-spacing-tight);
+  white-space: normal;
+}
+
 :where(.portfolio-content) .portfolio-skill-groups {
   display: grid;
   gap: var(--lufa-semantic-ui-spacing-default);
@@ -479,5 +487,9 @@
 
   :root[data-portfolio-style='studio'] [data-portfolio-responsibility] {
     gap: var(--lufa-semantic-ui-spacing-tight);
+  }
+
+  :where(.portfolio-content) .portfolio-skill-tile {
+    padding-inline: var(--lufa-semantic-ui-spacing-tight);
   }
 }

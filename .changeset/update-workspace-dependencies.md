@@ -23,4 +23,6 @@ feat: expand the technical skills catalog with AI tools and practices, frontend 
 
 style: refresh the loading screen, page transitions, and interactive home background, with motion reduced or disabled according to user preferences.
 
+fix: keep contact links within the viewport and skill tiles side by side at narrow widths across system fonts.
+
 test: cover legacy route redirects and refresh unit coverage thresholds for the redesigned portfolio, which is also tested in Chromium.
