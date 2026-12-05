@@ -27,11 +27,21 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
 
 afterEach(cleanup);
 
+function renderExperienceSection() {
+  render(
+    <>
+      <h1 id="experience-title">experience.title</h1>
+      <ExperienceSection headingId="experience-title" />
+    </>
+  );
+}
+
 describe('ExperienceSection', () => {
   it('shows the dated career progression through the current Qlik role and Infotel frontend transition', () => {
-    render(<ExperienceSection />);
+    renderExperienceSection();
 
     const timeline = screen.getByRole('list', { name: 'experience.title' });
+    expect(screen.getByRole('region', { name: 'experience.title' })).toBeTruthy();
     expect(within(timeline).getByRole('heading', { name: 'Talend → Qlik' })).toBeTruthy();
     expect(within(timeline).getByRole('heading', { name: 'experience.entries.talendPrincipal.role' })).toBeTruthy();
     expect(within(timeline).getByRole('heading', { name: /Infotel/ })).toBeTruthy();
@@ -40,7 +50,7 @@ describe('ExperienceSection', () => {
   });
 
   it('lists earlier missions in descending date order', () => {
-    render(<ExperienceSection />);
+    renderExperienceSection();
 
     const disclosure = screen.getByText('experience.earlier').closest('details')!;
     const dates = Array.from(disclosure.querySelectorAll('li'), (item) => item.querySelector('time')?.dateTime);

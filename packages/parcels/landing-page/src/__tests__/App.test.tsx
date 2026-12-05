@@ -16,7 +16,24 @@ vi.mock('@grasdouble/lufa_design-system', () => ({
   Button: ({ children, href }: React.PropsWithChildren<{ href: string }>) => <a href={href}>{children}</a>,
   Card: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   Cluster: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
-  Container: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  Container: ({
+    children,
+    as: As = 'div',
+    id,
+    'aria-labelledby': labelledBy,
+    tabIndex,
+    className,
+  }: React.PropsWithChildren<{
+    as?: React.ElementType;
+    id?: string;
+    'aria-labelledby'?: string;
+    tabIndex?: number;
+    className?: string;
+  }>) => (
+    <As id={id} aria-labelledby={labelledBy} tabIndex={tabIndex} className={className}>
+      {children}
+    </As>
+  ),
   Link: ({ children, href }: React.PropsWithChildren<{ href: string }>) => <a href={href}>{children}</a>,
   Stack: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   Text: ({ children, as: As = 'span', id }: React.PropsWithChildren<{ as?: React.ElementType; id?: string }>) => (
@@ -56,6 +73,23 @@ describe('App', () => {
     expect(screen.queryByTestId('experience-section')).toBeNull();
     expect(screen.queryByTestId('featured-work-section')).toBeNull();
     expect(screen.queryByRole('contentinfo')).toBeNull();
+  });
+
+  it.each([
+    ['/studio/experience', 'experience.title'],
+    ['/studio/skills', 'skills.title'],
+    ['/studio/projects', 'studio.projects'],
+    ['/studio/contact', 'contact.title'],
+  ] as const)('renders one shared page heading for %s', async (path, title) => {
+    window.history.replaceState(null, '', path);
+    const { default: App } = await import('../App');
+    render(<App />);
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeTruthy();
+    if (path === '/studio/skills') {
+      expect(screen.getByRole('region', { name: title })).toBeTruthy();
+    }
   });
 
   it('opens the projects view with its own metadata and only the relevant content', async () => {

@@ -10,20 +10,17 @@ function DateLabel({ value, format }: { value: string; format: Intl.DateTimeForm
   return <time dateTime={value}>{format.format(new Date(`${value}-01T00:00:00Z`))}</time>;
 }
 
-export function ExperienceSection() {
+export function ExperienceSection({ headingId }: { headingId: string }) {
   const { t, i18n } = useTranslation('landing-page');
   const format = new Intl.DateTimeFormat(i18n.resolvedLanguage, { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
   return (
-    <Container id="experience" as="section" size="lg" paddingBlock="spacious" aria-labelledby="experience-title">
+    <Container id="experience" as="section" size="lg" aria-labelledby={headingId}>
       <Stack direction="vertical" spacing="comfortable">
-        <Text id="experience-title" as="h1" variant="h1" weight="bold">
-          {t('experience.title')}
-        </Text>
         <Text as="p" variant="body-large" color="secondary">
           {t('hero.intro')}
         </Text>
-        <ol className={styles.timeline} aria-labelledby="experience-title" role="list">
+        <ol className={styles.timeline} aria-labelledby={headingId} role="list">
           <li className={styles['timeline-item']}>
             <Stack direction="vertical" spacing="default">
               <Text as="h2" variant="h3" weight="semibold">

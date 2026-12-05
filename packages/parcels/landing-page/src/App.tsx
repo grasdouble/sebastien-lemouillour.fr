@@ -37,6 +37,13 @@ const titles = {
   contact: 'contact.title',
 } as const satisfies Record<StudioSection, string>;
 
+const pageHeadingIds = {
+  experience: 'experience-title',
+  skills: 'portfolio-skills-title',
+  projects: 'studio-projects-title',
+  contact: 'contact-title',
+} as const satisfies Record<StudioSection, string>;
+
 function getDirection(from: StudioSection | undefined, to: StudioSection | undefined) {
   return !from ? 'down' : !to ? 'up' : 'across';
 }
@@ -143,11 +150,19 @@ function App() {
         data-studio-motion={motion === 'snapshot' ? undefined : motion}
         data-studio-home={section ? undefined : ''}
       >
+        {section && (
+          <Container as="header" size="lg" className="studio-page-title">
+            <Text id={pageHeadingIds[section]} as="h1" variant="h1" weight="bold" align="left">
+              {title}
+            </Text>
+          </Container>
+        )}
+
         {section ? (
           <div className="portfolio-content">
             {section === 'experience' && (
               <>
-                <ExperienceSection />
+                <ExperienceSection headingId={pageHeadingIds.experience} />
                 <ResponsibilitiesSection />
                 <Container as="section" size="lg" aria-labelledby="studio-personal-title">
                   <Stack direction="vertical" spacing="compact">
@@ -159,18 +174,9 @@ function App() {
                 </Container>
               </>
             )}
-            {section === 'skills' && <PortfolioSkills />}
-            {section === 'projects' && (
-              <>
-                <Container size="lg">
-                  <Text as="h1" variant="h2" weight="bold">
-                    {title}
-                  </Text>
-                </Container>
-                <FeaturedWorkSection />
-              </>
-            )}
-            {section === 'contact' && <ContactSection />}
+            {section === 'skills' && <PortfolioSkills headingId={pageHeadingIds.skills} />}
+            {section === 'projects' && <FeaturedWorkSection />}
+            {section === 'contact' && <ContactSection headingId={pageHeadingIds.contact} />}
           </div>
         ) : (
           <HeroSection />

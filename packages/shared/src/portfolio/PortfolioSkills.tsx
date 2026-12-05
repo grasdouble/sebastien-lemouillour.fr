@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Card, Cluster, Stack, Text } from '@grasdouble/lufa_design-system';
+import { Card, Cluster, Container, Stack, Text } from '@grasdouble/lufa_design-system';
 
 import agentAuthoring from './assets/skills/agent-authoring.svg?inline';
 import angular from './assets/skills/angular.svg?inline';
@@ -90,44 +90,45 @@ const skillGroups = [
   },
 ] as const;
 
-export function PortfolioSkills() {
+export function PortfolioSkills({ headingId }: { headingId: string }) {
   const { t } = useTranslation('landing-page');
 
+  const content = (
+    <Stack direction="vertical" spacing="compact">
+      <p>{t('skills.intro')}</p>
+      <div className="portfolio-skill-groups">
+        {skillGroups.map(({ id, skills }) => {
+          const groupHeadingId = `portfolio-skills-${id}`;
+          return (
+            <Card key={id} padding="sm" radius="md" shadow="none">
+              <Stack direction="vertical" spacing="compact">
+                <Cluster spacing="tight" align="center" justify="space-between">
+                  <Text as="h2" id={groupHeadingId} variant="h5" weight="semibold">
+                    {t(`skills.groups.${id}`)}
+                  </Text>
+                  <span className="portfolio-skill-count">{t('skills.count', { count: skills.length })}</span>
+                </Cluster>
+                <ul className="portfolio-skill-tiles" aria-labelledby={groupHeadingId} role="list">
+                  {skills.map(([label, icon, translate]) => (
+                    <li key={label}>
+                      <img className="portfolio-skill-icon" src={icon} width={32} height={32} alt="" />
+                      <Text as="span" variant="body-small" weight="semibold">
+                        {translate ? t(`skills.practices.${label}`) : label}
+                      </Text>
+                    </li>
+                  ))}
+                </ul>
+              </Stack>
+            </Card>
+          );
+        })}
+      </div>
+    </Stack>
+  );
+
   return (
-    <section id="skills" aria-labelledby="portfolio-skills-title" tabIndex={-1}>
-      <Stack direction="vertical" spacing="compact">
-        <Text as="h1" id="portfolio-skills-title" variant="h1">
-          {t('skills.title')}
-        </Text>
-        <p>{t('skills.intro')}</p>
-        <div className="portfolio-skill-groups">
-          {skillGroups.map(({ id, skills }) => {
-            const headingId = `portfolio-skills-${id}`;
-            return (
-              <Card key={id} padding="sm" radius="md" shadow="none">
-                <Stack direction="vertical" spacing="compact">
-                  <Cluster spacing="tight" align="center" justify="space-between">
-                    <Text as="h2" id={headingId} variant="h5" weight="semibold">
-                      {t(`skills.groups.${id}`)}
-                    </Text>
-                    <span className="portfolio-skill-count">{t('skills.count', { count: skills.length })}</span>
-                  </Cluster>
-                  <ul className="portfolio-skill-tiles" aria-labelledby={headingId} role="list">
-                    {skills.map(([label, icon, translate]) => (
-                      <li key={label}>
-                        <img className="portfolio-skill-icon" src={icon} width={32} height={32} alt="" />
-                        <Text as="span" variant="body-small" weight="semibold">
-                          {translate ? t(`skills.practices.${label}`) : label}
-                        </Text>
-                      </li>
-                    ))}
-                  </ul>
-                </Stack>
-              </Card>
-            );
-          })}
-        </div>
-      </Stack>
-    </section>
+    <Container id="skills" as="section" size="lg" aria-labelledby={headingId} tabIndex={-1}>
+      {content}
+    </Container>
   );
 }

@@ -53,13 +53,18 @@ describe('ResponsibilitiesSection', () => {
 
 describe('ContactSection', () => {
   afterEach(cleanup);
-  it('renders contact links', () => {
-    render(<ContactSection />);
+  it('associates the contact region with the shared page heading and renders contact links', () => {
+    render(
+      <>
+        <h1 id="contact-title">contact.title</h1>
+        <ContactSection headingId="contact-title" />
+      </>
+    );
 
-    expect(screen.getByText('contact.title')).toBeTruthy();
-    expect(screen.getByText('contact.linkedin')).toBeTruthy();
-    expect(screen.getByText('contact.githubPersonal')).toBeTruthy();
-    expect(screen.getByText('contact.githubPro')).toBeTruthy();
+    const contact = screen.getByRole('region', { name: 'contact.title' });
+    expect(within(contact).getByText('contact.linkedin')).toBeTruthy();
+    expect(within(contact).getByText('contact.githubPersonal')).toBeTruthy();
+    expect(within(contact).getByText('contact.githubPro')).toBeTruthy();
   });
 });
 

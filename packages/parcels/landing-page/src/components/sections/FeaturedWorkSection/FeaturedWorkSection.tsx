@@ -12,7 +12,7 @@ export function FeaturedWorkSection() {
 
   return (
     <>
-      <Container id="kitia" as="section" size="lg" paddingBlock="spacious" aria-labelledby="kitia-title">
+      <Container id="kitia" as="section" size="lg" aria-labelledby="kitia-title">
         <Stack direction="vertical" spacing="comfortable">
           <Stack direction="vertical" spacing="compact" align="start" className={styles['case-intro']}>
             <Text

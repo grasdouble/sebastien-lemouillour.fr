@@ -11,13 +11,7 @@ export function ResponsibilitiesSection() {
   const { t } = useTranslation('landing-page');
 
   return (
-    <Container
-      id="responsibilities"
-      as="section"
-      size="lg"
-      paddingBlock="spacious"
-      aria-labelledby="responsibilities-title"
-    >
+    <Container id="responsibilities" as="section" size="lg" aria-labelledby="responsibilities-title">
       <Stack direction="vertical" spacing="comfortable">
         <Text id="responsibilities-title" as="h2" variant="h2" weight="bold">
           {t('responsibilities.title')}

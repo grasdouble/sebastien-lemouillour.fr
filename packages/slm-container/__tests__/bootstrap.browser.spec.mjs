@@ -428,6 +428,72 @@ for (const width of [320, 1024]) {
   });
 }
 
+test('keeps bilingual Studio section headings aligned at mobile and desktop widths', async ({ page }) => {
+  const routes = [
+    { path: '/studio/experience', titles: { fr: 'Expérience', en: 'Experience' } },
+    { path: '/studio/skills', titles: { fr: 'Compétences techniques', en: 'Technical skills' } },
+    { path: '/studio/projects', titles: { fr: 'Projets', en: 'Projects' } },
+    { path: '/studio/contact', titles: { fr: 'Contact', en: 'Contact' } },
+  ];
+
+  for (const width of [320, 1024]) {
+    await page.setViewportSize({ width, height: 760 });
+    for (const targetLanguage of ['fr', 'en']) {
+      await page.goto(routes[0].path);
+      const languageButton = page.getByRole('button', {
+        name: targetLanguage === 'fr' ? 'FR — Français' : 'EN — English',
+      });
+      await expect(languageButton).toBeVisible();
+      if ((await languageButton.getAttribute('aria-pressed')) !== 'true') await languageButton.click();
+      await expect(languageButton).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('heading', { level: 1, name: routes[0].titles[targetLanguage] })).toBeVisible();
+
+      let baseline;
+      for (const route of routes) {
+        if (route !== routes[0]) await page.goto(route.path);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+        const heading = page.getByRole('main').getByRole('heading', {
+          level: 1,
+          name: route.titles[targetLanguage],
+          exact: true,
+        });
+        await expect(heading).toBeVisible();
+
+        const geometry = await page.evaluate(() => {
+          const main = document.querySelector('main');
+          const heading = main.querySelector('h1');
+          const navigation = document.querySelector('nav');
+          const firstContent = main.querySelector('section');
+          const mainBox = main.getBoundingClientRect();
+          const headingBox = heading.getBoundingClientRect();
+          const navigationBox = navigation.getBoundingClientRect();
+          const style = getComputedStyle(heading);
+          const contentStyle = getComputedStyle(firstContent);
+          return {
+            headingX: headingBox.x - mainBox.x,
+            headingY: headingBox.y - navigationBox.bottom,
+            font: [style.fontFamily, style.fontSize, style.fontWeight, style.lineHeight, style.textAlign],
+            contentHasTopRule:
+              contentStyle.borderBlockStartStyle !== 'none' &&
+              contentStyle.borderBlockStartStyle !== 'hidden' &&
+              contentStyle.borderBlockStartWidth !== '0px',
+            hasHorizontalOverflow: document.documentElement.scrollWidth > window.innerWidth,
+          };
+        });
+        expect(geometry.hasHorizontalOverflow).toBe(false);
+        expect(geometry.contentHasTopRule).toBe(false);
+        if (baseline) {
+          expect(geometry.headingX).toBeCloseTo(baseline.headingX, 0);
+          expect(geometry.headingY).toBeCloseTo(baseline.headingY, 0);
+          expect(geometry.font).toEqual(baseline.font);
+        } else {
+          baseline = geometry;
+        }
+      }
+    }
+  }
+});
+
 test('opens the earlier career timeline by keyboard on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/studio/experience');
@@ -442,7 +508,7 @@ test('opens Studio’s technical skills directly and keeps the catalog readable 
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto('/studio/skills');
   const skills = page.getByRole('region', { name: 'Compétences techniques' });
-  await expect(skills.getByRole('heading', { level: 1 })).toBeInViewport();
+  await expect(page.getByRole('heading', { level: 1, name: 'Compétences techniques' })).toBeInViewport();
   await expect(skills.getByRole('listitem')).toHaveCount(29);
   const typescript = skills
     .getByRole('list', { name: 'Frontend' })
