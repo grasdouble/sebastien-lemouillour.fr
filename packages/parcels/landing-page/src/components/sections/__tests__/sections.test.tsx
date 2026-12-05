@@ -70,16 +70,39 @@ describe('ContactSection', () => {
 
 describe('FeaturedWorkSection', () => {
   afterEach(cleanup);
-  it('links the case study and the catalog to different destinations', () => {
+
+  it.each([
+    ['Wait What?', 'wait-what', 'https://waitwhat.grasdouble.fr/'],
+    ['Ma Position GPS', 'ma-position-gps', 'https://www.mapositiongps.fr/'],
+    ['LexiGrid', 'lexigrid', 'https://lexigrid.grasdouble.fr/'],
+    ['Kitia', 'kitia', 'https://kitia.grasdouble.fr/'],
+  ])('links the %s card to its own details', (name, id, url) => {
     render(<FeaturedWorkSection />);
 
-    const kitia = within(screen.getByRole('region', { name: 'Kitia' }));
-    expect(kitia.getByRole('img', { name: 'kitia.imageAlt' })).toBeTruthy();
-    expect(kitia.getByRole('link', { name: 'kitia.link' }).getAttribute('href')).toBe('https://kitia.grasdouble.fr/');
+    const projects = within(screen.getByRole('region', { name: 'studioProjects.featuredTitle' }));
+    const card = projects.getByRole('link', { name });
+    expect(card.getAttribute('href')).toBe(`#${id}`);
+    expect(within(card).getByRole('heading', { name })).toBeTruthy();
 
-    const catalog = within(screen.getByRole('region', { name: 'Grasdouble' }));
-    const link = catalog.getByRole('link', { name: 'grasdouble.link' });
-    expect(link.getAttribute('href')).toBe('https://grasdouble.fr/#projets');
-    expect(within(link).getByRole('heading', { name: 'Grasdouble' })).toBeTruthy();
+    const detail = screen.getByRole('region', { name });
+    expect(detail.id).toBe(id);
+    expect(within(detail).getByRole('img', { name: `studioProjects.cases.${id}.imageAlt` })).toBeTruthy();
+    expect(within(detail).getByRole('link').getAttribute('href')).toBe(url);
+  });
+
+  it('lists Kitia first and the Grasdouble catalog last in the project grid', () => {
+    render(<FeaturedWorkSection />);
+
+    const projects = within(screen.getByRole('region', { name: 'studioProjects.featuredTitle' }));
+    expect(projects.getAllByRole('link').map((link) => within(link).getByRole('heading').textContent)).toEqual([
+      'Kitia',
+      'Wait What?',
+      'Ma Position GPS',
+      'LexiGrid',
+      'Grasdouble',
+    ]);
+    expect(projects.getByRole('link', { name: 'Grasdouble' }).getAttribute('href')).toBe(
+      'https://grasdouble.fr/#projets'
+    );
   });
 });

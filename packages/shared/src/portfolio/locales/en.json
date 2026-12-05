@@ -14,7 +14,7 @@
     "descriptions": {
       "experience": "Career timeline and frontend engineering focus of Sébastien Le Mouillour.",
       "skills": "Technical skills, tools, and engineering practices of Sébastien Le Mouillour.",
-      "projects": "The Kitia case study and the Grasdouble project catalog.",
+      "projects": "Explore Kitia, Wait What?, Ma Position GPS, LexiGrid, and the Grasdouble project catalog.",
       "contact": "Contact Sébastien Le Mouillour on LinkedIn or find his GitHub profiles."
     }
   },
@@ -34,7 +34,6 @@
       "designSystems": "Design systems",
       "microfrontends": "Micro-frontends",
       "monorepos": "Monorepos",
-      "terminalInterfaces": "Terminal interfaces (CLI/TUI)",
       "agentAuthoring": "Creating AI agents",
       "skillAuthoring": "Authoring skills"
     }
@@ -93,26 +92,43 @@
       }
     }
   },
-  "kitia": {
-    "eyebrow": "Case study",
-    "problem": "I designed Kitia to make it easier to manage skills, agents, and instructions across development tools.",
-    "imageAlt": "Catalog in Kitia’s terminal dashboard, with search filters, results, and a preview of the selected resource.",
-    "link": "Discover Kitia"
-  },
-  "grasdouble": {
-    "description": "Grasdouble is the GitHub organization where I publish my projects and experiments.",
-    "link": "Explore Grasdouble projects"
-  },
   "studioProjects": {
-    "preview": "Kitia catalog · Terminal dashboard",
-    "decision": "Review before installing",
-    "rationale": "I separated finding a resource from installing it so you can read its files before adding anything to a project. The inventory lets you see what was added later.",
-    "steps": {
-      "find": "Find a resource",
-      "review": "Preview its files",
-      "install": "Choose where to install it"
+    "featuredTitle": "Featured projects",
+    "visit": "Open {{name}}",
+    "cases": {
+      "wait-what": {
+        "summary": "I pick technical topics from my research, conversations, and reading, then explore them in more depth with AI.",
+        "imageAlt": "Wait What? banner with a technical study index and a magnifying glass.",
+        "caption": "Wait What? · Technical study catalog",
+        "decision": "From topic to report",
+        "rationale": "I give the topic to AI. It researches the subject, analyzes the information it gathers, and writes a report summarizing its findings. You can then read the report in the Wait What? online catalog.",
+        "steps": ["Choose a topic", "Research and analyze", "Write a report"]
+      },
+      "ma-position-gps": {
+        "summary": "Find and share your GPS coordinates, or open them in Google Maps, Waze, or Apple Maps.",
+        "imageAlt": "Ma Position GPS banner with a map and a location pin.",
+        "caption": "Ma Position GPS · Browser geolocation",
+        "decision": "Get a useful position without keeping a history",
+        "rationale": "The service asks for permission, then shows latitude, longitude, and estimated accuracy. It does not keep a location history; sharing or looking up an approximate address is up to you.",
+        "steps": ["Allow location access", "Check coordinates and accuracy", "Share or open in a maps app"]
+      },
+      "lexigrid": {
+        "summary": "Play word search online and find hidden words in a grid of letters.",
+        "imageAlt": "LexiGrid banner with words highlighted in a grid of letters.",
+        "caption": "LexiGrid · Online word search",
+        "decision": "Play at your own pace, without an account",
+        "rationale": "The browser generates puzzles in three sizes and saves progress locally. You can play with a keyboard, mouse, or touchscreen, or print the current puzzle with or without the answers.",
+        "steps": ["Choose a grid size", "Find the hidden words", "Solve the mystery word"]
+      },
+      "kitia": {
+        "summary": "I built Kitia to make it easier to manage and share AI resources (skills, agents, and instructions) across development tools.",
+        "imageAlt": "Catalog in Kitia’s terminal dashboard, with search filters, results, and a preview of the selected resource.",
+        "caption": "Kitia catalog · Terminal dashboard",
+        "decision": "From shared catalogs to your projects",
+        "rationale": "A GitHub repository serves as a catalog you can share with your team. In Kitia, each person can review a resource’s files, install it in a supported tool, and find it again in their inventory.",
+        "steps": ["Add a catalog", "Choose a resource to install", "Find it again in the inventory"]
+      }
     },
-    "catalogLabel": "Project catalog · grasdouble.fr",
     "catalogDescription": "Browse the tools, websites, and experiments I publish through Grasdouble."
   },
   "contact": {

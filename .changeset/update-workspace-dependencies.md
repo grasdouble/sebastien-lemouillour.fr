@@ -54,3 +54,17 @@ style: render Studio’s glyph bands as a procedural field that evolves at rest 
 style: give the Studio code mark a staggered ink-like draw with a softer finish, and lift each stroke before redrawing it on hover.
 
 style: send a wider, irregular ripple through Studio’s glyph bands when the code mark finishes drawing, with a soft trailing fade.
+
+feat: lead Studio’s Projects grid with Kitia, followed by Wait What?, Ma Position GPS, LexiGrid, and the Grasdouble catalog. The four project cards link to their details.
+
+docs: explain where Wait What? topics come from and how AI researches, analyzes, and reports on them.
+
+docs: explain how Kitia lets teams share GitHub catalogs and manage installed AI resources.
+
+style: give skill tiles more room, with larger icons above single-line labels. Shorten Terminal interfaces to CLI/TUI.
+
+feat: add Cypress, npm, OpenCode, SPA, and React Router to the skills catalog.
+
+style: reveal skill tiles in sequence and lift each tile on hover while its icon plays a distinct, clearly paced animation. Respect reduced-motion preferences.
+
+style: make fourteen skill icon animations easier to follow by giving their shapes more time to move and using distinct sequences.

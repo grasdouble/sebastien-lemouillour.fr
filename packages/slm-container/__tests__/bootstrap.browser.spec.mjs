@@ -357,7 +357,36 @@ test('redirects former Signal links to the corresponding Studio content', async 
   ]) {
     await page.goto(source);
     await expect(page).toHaveURL(destination);
-    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeInViewport();
+    const [, fragment] = destination.split('#');
+    const content = fragment ? page.locator(`#${fragment}`) : page.getByRole('main');
+    await expect(content.getByRole('heading', { name: heading, exact: true })).toBeInViewport();
+  }
+});
+
+test('opens the project case studies from their cards', async ({ page }) => {
+  await page.goto('/studio/projects');
+  const cards = page.getByRole('region', { name: 'Projets à découvrir' });
+
+  for (const [name, id] of [
+    ['Wait What?', 'wait-what'],
+    ['Ma Position GPS', 'ma-position-gps'],
+    ['LexiGrid', 'lexigrid'],
+    ['Kitia', 'kitia'],
+  ]) {
+    const card = cards.getByRole('link', { name, exact: true });
+    if (id === 'kitia') {
+      await card.press('Enter');
+    } else {
+      await card.locator('img').click();
+    }
+
+    await expect(page).toHaveURL(`/studio/projects#${id}`);
+    const detail = page.getByRole('region', { name, exact: true });
+    await expect(detail).toBeFocused();
+    await expect(detail.getByRole('heading', { name, exact: true })).toBeInViewport();
+
+    await page.goBack();
+    await expect(page).toHaveURL('/studio/projects');
   }
 });
 
@@ -504,32 +533,157 @@ test('opens the earlier career timeline by keyboard on mobile', async ({ page })
   await expect(firstRole).toBeVisible();
 });
 
+test('reveals the skills tiles in sequence when motion is enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/studio/skills');
+  const tiles = page.getByRole('list', { name: 'Frontend' }).getByRole('listitem');
+  await expect(tiles.first()).not.toHaveCSS('animation-name', 'none');
+
+  const delays = await tiles.evaluateAll((items) =>
+    items.map((item) => Number.parseFloat(getComputedStyle(item).animationDelay))
+  );
+  expect(delays[1]).toBeGreaterThan(delays[0]);
+  expect(delays.at(-1)).toBeGreaterThan(delays[1]);
+  await expect(tiles.last()).toHaveCSS('opacity', '1');
+});
+
+test('lifts the skill tile and replays its icon motion on hover', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/studio/skills');
+  const tile = page.getByRole('list', { name: 'Frontend' }).getByRole('listitem').first();
+  const face = tile.locator('.portfolio-skill-tile');
+  const icon = tile.locator('.portfolio-skill-icon');
+  const activeMotions = () => icon.evaluate((element) => element.getAnimations({ subtree: true }).length);
+  await expect(tile).toHaveCSS('opacity', '1');
+  const { x, y, width, height } = await tile.boundingBox();
+  const hoverNearBottom = () => page.mouse.move(x + width / 2, y + height - 2);
+
+  const heading = page.getByRole('heading', { level: 1 });
+  for (let replay = 0; replay < 2; replay += 1) {
+    await hoverNearBottom();
+    await expect.poll(activeMotions).toBeGreaterThan(0);
+    await expect.poll(activeMotions).toBe(0);
+    await expect(face).not.toHaveCSS('transform', 'none');
+    await heading.hover();
+    await expect(face).toHaveCSS('transform', 'none');
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await hoverNearBottom();
+  expect(await activeMotions()).toBe(0);
+  await expect(face).toHaveCSS('transform', 'none');
+});
+
+test('plays a distinct motion for every skill icon', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/studio/skills');
+  const tiles = page.getByRole('region', { name: 'Compétences techniques' }).getByRole('listitem');
+  await expect(tiles).toHaveCount(34);
+  await expect(tiles.last()).toHaveCSS('opacity', '1');
+
+  const revised = new Set([
+    'microfrontends',
+    'Node.js',
+    'npm',
+    'pnpm',
+    'Docker',
+    'Vitest',
+    'Storybook',
+    'Oxlint',
+    'Oxfmt',
+    'CLI/TUI',
+    'OpenCode',
+    'Oh My Pi',
+    'agentAuthoring',
+    'skillAuthoring',
+  ]);
+  const signatures = new Set();
+  for (const tile of await tiles.all()) {
+    await tile.hover();
+    const icon = tile.locator('.portfolio-skill-icon');
+    const skill = await icon.getAttribute('data-skill-icon');
+    const { targets, duration, signature } = await icon.evaluate((element) => {
+      const effects = element.getAnimations({ subtree: true }).map(({ effect }) => effect);
+      return {
+        targets: new Set(effects.map(({ target }) => target)).size,
+        duration: Math.max(...effects.map((effect) => effect.getComputedTiming().endTime)),
+        signature: JSON.stringify(effects.map((effect) => effect.getKeyframes())),
+      };
+    });
+    const wasRevised = revised.delete(skill);
+    expect(duration, skill).toBeGreaterThanOrEqual(wasRevised ? 1100 : 750);
+    if (wasRevised) expect(targets, skill).toBeGreaterThanOrEqual(2);
+    signatures.add(signature);
+  }
+  expect([...revised]).toEqual([]);
+  expect(signatures.size).toBe(await tiles.count());
+});
+
 test('opens Studio’s technical skills directly and keeps the catalog readable on mobile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto('/studio/skills');
   const skills = page.getByRole('region', { name: 'Compétences techniques' });
   await expect(page.getByRole('heading', { level: 1, name: 'Compétences techniques' })).toBeInViewport();
-  await expect(skills.getByRole('listitem')).toHaveCount(29);
-  const typescript = skills
-    .getByRole('list', { name: 'Frontend' })
+  await expect(skills.getByRole('listitem').first()).toHaveCSS('animation-name', 'none');
+  for (const [group, label] of [
+    ['Tests et qualité', 'Cypress'],
+    ['Outillage', 'npm'],
+    ['IA', 'OpenCode'],
+    ['Architecture', 'SPA'],
+    ['Frontend', 'React Router'],
+  ]) {
+    await expect(
+      skills.getByRole('list', { name: group, exact: true }).getByText(label, { exact: true })
+    ).toBeVisible();
+  }
+  await expect(skills.getByRole('listitem')).toHaveCount(34);
+  const frontend = skills.getByRole('list', { name: 'Frontend' });
+  const typescript = frontend.getByRole('listitem').filter({ hasText: 'TypeScript' });
+  const icon = typescript.locator('svg');
+  await expect(icon).toBeVisible();
+  const iconBox = await icon.boundingBox();
+  const labelBox = await typescript.getByText('TypeScript', { exact: true }).boundingBox();
+  expect(iconBox.width).toBeGreaterThanOrEqual(32);
+  expect(labelBox.y).toBeGreaterThan(iconBox.y + iconBox.height);
+
+  const reactBox = await frontend
     .getByRole('listitem')
-    .filter({ hasText: 'TypeScript' });
-  await expect(typescript).toBeVisible();
-  await expect.poll(() => typescript.locator('img').evaluate((icon) => icon.naturalWidth)).toBeGreaterThan(0);
+    .filter({ has: page.getByText('React', { exact: true }) })
+    .boundingBox();
+  const typescriptBox = await typescript.boundingBox();
+  expect(typescriptBox.y).toBe(reactBox.y);
+  expect(typescriptBox.x - (reactBox.x + reactBox.width)).toBeGreaterThanOrEqual(12);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  const wrappedLabels = (catalog) =>
+    catalog.locator('.portfolio-skill-tile > span:not([aria-hidden])').evaluateAll((labels) =>
+      labels
+        .filter((label) => {
+          const range = label.ownerDocument.createRange();
+          range.selectNodeContents(label);
+          const text = range.getBoundingClientRect();
+          const tile = label.parentElement.getBoundingClientRect();
+          return range.getClientRects().length !== 1 || text.left < tile.left || text.right > tile.right;
+        })
+        .map((label) => label.textContent)
+    );
+  expect(await wrappedLabels(skills)).toEqual([]);
+  await expect(skills.getByRole('list', { name: 'Outillage' }).getByText('CLI/TUI', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'EN — English' }).click();
   const ai = page.getByRole('region', { name: 'Technical skills' }).getByRole('list', { name: 'AI', exact: true });
   await expect(ai.getByText('Creating AI agents')).toBeVisible();
   await expect(ai.getByText('Authoring skills')).toBeVisible();
   const englishCatalog = page.getByRole('region', { name: 'Technical skills' });
+  expect(await wrappedLabels(englishCatalog)).toEqual([]);
   await expect(englishCatalog.getByRole('list', { name: 'Frontend' }).getByText('i18n', { exact: true })).toBeVisible();
   await expect(englishCatalog.getByText('Web accessibility', { exact: true })).toHaveCount(0);
   await expect(
     englishCatalog.getByRole('list', { name: 'Tooling' }).getByText('GitHub Actions', { exact: true })
   ).toBeVisible();
   await expect(
-    englishCatalog.getByRole('list', { name: 'Tooling' }).getByText('Terminal interfaces (CLI/TUI)', { exact: true })
+    englishCatalog.getByRole('list', { name: 'Tooling' }).getByText('CLI/TUI', { exact: true })
   ).toBeVisible();
   await page.goto('/');
   await page.getByRole('link', { name: 'Skills', exact: true }).press('Enter');

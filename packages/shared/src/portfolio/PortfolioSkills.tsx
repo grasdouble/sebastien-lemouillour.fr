@@ -3,35 +3,40 @@ import { useTranslation } from 'react-i18next';
 
 import { Card, Cluster, Container, Stack, Text } from '@grasdouble/lufa_design-system';
 
-import agentAuthoring from './assets/skills/agent-authoring.svg?inline';
-import angular from './assets/skills/angular.svg?inline';
-import claude from './assets/skills/claude.svg?inline';
-import cssModules from './assets/skills/cssmodules.svg?inline';
-import designSystems from './assets/skills/design-systems.svg?inline';
-import docker from './assets/skills/docker.svg?inline';
-import eslint from './assets/skills/eslint.svg?inline';
-import copilot from './assets/skills/github-copilot.svg?inline';
-import githubActions from './assets/skills/githubactions.svg?inline';
-import internationalization from './assets/skills/internationalization.svg?inline';
-import ionic from './assets/skills/ionic.svg?inline';
-import microfrontends from './assets/skills/microfrontends.svg?inline';
-import monorepos from './assets/skills/monorepos.svg?inline';
-import node from './assets/skills/nodejs.svg?inline';
-import ohMyPi from './assets/skills/oh-my-pi.svg?inline';
-import oxfmt from './assets/skills/oxfmt.svg?inline';
-import oxlint from './assets/skills/oxlint.svg?inline';
-import playwright from './assets/skills/playwright.svg?inline';
-import pnpm from './assets/skills/pnpm.svg?inline';
-import prettier from './assets/skills/prettier.svg?inline';
-import react from './assets/skills/react.svg?inline';
-import redux from './assets/skills/redux.svg?inline';
-import skillAuthoring from './assets/skills/skill-authoring.svg?inline';
-import storybook from './assets/skills/storybook.svg?inline';
-import tanstackRouter from './assets/skills/tanstack-router.svg?inline';
-import terminalInterfaces from './assets/skills/terminal-interfaces.svg?inline';
-import typescript from './assets/skills/typescript.svg?inline';
-import vite from './assets/skills/vitejs.svg?inline';
-import vitest from './assets/skills/vitest.svg?inline';
+import agentAuthoring from './assets/skills/agent-authoring.svg?raw';
+import angular from './assets/skills/angular.svg?raw';
+import claude from './assets/skills/claude.svg?raw';
+import cssModules from './assets/skills/cssmodules.svg?raw';
+import cypress from './assets/skills/cypress.svg?raw';
+import designSystems from './assets/skills/design-systems.svg?raw';
+import docker from './assets/skills/docker.svg?raw';
+import eslint from './assets/skills/eslint.svg?raw';
+import copilot from './assets/skills/github-copilot.svg?raw';
+import githubActions from './assets/skills/githubactions.svg?raw';
+import internationalization from './assets/skills/internationalization.svg?raw';
+import ionic from './assets/skills/ionic.svg?raw';
+import microfrontends from './assets/skills/microfrontends.svg?raw';
+import monorepos from './assets/skills/monorepos.svg?raw';
+import node from './assets/skills/nodejs.svg?raw';
+import npm from './assets/skills/npm.svg?raw';
+import ohMyPi from './assets/skills/oh-my-pi.svg?raw';
+import openCode from './assets/skills/opencode.svg?raw';
+import oxfmt from './assets/skills/oxfmt.svg?raw';
+import oxlint from './assets/skills/oxlint.svg?raw';
+import playwright from './assets/skills/playwright.svg?raw';
+import pnpm from './assets/skills/pnpm.svg?raw';
+import prettier from './assets/skills/prettier.svg?raw';
+import reactRouter from './assets/skills/react-router.svg?raw';
+import react from './assets/skills/react.svg?raw';
+import redux from './assets/skills/redux.svg?raw';
+import skillAuthoring from './assets/skills/skill-authoring.svg?raw';
+import spa from './assets/skills/spa.svg?raw';
+import storybook from './assets/skills/storybook.svg?raw';
+import tanstackRouter from './assets/skills/tanstack-router.svg?raw';
+import terminalInterfaces from './assets/skills/terminal-interfaces.svg?raw';
+import typescript from './assets/skills/typescript.svg?raw';
+import vite from './assets/skills/vitejs.svg?raw';
+import vitest from './assets/skills/vitest.svg?raw';
 
 const skillGroups = [
   {
@@ -39,6 +44,7 @@ const skillGroups = [
     skills: [
       ['React', react],
       ['TypeScript', typescript],
+      ['React Router', reactRouter],
       ['TanStack Router', tanstackRouter],
       ['Redux', redux],
       ['CSS Modules', cssModules],
@@ -51,6 +57,7 @@ const skillGroups = [
     id: 'architecture',
     skills: [
       ['designSystems', designSystems, true],
+      ['SPA', spa],
       ['microfrontends', microfrontends, true],
       ['monorepos', monorepos, true],
     ],
@@ -60,6 +67,7 @@ const skillGroups = [
     skills: [
       ['Vitest', vitest],
       ['Playwright', playwright],
+      ['Cypress', cypress],
       ['Storybook', storybook],
       ['ESLint', eslint],
       ['Prettier', prettier],
@@ -72,10 +80,11 @@ const skillGroups = [
     skills: [
       ['Node.js', node],
       ['Vite', vite],
+      ['npm', npm],
       ['pnpm', pnpm],
       ['Docker', docker],
       ['GitHub Actions', githubActions],
-      ['terminalInterfaces', terminalInterfaces, true],
+      ['CLI/TUI', terminalInterfaces],
     ],
   },
   {
@@ -83,6 +92,7 @@ const skillGroups = [
     skills: [
       ['Claude', claude],
       ['GitHub Copilot', copilot],
+      ['OpenCode', openCode],
       ['Oh My Pi', ohMyPi],
       ['agentAuthoring', agentAuthoring, true],
       ['skillAuthoring', skillAuthoring, true],
@@ -101,23 +111,38 @@ export function PortfolioSkills({ headingId }: { headingId: string }) {
           const groupHeadingId = `portfolio-skills-${id}`;
           return (
             <Card key={id} padding="sm" radius="md" shadow="none">
-              <Stack direction="vertical" spacing="compact">
+              <Stack direction="vertical" spacing="default">
                 <Cluster spacing="tight" align="center" justify="space-between">
                   <Text as="h2" id={groupHeadingId} variant="h5" weight="semibold">
                     {t(`skills.groups.${id}`)}
                   </Text>
                   <span className="portfolio-skill-count">{t('skills.count', { count: skills.length })}</span>
                 </Cluster>
-                <ul className="portfolio-skill-tiles" aria-labelledby={groupHeadingId} role="list">
+                <Cluster
+                  as="ul"
+                  spacing="default"
+                  align="stretch"
+                  className="portfolio-skill-tiles"
+                  aria-labelledby={groupHeadingId}
+                  role="list"
+                >
                   {skills.map(([label, icon, translate]) => (
                     <li key={label}>
-                      <img className="portfolio-skill-icon" src={icon} width={32} height={32} alt="" />
-                      <Text as="span" variant="body-small" weight="semibold">
-                        {translate ? t(`skills.practices.${label}`) : label}
-                      </Text>
+                      <Stack direction="vertical" align="center" spacing="compact" className="portfolio-skill-tile">
+                        {/* Only bundled SVGs are inlined so CSS can animate their vector shapes. */}
+                        <span
+                          className="portfolio-skill-icon"
+                          data-skill-icon={label}
+                          aria-hidden="true"
+                          dangerouslySetInnerHTML={{ __html: icon }}
+                        />
+                        <Text as="span" variant="body" weight="semibold" align="center">
+                          {translate ? t(`skills.practices.${label}`) : label}
+                        </Text>
+                      </Stack>
                     </li>
                   ))}
-                </ul>
+                </Cluster>
               </Stack>
             </Card>
           );

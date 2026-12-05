@@ -3,7 +3,7 @@ declare module '*.webp?inline' {
   export default url;
 }
 
-declare module '*.svg?inline' {
-  const url: string;
-  export default url;
+declare module '*.svg?raw' {
+  const markup: string;
+  export default markup;
 }
