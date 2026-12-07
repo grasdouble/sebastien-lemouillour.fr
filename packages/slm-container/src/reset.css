@@ -1,11 +1,6 @@
 @import '@grasdouble/lufa_design-system/style.css';
+@import './portfolio/brand.css';
 @import './loader.css';
-
-:root {
-  --portfolio-bg: #151917;
-  --portfolio-text: #f0f3ee;
-  --portfolio-accent: #b7df9d;
-}
 
 *,
 *::before,

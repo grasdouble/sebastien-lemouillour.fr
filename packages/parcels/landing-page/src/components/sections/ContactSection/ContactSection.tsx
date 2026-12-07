@@ -2,9 +2,11 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button, Container, Stack, Text } from '@grasdouble/lufa_design-system';
+import { PORTFOLIO_CONTACT } from '@grasdouble/slm_shared/portfolio';
 
 export function ContactSection({ headingId }: { headingId: string }) {
-  const { t } = useTranslation('landing-page');
+  const { t, i18n } = useTranslation('landing-page');
+  const cvLanguage = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'fr';
 
   return (
     <Container id="contact" as="section" size="lg" aria-labelledby={headingId}>
@@ -15,7 +17,7 @@ export function ContactSection({ headingId }: { headingId: string }) {
         <Stack direction="horizontal" spacing="compact" wrap justify="start">
           <Button
             as="a"
-            href="https://www.linkedin.com/in/sebastienlemouillour/"
+            href={PORTFOLIO_CONTACT.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             appearance="solid"
@@ -39,7 +41,7 @@ export function ContactSection({ headingId }: { headingId: string }) {
           </Button>
           <Button
             as="a"
-            href="https://github.com/smouillour"
+            href={PORTFOLIO_CONTACT.github}
             target="_blank"
             rel="noopener noreferrer"
             appearance="outline"
@@ -48,6 +50,16 @@ export function ContactSection({ headingId }: { headingId: string }) {
             iconLeft="external-link"
           >
             {t('contact.githubPro')}
+          </Button>
+          <Button
+            as="a"
+            href={`/cv/${cvLanguage}.pdf`}
+            download={`sebastien-le-mouillour-cv-${cvLanguage}.pdf`}
+            appearance="outline"
+            variant="primary"
+            size="md"
+          >
+            {t('contact.downloadCv')}
           </Button>
         </Stack>
       </Stack>

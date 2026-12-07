@@ -421,6 +421,36 @@ test('keeps the language when navigating between Studio views', async ({ page })
   await expect(page.getByRole('heading', { name: 'Expérience', exact: true })).toBeVisible();
 });
 
+test('downloads the French and English application CVs only from Contact', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Expérience' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /CV \(PDF\)/i })).toHaveCount(0);
+
+  await page.getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(page).toHaveURL('/studio/contact');
+
+  const downloads = [
+    { language: 'fr', label: 'Télécharger le CV (PDF)' },
+    { language: 'en', label: 'Download CV (PDF)' },
+  ];
+
+  for (const { language, label } of downloads) {
+    if (language === 'en') await page.getByRole('button', { name: 'EN — English' }).click();
+
+    const path = `/cv/${language}.pdf`;
+    const link = page.getByRole('link', { name: label, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', path);
+    await link.focus();
+    const [download] = await Promise.all([page.waitForEvent('download'), link.press('Enter')]);
+    expect(download.suggestedFilename()).toBe(`sebastien-le-mouillour-cv-${language}.pdf`);
+    const response = await page.request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  }
+});
+
 test('places the language switch over the home background without covering the title', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 480 });
   await page.goto('/');

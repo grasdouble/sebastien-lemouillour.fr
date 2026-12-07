@@ -31,8 +31,13 @@ jobs:
       - name: 🧪 Run tests
         run: pnpm all:test:coverage
 
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install browser and PDF tools
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+
+      - name: Generate and verify application CVs
+        run: pnpm --filter @grasdouble/slm-container generate:cv
 
       - name: Test production bundles in the browser
         run: pnpm test:e2e

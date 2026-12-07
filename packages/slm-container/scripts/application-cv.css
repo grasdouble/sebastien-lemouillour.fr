@@ -1,0 +1,144 @@
+@page {
+  size: A4;
+  margin: 15mm 17mm;
+}
+
+:root {
+  --cv-ink: var(--portfolio-bg);
+  --cv-muted: color-mix(in srgb, var(--portfolio-bg) 76%, white);
+  --cv-rule: color-mix(in srgb, var(--portfolio-accent) 42%, var(--portfolio-bg));
+}
+
+body {
+  margin: 0;
+  color: var(--cv-ink);
+  font:
+    11pt/1.5 system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h2,
+h3,
+h4 {
+  break-after: avoid;
+}
+
+.masthead {
+  padding: 14pt 18pt;
+  border-block-end: 3pt solid var(--portfolio-accent);
+  border-radius: 6pt 6pt 0 0;
+  background: var(--portfolio-bg);
+  color: var(--portfolio-text);
+  break-inside: avoid;
+}
+
+h1 {
+  font:
+    700 24pt/1.15 ui-monospace,
+    'Liberation Mono',
+    monospace;
+  letter-spacing: -0.035em;
+}
+
+.headline {
+  margin-block-start: 4pt;
+  color: var(--portfolio-accent);
+  font-size: 13pt;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2pt 12pt;
+  margin-block-start: 8pt;
+  font-size: 9.5pt;
+}
+
+.contact a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+h2 {
+  margin-block: 15pt 7pt;
+  padding-block-end: 2pt;
+  border-block-end: 1px solid var(--cv-rule);
+  font-size: 15pt;
+  letter-spacing: -0.025em;
+}
+
+h3,
+h4 {
+  font-size: 11pt;
+}
+
+.timeline,
+.compact-list {
+  margin: 5pt 0 0;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.timeline {
+  margin-inline-start: 4pt;
+}
+
+.timeline > li {
+  position: relative;
+  padding: 0 0 9pt 13pt;
+  border-inline-start: 1px solid var(--cv-rule);
+  break-inside: avoid;
+}
+
+.timeline > li:last-child {
+  padding-block-end: 0;
+}
+
+.timeline > li::before {
+  position: absolute;
+  inset-block-start: 5pt;
+  inset-inline-start: -3.25pt;
+  width: 5pt;
+  height: 5pt;
+  border: 0.75pt solid var(--cv-rule);
+  border-radius: 50%;
+  background: var(--portfolio-accent);
+  content: '';
+}
+
+.period {
+  color: var(--cv-muted);
+  font-size: 9.5pt;
+  white-space: nowrap;
+}
+
+.timeline .period {
+  display: block;
+}
+
+.highlights {
+  margin: 2pt 0 0;
+  padding-inline-start: 14pt;
+}
+
+.compact {
+  margin-block-start: 10pt;
+  break-inside: avoid;
+}
+
+.compact-list li {
+  margin-block-end: 2pt;
+  break-inside: avoid;
+}
+
+.compact .period {
+  margin-inline-start: 5pt;
+}

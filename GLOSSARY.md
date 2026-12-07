@@ -15,3 +15,7 @@ A focused account of Sébastien’s contribution to a specific problem, the trad
 
 **Career Timeline**:
 The chronological account of Sébastien’s roles and career transitions. It highlights recent responsibilities while keeping earlier roles available for context.
+
+**Application CV**:
+A curated, publicly downloadable PDF for job applications, available separately in French and English. It presents selected professional content using a print-friendly version of the portfolio’s visual identity, without reproducing the site.
+_Avoid_: Printable portfolio, bilingual CV

@@ -457,3 +457,21 @@ The stagger must be visible on first paint, not just detectable in the animation
 - ✅ With motion enabled, start every tile at zero opacity, including during its delay. Verify an early tile is noticeably more visible than its neighbor mid-reveal.
 - ✅ With reduced motion enabled, show the tiles at full opacity immediately.
 - ❌ Start the reveal from partial opacity or use distinct durations alone as proof that the stagger is visible.
+
+---
+
+## Application CV — Judge readability from the rendered pages
+
+The two-page limit is a ceiling, not a reason to compress the CV onto one page.
+
+- ✅ Inspect both rendered PDFs at A4 size and leave enough space to distinguish roles, dates, and sections at a glance.
+- ❌ Treat a one-page result or successful text extraction as proof that the CV is easy to scan.
+
+---
+
+## Application CV — Keep the headline in English
+
+The professional headline is a fixed title, not a localized label.
+
+- ✅ Use `Principal Frontend Engineer` in the header of both PDFs.
+- ❌ Translate the French CV header to `Ingénieur frontend principal`.

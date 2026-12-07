@@ -143,7 +143,24 @@
     "tagline": "Une opportunité, une collaboration, ou juste envie d'échanger ?",
     "linkedin": "Me contacter sur LinkedIn",
     "githubPersonal": "GitHub perso",
-    "githubPro": "GitHub pro"
+    "githubPro": "GitHub pro",
+    "downloadCv": "Télécharger le CV (PDF)"
+  },
+  "cv": {
+    "title": "CV de candidature",
+    "earlierRoles": "Expériences antérieures",
+    "buildAndCi": "Build et CI",
+    "highlights": {
+      "qlik": [
+        "Poursuite du rôle au sein de la même équipe après le rachat de Talend.",
+        "Référent IA de l’équipe : formations et partage de pratiques de développement."
+      ],
+      "talendPrincipal": [
+        "Travail sur l’architecture frontend de la plateforme cloud Talend (TMC).",
+        "Accompagnement de l’équipe et amélioration de la qualité et de la stabilité du produit."
+      ],
+      "talendSenior": ["Pilotage de fonctionnalités complexes de TMC et réduction des risques en production."]
+    }
   },
   "footer": {
     "source": "Code du site",
