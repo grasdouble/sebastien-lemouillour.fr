@@ -31,8 +31,11 @@ jobs:
       - name: 🧪 Run tests
         run: pnpm all:test:coverage
 
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install Chromium and Firefox
+        run: pnpm exec playwright install --with-deps chromium firefox
 
       - name: Test production bundles in the browser
         run: pnpm test:e2e
+
+      - name: Test production startup and retry in Firefox
+        run: pnpm test:e2e --browser=firefox --grep 'starts the production application|offers a working retry|shows the error fallback'

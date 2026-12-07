@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { build, defineConfig } from 'vite';
 import { externalizeDeps } from 'vite-plugin-externalize-deps';
 
 import reactPreamblePlugin from '@grasdouble/slm_plugin_vite_react-preamble';
@@ -30,7 +31,36 @@ const sitemapGeneratorPlugin = () => ({
   },
 });
 
-export default defineConfig(() => {
+// Keep Vite's generated entry and dev clients inert until the import map is installed.
+const startupPlugin = (mode) => ({
+  name: 'slm-startup',
+  transformIndexHtml: {
+    order: 'post',
+    async handler(html) {
+      const [{ output }] = await build({
+        configFile: false,
+        publicDir: false,
+        logLevel: 'silent',
+        mode,
+        build: {
+          write: false,
+          lib: {
+            entry: fileURLToPath(new URL('./src/startup.ts', import.meta.url)),
+            formats: ['iife'],
+            name: 'SlmStartup',
+          },
+        },
+      });
+
+      return {
+        html: html.replace(/<script type="module"[^>]*><\/script>/g, '<template data-startup-module>$&</template>'),
+        tags: [{ tag: 'script', children: output[0].code, injectTo: 'body' }],
+      };
+    },
+  },
+});
+
+export default defineConfig(({ mode }) => {
   return {
     plugins: [
       sitemapGeneratorPlugin(),
@@ -43,6 +73,7 @@ export default defineConfig(() => {
         nodeBuiltins: true,
       }),
       reactPreamblePlugin(),
+      startupPlugin(mode),
     ],
     build: {
       target: 'esnext',

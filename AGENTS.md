@@ -441,12 +441,17 @@ On fine-pointer devices the Studio bands evolve over a fixed glyph grid unless r
 
 ---
 
-## Container startup — Load critical CSS before rendering
+## Container startup — Load critical CSS and register the import map first
 
 The initial document must load the shell and Lufa CSS together so that the first view cannot paint before its design tokens are available.
 
 - ✅ Link the container stylesheet from `index.html` and import Lufa’s installed stylesheet there.
 - ❌ Load required Lufa CSS with `preload` and switch the link to `stylesheet` after the page can already render.
+
+The runtime import map must be registered before any module is loaded or preloaded, including Vite's development clients.
+
+- ✅ Use a classic script for startup and load the deferred Vite modules after registering the import map.
+- ❌ Use `type="module"` for the script that fetches the import map or allow native `modulepreload` to run first; Firefox rejects the late map.
 
 ---
 
