@@ -1,0 +1,44 @@
+/* portfolio experience + responsibilities */
+:root[data-portfolio-style='portfolio'] [data-portfolio-responsibilities] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+}
+
+:root[data-portfolio-style='portfolio'] [data-portfolio-responsibilities] > * {
+  min-width: 0;
+  padding: var(--lufa-semantic-ui-spacing-default) 0;
+  border: 0;
+  border-block-start: 1px solid var(--portfolio-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-portfolio-style='portfolio'] [data-portfolio-responsibility] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  align-items: baseline;
+  gap: var(--lufa-semantic-ui-spacing-default);
+}
+
+:root[data-portfolio-style='portfolio'] #experience time {
+  color: var(--portfolio-accent);
+  font-family: var(--lufa-core-typography-code-font-family);
+}
+
+:root[data-portfolio-style='portfolio'] #experience ol,
+:root[data-portfolio-style='portfolio'] #experience ul {
+  min-width: 0;
+}
+
+@media (max-width: 34rem) {
+  :root[data-portfolio-style='portfolio'] [data-portfolio-responsibility] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-portfolio-style='portfolio'] [data-portfolio-responsibility] {
+    gap: var(--lufa-semantic-ui-spacing-tight);
+  }
+}

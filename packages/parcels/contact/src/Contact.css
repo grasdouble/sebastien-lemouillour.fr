@@ -1,0 +1,7 @@
+:root[data-portfolio-style='portfolio'] #contact a {
+  max-inline-size: 100%;
+  min-block-size: var(--lufa-semantic-ui-height-md);
+  block-size: auto;
+  padding-block: var(--lufa-semantic-ui-spacing-tight);
+  white-space: normal;
+}

@@ -1,13 +1,12 @@
 import { expect, it } from 'vitest';
 
-import { isStudioPath } from '../portfolioStyle';
+import { isPortfolioPath } from '../portfolioStyle';
 
-it.each(['/', '/studio/experience/', '/studio/skills', '/studio/projects', '/studio/contact'])(
-  'recognizes %s as a Studio URL',
-  (path) => expect(isStudioPath(path)).toBe(true)
+it.each(['/', '/experience/', '/skills', '/projects', '/contact'])('recognizes %s as a Portfolio URL', (path) =>
+  expect(isPortfolioPath(path)).toBe(true)
 );
 
-it.each(['/studio/unknown', '/editorial/', '/graphic', '/signal', '/signal/kitia/', '/experience'])(
+it.each(['/studio/experience', '/studio/contact', '/editorial/', '/graphic', '/signal', '/signal/kitia/'])(
   'excludes unrecognized or retired URL %s',
-  (path) => expect(isStudioPath(path)).toBe(false)
+  (path) => expect(isPortfolioPath(path)).toBe(false)
 );

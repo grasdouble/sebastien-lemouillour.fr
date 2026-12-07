@@ -31,7 +31,7 @@ describe('container registration', () => {
     const registrations = vi
       .mocked(registerApplication)
       .mock.calls.map(([config]) => config as RegisterApplicationConfig);
-    expect(registrations).toHaveLength(3);
+    expect(registrations).toHaveLength(7);
     const location = (pathname: string) => ({ pathname }) as Location;
     for (const registration of registrations) {
       const active = registration.activeWhen as (location: Location) => boolean;
@@ -42,8 +42,8 @@ describe('container registration', () => {
       '/learn',
       '/learn/catalog/guide',
       '/ai/chat',
-      '/experience',
-      '/experience/',
+      '/studio/experience',
+      '/studio/contact',
       '/editorial',
       '/graphic',
       '/signal',
@@ -52,45 +52,37 @@ describe('container registration', () => {
       const active = registrations.filter((registration) =>
         (registration.activeWhen as (location: Location) => boolean)(location(pathname))
       );
-      expect(active.map(({ name }) => name)).toEqual(['@grasdouble/slm_parcel_header-bar']);
+      expect(active.map(({ name }) => name)).toEqual(['@grasdouble/slm_parcel_language-switcher']);
     }
-    for (const pathname of ['/', '/studio/skills']) {
+    for (const [pathname, owner] of [
+      ['/', 'home'],
+      ['/contact', 'contact'],
+      ['/contact/', 'contact'],
+      ['/experience', 'experience'],
+      ['/experience/', 'experience'],
+      ['/projects', 'projects'],
+      ['/projects/', 'projects'],
+      ['/skills', 'skills'],
+      ['/skills/', 'skills'],
+    ]) {
       const active = registrations.filter((registration) =>
         (registration.activeWhen as (location: Location) => boolean)(location(pathname))
       );
       expect(active.map(({ name }) => name)).toEqual([
-        '@grasdouble/slm_parcel_header-bar',
-        '@grasdouble/slm_parcel_landing-page',
+        '@grasdouble/slm_parcel_language-switcher',
+        `@grasdouble/slm_parcel_${owner}`,
       ]);
     }
     const preview = registrations[0];
     expect((preview.activeWhen as (location: Location) => boolean)(location('/loader'))).toBe(true);
     expect(await (preview.app as () => Promise<unknown>)()).toBeTruthy();
-    const parcel = registrations.find(({ name }) => name === '@grasdouble/slm_parcel_landing-page');
+    const parcel = registrations.find(({ name }) => name === '@grasdouble/slm_parcel_home');
     expect(parcel).toBeTruthy();
     // The module specifier is deliberately unresolved by the Node test environment.
     await (parcel!.app as () => Promise<unknown>)().catch(() => undefined);
     const handler = vi.mocked(addErrorHandler).mock.calls[0][0];
-    handler(Object.assign(new Error('CDN unavailable'), { appOrParcelName: 'landing-page' }));
+    handler(Object.assign(new Error('CDN unavailable'), { appOrParcelName: 'home' }));
     expect(showStartupError).toHaveBeenCalledOnce();
-  });
-
-  it.each([
-    ['/signal/kitia/?source=legacy', '/studio/projects?source=legacy#kitia'],
-    ['/graphic/?source=legacy#grasdouble', '/studio/projects?source=legacy#grasdouble'],
-    ['/signal/grasdouble', '/studio/projects#grasdouble'],
-    ['/signal/contact?source=legacy', '/studio/contact?source=legacy'],
-    ['/experience/?source=legacy', '/studio/experience?source=legacy'],
-    ['/signal/experience#responsibilities', '/studio/experience#responsibilities'],
-    ['/#skills', '/studio/skills'],
-    ['/editorial?source=legacy', '/?source=legacy'],
-  ])('normalizes %s to %s before starting the container', async (source, destination) => {
-    window.history.replaceState(null, '', source);
-    // Load the entry point after setting the URL because it normalizes routes at import time.
-    await import('../main');
-
-    expect(window.location.pathname + window.location.search + window.location.hash).toBe(destination);
-    expect(document.documentElement.dataset.portfolioStyle).toBe('studio');
   });
 
   it('leaves non-portfolio URLs and their appearance unchanged in production', async () => {

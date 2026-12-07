@@ -6,7 +6,7 @@
     "skills": "Skills",
     "sectionIndex": "Portfolio sections"
   },
-  "studio": {
+  "portfolio": {
     "home": "Home",
     "projects": "Projects",
     "personal": "Outside work",
@@ -95,7 +95,7 @@
       }
     }
   },
-  "studioProjects": {
+  "projectShowcase": {
     "featuredTitle": "Featured projects",
     "visit": "Open {{name}}",
     "cases": {

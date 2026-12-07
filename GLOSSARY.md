@@ -6,6 +6,7 @@ The personal site presents Sébastien Lemouillour’s frontend engineering profi
 
 **Professional Portfolio**:
 The personal site that presents Sébastien’s current role, career history, and contact options.
+_Avoid_: Studio.
 
 **Grasdouble Project Catalog**:
 The collection of Grasdouble projects published on grasdouble.fr. It describes the projects, rather than Sébastien’s individual contributions.

@@ -430,9 +430,9 @@ Use the workflow's built-in token to download Lufa packages so Dependabot-trigge
 
 ---
 
-## Studio background — Trigger the ripple from the completed logo
+## Portfolio background — Trigger the ripple from the completed logo
 
-On fine-pointer devices the Studio bands evolve over a fixed glyph grid unless reduced motion is enabled. The last stroke of the code mark triggers a wave through the same field on opening and after a hover replay.
+On fine-pointer devices the Portfolio bands evolve over a fixed glyph grid unless reduced motion is enabled. The last stroke of the code mark triggers a wave through the same field on opening and after a hover replay.
 
 - ✅ Keep the opening drawing and ripple around the 2.5-second mark, and keep the field static with reduced motion or on touch-only devices.
 - ✅ Respond to the cursor by revealing and hiding glyphs along bands on the existing grid.
@@ -450,7 +450,7 @@ The initial document must load the shell and Lufa CSS together so that the first
 
 ---
 
-## Studio skills — Reveal tiles from fully transparent
+## Portfolio skills — Reveal tiles from fully transparent
 
 The stagger must be visible on first paint, not just detectable in the animation timings.
 

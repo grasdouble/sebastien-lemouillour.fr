@@ -6,7 +6,7 @@
     "skills": "Compétences",
     "sectionIndex": "Sections du portfolio"
   },
-  "studio": {
+  "portfolio": {
     "home": "Accueil",
     "projects": "Projets",
     "personal": "En dehors du travail",
@@ -95,7 +95,7 @@
       }
     }
   },
-  "studioProjects": {
+  "projectShowcase": {
     "featuredTitle": "Projets à découvrir",
     "visit": "Ouvrir {{name}}",
     "cases": {

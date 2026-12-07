@@ -7,18 +7,13 @@ describe('PARCELS', () => {
     expect(PARCELS.some((parcel) => 'alwaysActive' in parcel && parcel.alwaysActive)).toBe(true);
   });
 
-  it('keeps the header-bar parcel always active', () => {
-    expect(PARCELS).toContainEqual({ name: 'header-bar', alwaysActive: true });
+  it('keeps the language-switcher parcel always active', () => {
+    expect(PARCELS).toContainEqual({ name: 'language-switcher', alwaysActive: true });
   });
 
-  it('ensures path-based parcels start with a slash', () => {
-    const pathParcels = PARCELS.filter(
-      (parcel): parcel is Extract<(typeof PARCELS)[number], { path: string }> => 'path' in parcel
-    );
-
-    for (const parcel of pathParcels) {
-      expect(parcel.path.startsWith('/')).toBe(true);
-    }
+  it('assigns each Portfolio URL to one page parcel', () => {
+    const paths = PARCELS.flatMap((parcel) => ('path' in parcel ? [parcel.path] : []));
+    expect(paths.toSorted()).toEqual(['/', '/contact', '/experience', '/projects', '/skills']);
   });
 
   it('ensures parcel names are unique', () => {
@@ -27,7 +22,7 @@ describe('PARCELS', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it('ensures alwaysActive and path are mutually exclusive', () => {
+  it('keeps global parcels separate from route-based parcels', () => {
     for (const parcel of PARCELS) {
       expect('alwaysActive' in parcel && 'path' in parcel).toBe(false);
     }

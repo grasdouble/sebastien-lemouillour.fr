@@ -105,3 +105,321 @@ body:has(> #lufa-container #lufa-home) > #lufa-header [role='group'] {
     animation-duration: 0s !important;
   }
 }
+
+#lufa-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background-color: var(--portfolio-bg, var(--lufa-semantic-ui-background-page));
+  color: var(--lufa-semantic-ui-text-primary);
+}
+
+#lufa-home main section[id] {
+  scroll-margin-block-start: 1.5rem;
+}
+
+:root[data-portfolio-style='portfolio'] {
+  --portfolio-surface: #1d2420;
+  --portfolio-raised: #2a342c;
+  --portfolio-muted: #bdc9bc;
+  --portfolio-border: #546758;
+  --portfolio-on-accent: #182017;
+  --portfolio-heading-font: 'Segoe UI', system-ui, sans-serif;
+  --portfolio-body-font: system-ui, sans-serif;
+  --portfolio-radius: 0.5rem;
+
+  color-scheme: dark;
+  background: var(--portfolio-bg);
+  color: var(--portfolio-text);
+  font-family: var(--portfolio-body-font);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+#lufa-home {
+  --portfolio-language-clearance: 4.5rem;
+}
+
+.portfolio-main,
+.portfolio-page-header {
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.portfolio-main {
+  flex: 1;
+  padding-block-end: 3rem;
+  scroll-margin-block-start: 1rem;
+}
+
+:root[data-portfolio-style='portfolio'] #lufa-home .portfolio-main:focus {
+  outline: none;
+}
+
+.portfolio-main[data-portfolio-home] {
+  display: grid;
+  align-content: center;
+  min-block-size: 100svh;
+  padding-block: var(--portfolio-language-clearance) 0;
+}
+
+.portfolio-page-header {
+  margin-block: var(--portfolio-language-clearance) 1.5rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--portfolio-border);
+}
+
+@media (width >= 64rem) {
+  .portfolio-page-header {
+    min-block-size: var(--portfolio-language-clearance);
+    margin-block-start: 0;
+    padding-block-start: 0.75rem;
+    padding-inline-end: 7rem;
+  }
+}
+.portfolio-page-title {
+  margin-block-end: var(--lufa-semantic-ui-spacing-comfortable);
+}
+
+:root[data-portfolio-style='portfolio'] [data-portfolio-hero-copy] h1,
+:root[data-portfolio-style='portfolio'] .portfolio-page-title h1,
+:root[data-portfolio-style='portfolio'] .portfolio-content h2,
+:root[data-portfolio-style='portfolio'] .portfolio-content h3 {
+  color: var(--portfolio-text);
+  font-family: var(--portfolio-heading-font);
+  letter-spacing: -0.035em;
+}
+
+:root[data-portfolio-style='portfolio'] [data-portfolio-hero-copy] h1 {
+  font-family: var(--lufa-core-typography-code-font-family, ui-monospace, monospace);
+  font-size: clamp(2.15rem, 6vw, 3.5rem);
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+:root[data-portfolio-style='portfolio'] [data-portfolio-hero-copy] p {
+  max-width: 38rem;
+  color: var(--portfolio-muted);
+  line-height: 1.55;
+}
+
+:root[data-portfolio-style='portfolio'] [data-portfolio-hero-copy] [data-portfolio-role] {
+  color: var(--portfolio-accent);
+  font-family: var(--portfolio-body-font);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.portfolio-navigation a:any-link {
+  --lufa-semantic-interactive-link-hover: var(--portfolio-text);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lufa-semantic-ui-spacing-tight);
+  min-height: 2.75rem;
+  padding-inline: var(--lufa-semantic-ui-spacing-tight);
+  color: var(--portfolio-muted);
+  font-family: var(--lufa-core-typography-code-font-family, ui-monospace, monospace);
+  text-decoration: none;
+}
+
+.portfolio-navigation a:any-link:is(:hover, :focus-visible, [aria-current='page']) {
+  color: var(--portfolio-text);
+}
+
+.portfolio-nav-label {
+  position: relative;
+}
+
+.portfolio-nav-label::after {
+  position: absolute;
+  inset: auto 0 -0.25em;
+  height: 1px;
+  background-color: var(--portfolio-accent);
+  content: '';
+  scale: 0 1;
+  transform-origin: left center;
+}
+
+.portfolio-navigation a:is(:hover, :focus-visible, [aria-current='page']) .portfolio-nav-label::after {
+  scale: 1;
+}
+
+.portfolio-navigation a:hover span[aria-hidden='true'] {
+  translate: 0.125em;
+}
+
+.portfolio-navigation a:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 2px;
+}
+
+.portfolio-navigation a span[aria-hidden='true'] {
+  color: var(--portfolio-accent);
+}
+
+@media (width < 26rem) {
+  [data-portfolio-home] .portfolio-navigation > div {
+    display: grid;
+    justify-items: start;
+    gap: 0;
+  }
+}
+
+:root:has(#lufa-container[data-portfolio-transition]) {
+  view-transition-name: none;
+}
+
+:root:has(#lufa-container[data-portfolio-transition='down']) {
+  --portfolio-transition-x: 0rem;
+  --portfolio-transition-y: 0.75rem;
+}
+
+:root:has(#lufa-container[data-portfolio-transition='up']) {
+  --portfolio-transition-x: 0rem;
+  --portfolio-transition-y: -0.75rem;
+}
+
+#lufa-container[data-portfolio-transition]:not([data-portfolio-transition='across']) > #lufa-home {
+  view-transition-name: portfolio-scene;
+}
+
+#lufa-container[data-portfolio-transition='across'] .portfolio-main {
+  view-transition-name: portfolio-content;
+}
+
+:root:has(#lufa-container[data-portfolio-transition])::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(portfolio-scene),
+::view-transition-group(portfolio-content) {
+  animation: none;
+}
+
+::view-transition-old(portfolio-scene) {
+  animation: portfolio-scene-exit 145ms ease-in both;
+}
+
+::view-transition-new(portfolio-scene) {
+  animation: portfolio-scene-enter 205ms ease-out 45ms both;
+}
+
+::view-transition-old(portfolio-content) {
+  animation: portfolio-content-exit 90ms ease-in both;
+}
+
+::view-transition-new(portfolio-content) {
+  animation: portfolio-content-enter 150ms ease-out 55ms both;
+}
+
+[data-portfolio-motion='down'] {
+  --portfolio-enter-offset: 0.75rem;
+}
+
+[data-portfolio-motion='up'] {
+  --portfolio-enter-offset: -0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-portfolio-motion] {
+    animation: portfolio-page-enter 210ms ease-out;
+  }
+
+  [data-portfolio-motion='across'] {
+    animation: portfolio-content-enter 180ms ease-out;
+  }
+
+  .portfolio-nav-label::after {
+    transition: scale 160ms ease-out;
+  }
+
+  .portfolio-navigation a span[aria-hidden='true'] {
+    transition: translate 160ms ease-out;
+  }
+}
+
+@keyframes portfolio-page-enter {
+  from {
+    opacity: 0.4;
+    translate: 0 var(--portfolio-enter-offset, 0);
+  }
+}
+
+@keyframes portfolio-scene-exit {
+  to {
+    opacity: 0;
+    translate: calc(var(--portfolio-transition-x) * -0.5) calc(var(--portfolio-transition-y) * -0.5);
+  }
+}
+
+@keyframes portfolio-scene-enter {
+  from {
+    opacity: 0;
+    translate: var(--portfolio-transition-x) var(--portfolio-transition-y);
+  }
+}
+
+@keyframes portfolio-content-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes portfolio-content-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+:root[data-portfolio-style='portfolio'] .portfolio-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: clamp(1.25rem, 3vh, 2.5rem);
+  min-width: 0;
+}
+
+:root[data-portfolio-style='portfolio'] .portfolio-content > section {
+  min-width: 0;
+  scroll-margin-block-start: 1.5rem;
+}
+
+:root[data-portfolio-style='portfolio'] .portfolio-content > section:not(:first-of-type) {
+  padding-block: clamp(1.5rem, 3vw, 2.75rem);
+  border-block-start: 1px solid var(--portfolio-border);
+}
+
+:root[data-portfolio-style='portfolio'] .portfolio-page-title h1 {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:root[data-portfolio-style='portfolio'] .portfolio-content h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  line-height: 1.1;
+}
+
+:root[data-portfolio-style='portfolio'] .portfolio-content h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+}
+
+:root[data-portfolio-style='portfolio'] .portfolio-content p,
+:root[data-portfolio-style='portfolio'] .portfolio-content li,
+:root[data-portfolio-style='portfolio'] .portfolio-content time {
+  color: var(--portfolio-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 56rem) {
+  :root[data-portfolio-style='portfolio'] .portfolio-content {
+    gap: 1rem;
+  }
+
+  :root[data-portfolio-style='portfolio'] .portfolio-content > section:not(:first-of-type) {
+    padding-block: 1.5rem;
+  }
+}

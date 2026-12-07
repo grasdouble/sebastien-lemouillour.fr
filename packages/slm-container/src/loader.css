@@ -62,13 +62,14 @@ body:has(> #lufa-loader.visible):not(:has(> #lufa-container > *)) > #lufa-header
     opacity: 0;
   }
 
-  body:has(> #lufa-loader:not(.visible) ~ #lufa-container #lufa-home):has(> #startup-error[hidden])
+  :root:not([data-portfolio-ready])
+    body:has(> #lufa-loader:not(.visible) ~ #lufa-container #lufa-home):has(> #startup-error[hidden])
     > :is(#lufa-header, #lufa-container) {
-    animation: studio-startup-reveal 320ms ease-out;
+    animation: portfolio-startup-reveal 320ms ease-out;
   }
 
   .lufa-loader-stroke {
-    animation: studio-loader-scan 850ms ease-in-out infinite alternate;
+    animation: portfolio-loader-scan 850ms ease-in-out infinite alternate;
   }
 
   #lufa-loader:not(.visible) .lufa-loader-stroke {
@@ -76,13 +77,13 @@ body:has(> #lufa-loader.visible):not(:has(> #lufa-container > *)) > #lufa-header
   }
 }
 
-@keyframes studio-startup-reveal {
+@keyframes portfolio-startup-reveal {
   from {
     opacity: 0;
   }
 }
 
-@keyframes studio-loader-scan {
+@keyframes portfolio-loader-scan {
   to {
     translate: calc(var(--loader-track-width) - var(--loader-stroke-width));
   }

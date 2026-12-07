@@ -1,16 +1,16 @@
-export const STUDIO_HOME_PATH = '/';
-export const STUDIO_SECTIONS = ['experience', 'skills', 'projects', 'contact'] as const;
-export type StudioSection = (typeof STUDIO_SECTIONS)[number];
+export const PORTFOLIO_HOME_PATH = '/';
+export const PORTFOLIO_SECTIONS = ['experience', 'skills', 'projects', 'contact'] as const;
+export type PortfolioSection = (typeof PORTFOLIO_SECTIONS)[number];
 
-export function getStudioPath(section: StudioSection) {
-  return `/studio/${section}`;
+export function getPortfolioPath(section: PortfolioSection) {
+  return `/${section}`;
 }
 
-export function getStudioSection(pathname: string) {
+export function getPortfolioSection(pathname: string) {
   const path = pathname.replace(/\/$/, '');
-  return STUDIO_SECTIONS.find((section) => getStudioPath(section) === path);
+  return PORTFOLIO_SECTIONS.find((section) => getPortfolioPath(section) === path);
 }
 
-export function isStudioPath(pathname: string) {
-  return pathname === STUDIO_HOME_PATH || getStudioSection(pathname) !== undefined;
+export function isPortfolioPath(pathname: string) {
+  return pathname === PORTFOLIO_HOME_PATH || getPortfolioSection(pathname) !== undefined;
 }
