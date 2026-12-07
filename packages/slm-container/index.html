@@ -41,10 +41,6 @@
       <p role="alert"></p>
       <button type="button">Réessayer</button>
     </div>
-    <script type="module">
-      import { bootstrap } from '/src/bootstrap.ts';
-
-      void bootstrap(import.meta.env.MODE, () => import('/src/main.ts'));
-    </script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
