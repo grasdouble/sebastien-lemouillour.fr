@@ -44,7 +44,7 @@
     ]
   },
   "devDependencies": {
-    "@grasdouble/lufa_config_eslint": "^0.1.15",
+    "@grasdouble/lufa_config_eslint": "^0.1.16",
     "@grasdouble/lufa_config_prettier": "^0.1.7",
     "@grasdouble/lufa_config_tsconfig": "^0.1.6",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
@@ -55,7 +55,7 @@
     "eslint": "^10.16.0",
     "i18next": "^27.2.10",
     "i18next-browser-languagedetector": "^8.3.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",

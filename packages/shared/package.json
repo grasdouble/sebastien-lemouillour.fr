@@ -22,10 +22,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "@grasdouble/lufa_config_eslint": "^0.1.15",
+    "@grasdouble/lufa_config_eslint": "^0.1.16",
     "@grasdouble/lufa_config_prettier": "^0.1.7",
     "@grasdouble/lufa_config_tsconfig": "^0.1.6",
-    "@grasdouble/lufa_config_vitest": "^2.0.4",
+    "@grasdouble/lufa_config_vitest": "^2.0.5",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -36,7 +36,7 @@
     "happy-dom": "^21.0.4",
     "i18next": "^27.2.10",
     "i18next-browser-languagedetector": "^8.3.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "19.3.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
