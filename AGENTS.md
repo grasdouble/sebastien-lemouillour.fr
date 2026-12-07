@@ -282,6 +282,11 @@ Before reporting `Check-lint` as covered by local validation, run `rtk pnpm sync
 - ✅ Run `rtk pnpm sync:agents` alongside the relevant quality commands.
 - ❌ Treat passing `rtk pnpm all:lint` as proof that `Check-lint` will pass.
 
+When adding an entry point under `packages/slm-container/src/`, run the package coverage check used by `Check-test`. Browser coverage does not count toward the Vitest thresholds.
+
+- ✅ Run `rtk pnpm --filter @grasdouble/slm-container run test:coverage` after adding the entry point and its tests.
+- ❌ Treat a passing Playwright run or an isolated Vitest run without coverage as proof that `Check-test` will pass.
+
 **On failure:** Stop. Fix the error. Re-run the failing command. Do not stage with `git add` or report to the user until the relevant commands pass. Never edit generated files (`dist/`, `node_modules/`, `.pnpm-store/`, `*.map`, `*.d.ts` in build output) to work around a failure.
 
 > The repo is a monorepo. Explore `packages/` to discover available packages — never assume their paths.
