@@ -1,11 +1,11 @@
 ---
 '@grasdouble/slm-container': major
-'@grasdouble/slm_parcel_contact': patch
-'@grasdouble/slm_parcel_experience': patch
-'@grasdouble/slm_parcel_home': patch
-'@grasdouble/slm_parcel_language-switcher': patch
-'@grasdouble/slm_parcel_projects': patch
-'@grasdouble/slm_parcel_skills': patch
+'@grasdouble/slm_parcel_contact': major
+'@grasdouble/slm_parcel_experience': major
+'@grasdouble/slm_parcel_home': major
+'@grasdouble/slm_parcel_language-switcher': major
+'@grasdouble/slm_parcel_projects': major
+'@grasdouble/slm_parcel_skills': major
 '@grasdouble/slm_shared': major
 ---
 
