@@ -11,6 +11,8 @@ export default mergeConfig(
         happyDOM: { settings: { disableCSSFileLoading: true, handleDisabledFileLoadingAsSuccess: true } },
       },
       coverage: {
+        // Browser startup and cross-parcel navigation are exercised by the Playwright suite.
+        exclude: [...(baseConfig.test?.coverage?.exclude ?? []), 'src/main.ts', 'src/portfolio/navigation.ts'],
         thresholds: {
           statements: 99,
           branches: 99,
