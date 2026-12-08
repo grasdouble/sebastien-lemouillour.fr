@@ -22,8 +22,7 @@ const sitemapGeneratorPlugin = () => ({
   name: 'slm-sitemap-generator',
   generateBundle() {
     const today = new Date().toISOString().split('T')[0];
-    // Alternative presentations share the canonical Studio profile.
-    const indexEntries = PARCELS.filter((parcel) => 'path' in parcel && parcel.path === '/').map(({ name }) => ({
+    const indexEntries = PARCELS.filter((parcel) => 'path' in parcel).map(({ name }) => ({
       loc: `${BASE_URL}/${name}/sitemap.xml`,
       lastmod: today,
     }));

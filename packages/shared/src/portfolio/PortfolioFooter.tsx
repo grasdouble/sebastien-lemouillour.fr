@@ -6,7 +6,7 @@ import { Cluster, Link, Text } from '@grasdouble/lufa_design-system';
 import { PORTFOLIO_NAME } from './view';
 
 export function PortfolioFooter() {
-  const { t } = useTranslation('landing-page');
+  const { t } = useTranslation('portfolio');
 
   return (
     <footer className="portfolio-footer">

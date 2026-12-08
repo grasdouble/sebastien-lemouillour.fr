@@ -8,7 +8,8 @@
     "react-i18next": "http://localhost:4099/react-i18next.mjs",
     "i18next-browser-languagedetector": "http://localhost:4099/i18next-browser-languagedetector.mjs",
     "clsx": "http://localhost:4099/clsx.mjs",
-    "@grasdouble/slm_parcel_header-bar": "http://localhost:4100/header-bar.mjs",
-    "@grasdouble/slm_parcel_landing-page": "http://localhost:4101/home.mjs"
+    "@grasdouble/slm_parcel_language-switcher": "http://localhost:4100/language-switcher.mjs",
+    "@grasdouble/slm_parcel_home": "http://localhost:4106/home.mjs",
+    "@grasdouble/slm_parcel_projects": "http://localhost:4103/projects.mjs"
   }
 }

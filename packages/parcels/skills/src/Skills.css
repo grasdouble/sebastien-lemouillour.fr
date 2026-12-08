@@ -1,0 +1,116 @@
+@import './skill-motion/frontend.css' (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference);
+@import './skill-motion/architecture.css' (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference);
+@import './skill-motion/quality.css' (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference);
+@import './skill-motion/tooling.css' (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference);
+@import './skill-motion/ai.css' (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference);
+
+:root[data-portfolio-style='portfolio'] #skills {
+  container-type: inline-size;
+}
+
+:where(.portfolio-content) .portfolio-skill-groups {
+  display: grid;
+  gap: var(--lufa-semantic-ui-spacing-default);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#skills .portfolio-skill-groups :is(h2, h3) {
+  font-size: 1.05rem;
+}
+
+:where(.portfolio-content) .portfolio-skill-tiles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.portfolio-content) .portfolio-skill-tiles > li {
+  display: grid;
+  flex: 1 1 max-content;
+  min-inline-size: min(100%, 6.25rem);
+  max-inline-size: 100%;
+}
+
+:where(.portfolio-content) .portfolio-skill-tile {
+  min-inline-size: 0;
+  padding: var(--lufa-semantic-ui-spacing-compact);
+  border: 1px solid var(--portfolio-border);
+  border-radius: var(--portfolio-radius);
+  background: var(--portfolio-raised);
+  overflow-wrap: anywhere;
+}
+
+@property --portfolio-skill-group-offset {
+  syntax: '<time>';
+  inherits: true;
+  initial-value: 0ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.portfolio-content) .portfolio-skill-groups > * {
+    --portfolio-skill-group-offset: calc((sibling-index() - 1) * 5ms);
+  }
+
+  :where(.portfolio-content) .portfolio-skill-tiles > li {
+    --portfolio-skill-position: calc(sibling-index() - 1);
+    animation: portfolio-skill-enter 550ms ease-in-out 90ms backwards;
+    /* Each pair shares a base duration, with a slower second tile. */
+    animation-duration: calc(
+      500ms + round(down, var(--portfolio-skill-position) / 2, 1) * 30ms + mod(var(--portfolio-skill-position), 2) *
+        220ms + var(--portfolio-skill-group-offset)
+    );
+    animation-delay: calc(90ms + min(var(--portfolio-skill-position), 8) * 90ms);
+  }
+}
+
+@keyframes portfolio-skill-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+:where(.portfolio-content) .portfolio-skill-icon {
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+}
+
+:where(.portfolio-content) .portfolio-skill-icon > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+:where(.portfolio-content) .portfolio-skill-icon :is(svg, g, path, circle, ellipse, rect) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(.portfolio-content) .portfolio-skill-tile {
+    transition: transform 180ms ease-out;
+  }
+
+  :where(.portfolio-content) .portfolio-skill-tiles > li:hover > .portfolio-skill-tile {
+    transform: translateY(-0.25rem);
+  }
+}
+
+:where(.portfolio-content) .portfolio-skill-count {
+  color: var(--portfolio-muted);
+  font-size: 0.75rem;
+}
+
+@container (min-width: 40rem) {
+  :where(.portfolio-content) .portfolio-skill-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 34rem) {
+  :where(.portfolio-content) .portfolio-skill-tile {
+    padding-inline: var(--lufa-semantic-ui-spacing-tight);
+  }
+}

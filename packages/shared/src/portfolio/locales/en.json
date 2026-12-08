@@ -6,7 +6,7 @@
     "skills": "Skills",
     "sectionIndex": "Portfolio sections"
   },
-  "studio": {
+  "portfolio": {
     "home": "Home",
     "projects": "Projects",
     "personal": "Outside work",
@@ -95,7 +95,7 @@
       }
     }
   },
-  "studioProjects": {
+  "projectShowcase": {
     "featuredTitle": "Featured projects",
     "visit": "Open {{name}}",
     "cases": {
@@ -139,7 +139,24 @@
     "tagline": "An opportunity, a collaboration, or just want to chat?",
     "linkedin": "Contact me on LinkedIn",
     "githubPersonal": "Personal GitHub",
-    "githubPro": "Professional GitHub"
+    "githubPro": "Professional GitHub",
+    "downloadCv": "Download CV (PDF)"
+  },
+  "cv": {
+    "title": "Application CV",
+    "earlierRoles": "Earlier experience",
+    "buildAndCi": "Build and CI",
+    "highlights": {
+      "qlik": [
+        "Continued in the same team after Qlik acquired Talend.",
+        "Team AI point of contact: organized training and shared development practices."
+      ],
+      "talendPrincipal": [
+        "Worked on frontend architecture for the Talend cloud platform (TMC).",
+        "Supported the engineering team and improved product quality and stability."
+      ],
+      "talendSenior": ["Led complex TMC features and reduced production risk."]
+    }
   },
   "footer": {
     "source": "Site source code",

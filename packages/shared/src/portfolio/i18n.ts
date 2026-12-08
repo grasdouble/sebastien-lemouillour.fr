@@ -5,7 +5,7 @@ import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
 
-export const NAMESPACE = 'landing-page';
+export const NAMESPACE = 'portfolio';
 
 const syncDocumentLang = (lng: string) => {
   document.documentElement.lang = lng.split('-')[0];
@@ -32,11 +32,11 @@ if (i18n.isInitialized) {
     });
 
   i18n.on('languageChanged', syncDocumentLang);
-}
 
-window.addEventListener('lufa:lang-change', (e) => {
-  const { lang } = (e as CustomEvent<{ lang: string }>).detail;
-  void i18n.changeLanguage(lang);
-});
+  window.addEventListener('lufa:lang-change', (e) => {
+    const { lang } = (e as CustomEvent<{ lang: string }>).detail;
+    void i18n.changeLanguage(lang);
+  });
+}
 
 export default i18n;

@@ -8,8 +8,12 @@
     "react-i18next": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm-vendors@4.0.0/react-i18next.mjs",
     "i18next-browser-languagedetector": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm-vendors@4.0.0/i18next-browser-languagedetector.mjs",
     "clsx": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm-vendors@4.0.0/clsx.mjs",
-    "@grasdouble/slm_parcel_header-bar": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_header-bar@1.2.0",
-    "@grasdouble/slm_parcel_landing-page": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_landing-page@1.3.0",
+    "@grasdouble/slm_parcel_language-switcher": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_language-switcher@0.0.0",
+    "@grasdouble/slm_parcel_contact": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_contact@0.0.0",
+    "@grasdouble/slm_parcel_experience": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_experience@0.0.0",
+    "@grasdouble/slm_parcel_home": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_home@0.0.0",
+    "@grasdouble/slm_parcel_projects": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_projects@0.0.0",
+    "@grasdouble/slm_parcel_skills": "https://cdn.sebastien-lemouillour.fr/@grasdouble/slm_parcel_skills@0.0.0",
     "@grasdouble/lufa_design-system": "https://cdn.sebastien-lemouillour.fr/@grasdouble/lufa_design-system@4.1.1"
   }
 }

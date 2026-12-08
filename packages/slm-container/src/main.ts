@@ -1,9 +1,8 @@
-import type { LifeCycles } from 'single-spa';
+import type { LifeCycles, SingleSpaCustomEventDetail } from 'single-spa';
 import { addErrorHandler, registerApplication, start } from 'single-spa';
 
-import type { StudioSection } from '@grasdouble/slm_shared/portfolio-routes';
 import { initializeGoogleAnalytics } from '@grasdouble/slm_shared';
-import { getStudioPath, isStudioPath } from '@grasdouble/slm_shared/portfolio-routes';
+import { isPortfolioPath } from '@grasdouble/slm_shared/portfolio-routes';
 
 import './i18n';
 import './portfolio/base.css';
@@ -11,47 +10,41 @@ import './portfolio/base.css';
 import { showStartupError } from './bootstrap';
 import { hideLoader, loaderPreview, showLoader } from './loader';
 import { PARCELS } from './parcels';
+import { installPortfolioNavigation } from './portfolio/navigation';
 
-const legacyStudioSections: Partial<Record<string, StudioSection>> = {
-  '#experience': 'experience',
-  '#responsibilities': 'experience',
-  '#skills': 'skills',
-  '#kitia': 'projects',
-  '#grasdouble': 'projects',
-  '#contact': 'contact',
-};
-
-function normalizeLegacyStudioLocation() {
-  const { pathname, search, hash } = window.location;
-  const path = pathname.replace(/\/$/, '');
-  const isRetiredHome = /^\/(?:editorial|graphic|signal(?:\/profile)?)$/.test(path);
-  if (path === '/signal/kitia' || path === '/signal/grasdouble') {
-    const project = path.slice('/signal/'.length);
-    window.history.replaceState(window.history.state, '', `${getStudioPath('projects')}${search}#${project}`);
-  } else if (path === '/signal/contact') {
-    window.history.replaceState(window.history.state, '', `${getStudioPath('contact')}${search}${hash}`);
-  } else if (path === '/experience' || path === '/signal/experience') {
-    window.history.replaceState(window.history.state, '', `${getStudioPath('experience')}${search}${hash}`);
-  } else if (pathname === '/' || isRetiredHome) {
-    const section = legacyStudioSections[hash];
-    if (section) {
-      const anchor = hash === `#${section}` ? '' : hash;
-      window.history.replaceState(window.history.state, '', `${getStudioPath(section)}${search}${anchor}`);
-    } else if (isRetiredHome) {
-      window.history.replaceState(window.history.state, '', `/${search}${hash}`);
-    }
-  }
-}
-
-normalizeLegacyStudioLocation();
-window.addEventListener('hashchange', normalizeLegacyStudioLocation);
-
-if (isStudioPath(window.location.pathname)) document.documentElement.dataset.portfolioStyle = 'studio';
+if (isPortfolioPath(window.location.pathname)) document.documentElement.dataset.portfolioStyle = 'portfolio';
 
 initializeGoogleAnalytics(import.meta.env.VITE_GOOGLE_ANALYTICS_ID);
 
-window.addEventListener('single-spa:before-app-change', showLoader);
-window.addEventListener('single-spa:app-change', hideLoader);
+window.addEventListener('single-spa:before-app-change', (event) => {
+  const { oldUrl, newUrl } = (event as CustomEvent<SingleSpaCustomEventDetail>).detail;
+  const staysInPortfolio =
+    oldUrl !== newUrl && isPortfolioPath(new URL(oldUrl).pathname) && isPortfolioPath(new URL(newUrl).pathname);
+  if (!staysInPortfolio) showLoader();
+});
+
+window.addEventListener('single-spa:app-change', () => {
+  hideLoader();
+
+  const documentRoot = document.documentElement;
+  if (documentRoot.dataset.portfolioReady !== undefined) return;
+
+  const container = document.getElementById('lufa-container');
+  const hasStartupReveal =
+    container?.querySelector('#lufa-home') &&
+    getComputedStyle(container).animationName.split(',').includes('portfolio-startup-reveal');
+  if (!container || !hasStartupReveal) {
+    documentRoot.dataset.portfolioReady = '';
+    return;
+  }
+
+  const markPortfolioReady = (event: AnimationEvent) => {
+    if (event.target !== container || event.animationName !== 'portfolio-startup-reveal') return;
+    container.removeEventListener('animationend', markPortfolioReady);
+    documentRoot.dataset.portfolioReady = '';
+  };
+  container.addEventListener('animationend', markPortfolioReady);
+});
 
 const loadApp =
   (url: string): (() => Promise<LifeCycles>) =>
@@ -60,7 +53,8 @@ const loadApp =
 
 function buildActiveWhen(parcel: (typeof PARCELS)[number]): (location: Location) => boolean {
   if ('alwaysActive' in parcel) return () => true;
-  return (location: Location) => isStudioPath(location.pathname);
+  const { path } = parcel;
+  return ({ pathname }) => pathname === path || (path !== '/' && pathname === `${path}/`);
 }
 
 registerApplication({
@@ -83,4 +77,5 @@ if (import.meta.env.DEV) {
   void import('./devtools');
 }
 
+installPortfolioNavigation();
 start();

@@ -35,6 +35,14 @@ jobs:
         run: |
           pnpm all:build
 
+      - name: Install PDF generation tools
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+
+      - name: Generate and verify application CVs
+        run: pnpm --filter @grasdouble/slm-container generate:cv
+
       - name: 📂 Deploy to FTP
         uses: grasdouble/Lufa-CICD/actions/ftp-deploy@ftp-deploy-v1
         with:

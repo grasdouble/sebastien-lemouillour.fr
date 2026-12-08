@@ -17,6 +17,7 @@
     "build": "vite build",
     "build:watch": "vite build -w",
     "dev": "vite",
+    "generate:cv": "node scripts/generate-cv.mjs",
     "lint": "eslint ./src --max-warnings 0",
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write .",
