@@ -28,6 +28,21 @@
     "preview": "vite build && vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{ts,tsx}": [
+      "bash -c 'pnpm typecheck'"
+    ],
+    "package.json": [
+      "sort-package-json"
+    ],
+    "*.{json,md,css,html}": [
+      "prettier --write"
+    ]
+  },
   "dependencies": {
     "@grasdouble/slm_shared": "workspace:*"
   },
@@ -46,6 +61,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
+    "sort-package-json": "^4.1.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-cli": "npm:typescript@^7.0.2",
     "typescript-eslint": "^8.74.0",
