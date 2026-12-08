@@ -282,6 +282,11 @@ Before reporting `Check-lint` as covered by local validation, run `rtk pnpm sync
 - ✅ Run `rtk pnpm sync:agents` alongside the relevant quality commands.
 - ❌ Treat passing `rtk pnpm all:lint` as proof that `Check-lint` will pass.
 
+When adding an entry point under `packages/slm-container/src/`, run the package coverage check used by `Check-test`. Browser coverage does not count toward the Vitest thresholds.
+
+- ✅ Run `rtk pnpm --filter @grasdouble/slm-container run test:coverage` after adding the entry point and its tests.
+- ❌ Treat a passing Playwright run or an isolated Vitest run without coverage as proof that `Check-test` will pass.
+
 **On failure:** Stop. Fix the error. Re-run the failing command. Do not stage with `git add` or report to the user until the relevant commands pass. Never edit generated files (`dist/`, `node_modules/`, `.pnpm-store/`, `*.map`, `*.d.ts` in build output) to work around a failure.
 
 > The repo is a monorepo. Explore `packages/` to discover available packages — never assume their paths.
@@ -441,12 +446,17 @@ On fine-pointer devices the Portfolio bands evolve over a fixed glyph grid unles
 
 ---
 
-## Container startup — Load critical CSS before rendering
+## Container startup — Load critical CSS and register the import map first
 
 The initial document must load the shell and Lufa CSS together so that the first view cannot paint before its design tokens are available.
 
 - ✅ Link the container stylesheet from `index.html` and import Lufa’s installed stylesheet there.
 - ❌ Load required Lufa CSS with `preload` and switch the link to `stylesheet` after the page can already render.
+
+The runtime import map must be registered before any module is loaded or preloaded, including Vite's development clients.
+
+- ✅ Use a classic script for startup and load the deferred Vite modules after registering the import map.
+- ❌ Use `type="module"` for the script that fetches the import map or allow native `modulepreload` to run first; Firefox rejects the late map.
 
 ---
 

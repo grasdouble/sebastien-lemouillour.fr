@@ -58,10 +58,17 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('starts the production application without enabling devtools', async ({ page }) => {
+  const startupRequests = [];
+  page.on('request', (request) => {
+    if (request.url() === `${cdn}/importMap.json` || request.resourceType() === 'script') {
+      startupRequests.push(request.url());
+    }
+  });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('#lufa-container h1')).toBeVisible();
+  expect(startupRequests[0]).toBe(`${cdn}/importMap.json`);
   await expect(page.locator('html')).not.toHaveCSS('--lufa-semantic-ui-spacing-default', '');
   expect(await page.evaluate(() => globalThis.localStorage.getItem('devtools'))).toBeNull();
   await expect(page.locator('#startup-error')).toBeHidden();

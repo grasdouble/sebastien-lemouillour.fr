@@ -1,5 +1,11 @@
 # @grasdouble/slm-container
 
+## 4.1.1
+
+### Patch Changes
+
+- 5bcfbc1: fix: register the import map before loading JavaScript modules so the site starts in Firefox.
+
 ## 4.1.0
 
 ### Minor Changes

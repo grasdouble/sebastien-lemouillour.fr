@@ -31,9 +31,9 @@ jobs:
       - name: 🧪 Run tests
         run: pnpm all:test:coverage
 
-      - name: Install browser and PDF tools
+      - name: Install Chromium and Firefox and PDF tools
         run: |
-          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install --with-deps chromium firefox
           sudo apt-get install -y poppler-utils
 
       - name: Generate and verify application CVs
@@ -41,3 +41,6 @@ jobs:
 
       - name: Test production bundles in the browser
         run: pnpm test:e2e
+
+      - name: Test production startup and retry in Firefox
+        run: pnpm test:e2e --browser=firefox --grep 'starts the production application|offers a working retry|shows the error fallback'
