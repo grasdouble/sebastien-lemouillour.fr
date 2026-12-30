@@ -87,7 +87,7 @@ body:has(> #lufa-container #lufa-home) > #lufa-header [role='group'] {
   text-underline-offset: 0.2em;
 }
 
-.portfolio-footer a:hover {
+:root[data-portfolio-style='portfolio'] .portfolio-footer a:hover {
   color: var(--portfolio-accent);
 }
 
