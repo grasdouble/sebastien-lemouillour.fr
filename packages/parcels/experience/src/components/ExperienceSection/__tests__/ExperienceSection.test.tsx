@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ExperienceSection } from '../ExperienceSection';
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key, i18n: { resolvedLanguage: 'en' } }),
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'fr' } }),
 }));
 
 vi.mock('@grasdouble/lufa_design-system', () => ({
@@ -47,6 +47,7 @@ describe('ExperienceSection', () => {
     expect(within(timeline).getByRole('heading', { name: /Infotel/ })).toBeTruthy();
     const dates = Array.from(timeline.querySelectorAll('time'), (date) => date.dateTime);
     expect(dates).toEqual(['2023-09', '2021-03', '2017-10', '2015-11', '2017-09']);
+    expect(timeline.querySelector('time')?.textContent).toBe('sept. 2023');
   });
 
   it('lists earlier missions in descending date order', () => {

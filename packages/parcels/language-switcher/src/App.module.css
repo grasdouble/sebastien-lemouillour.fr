@@ -19,11 +19,21 @@
   font-family: var(--portfolio-heading-font, monospace);
 }
 
-.switcher button[aria-pressed='true'] {
+/* The mount point's id outweighs the design system's rest, hover and active backgrounds. */
+:global(#lufa-header) .switcher button[aria-pressed='true'] {
   background-color: color-mix(
     in srgb,
     var(--lufa-semantic-ui-border-strong) 18%,
     var(--lufa-semantic-ui-background-surface-default)
   );
   font-weight: 700;
+}
+
+/* Forced colors drop the tint, and the focus ring replaces the design system's selected outline. */
+@media (forced-colors: active) {
+  :global(#lufa-header) .switcher button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background-color: SelectedItem;
+    color: SelectedItemText;
+  }
 }

@@ -2,6 +2,8 @@ import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
+import { languageOptions } from '@grasdouble/slm_shared/language-options';
+
 /**
  * Initializes the shared i18next singleton for the entire app.
  * Resources are NOT loaded here — each parcel registers its own namespace
@@ -17,8 +19,7 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {},
-    fallbackLng: 'fr',
-    supportedLngs: ['fr', 'en'],
+    ...languageOptions,
     interpolation: { escapeValue: false },
   })
   .then(() => {

@@ -16,7 +16,7 @@ This package is consumed as a workspace dependency:
 
 ### `usePageSeo`
 
-React hook that updates the document title and Open Graph meta tags. When Google Analytics is initialized, it also emits a `page_view` event automatically on navigation (URL change).
+React hook that updates the document title, the description, the Open Graph meta tags and the canonical link. When Google Analytics is initialized, it also emits a `page_view` event automatically on navigation (URL change).
 
 ```ts
 import { usePageSeo } from '@grasdouble/slm_shared';
@@ -34,7 +34,7 @@ usePageSeo({
 | --------------- | --------- | -------- | ------- | ---------------------------------------------------------------- |
 | `title`         | `string`  | ✅       | —       | Page title (`document.title` + `og:title`)                       |
 | `description`   | `string`  | ✅       | —       | Meta description + `og:description`                              |
-| `url`           | `string`  | ✅       | —       | Canonical URL (`og:url`) — drives page view tracking             |
+| `url`           | `string`  | ✅       | —       | Page URL (canonical link + `og:url`) — drives page view tracking |
 | `trackPageView` | `boolean` | —        | `true`  | Set to `false` to opt out of GA page view tracking for this page |
 
 > **Note:** page view events fire on mount and on `url` changes only. Title-only changes do not emit extra events.

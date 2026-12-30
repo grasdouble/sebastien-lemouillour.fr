@@ -39,6 +39,7 @@
   --lufa-component-button-type-ghost-background-hover: var(--portfolio-surface);
   --lufa-component-button-type-ghost-text-default: var(--portfolio-text);
   --lufa-component-button-type-ghost-text-hover: var(--portfolio-text);
+  --lufa-component-button-type-ghost-variant-neutral-text-active: var(--portfolio-text);
 }
 
 :root[data-portfolio-style] body {

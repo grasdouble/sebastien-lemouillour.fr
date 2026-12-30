@@ -7,6 +7,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./language-options": "./src/languageOptions.ts",
     "./portfolio": "./src/portfolio/index.ts",
     "./portfolio-i18n": "./src/portfolio/i18n.ts",
     "./portfolio-routes": "./src/portfolioStyle.ts"
