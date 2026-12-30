@@ -125,18 +125,41 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
     await expect(content.getByRole('heading', { level: 1 })).toHaveCount(0);
 
     if (reducedMotion === 'no-preference') {
-      const crossfade = page.waitForFunction(() => {
+      const crossfade = await page.evaluateHandle(() => {
         const splash = document.getElementById('lufa-loader');
         const content = document.getElementById('lufa-container');
         const stroke = splash.querySelector('.lufa-loader-stroke');
-        const splashOpacity = Number(getComputedStyle(splash).opacity);
-        const contentOpacity = Number(getComputedStyle(content).opacity);
-        if (splashOpacity <= 0 || splashOpacity >= 1 || contentOpacity <= 0 || contentOpacity >= 1) return false;
-        return { strokeVisibility: getComputedStyle(stroke).visibility };
+        const midpoint = new Promise((resolve) => {
+          // The observer runs in the task that hides the splash, so no frame can elapse before the fades are paused.
+          const observer = new MutationObserver(() => {
+            if (splash.classList.contains('visible')) return;
+            observer.disconnect();
+            const fades = [...splash.getAnimations(), ...content.getAnimations()].filter(
+              ({ playState }) => playState === 'running'
+            );
+            const time = Math.min(...fades.map(({ effect }) => effect.getComputedTiming().endTime)) / 2;
+            for (const fade of fades) {
+              fade.pause();
+              fade.currentTime = time;
+            }
+            resolve({
+              splashOpacity: Number(getComputedStyle(splash).opacity),
+              contentOpacity: Number(getComputedStyle(content).opacity),
+              strokeVisibility: getComputedStyle(stroke).visibility,
+            });
+            for (const fade of fades) fade.play();
+          });
+          observer.observe(splash, { attributeFilter: ['class'] });
+        });
+        return { midpoint };
       });
       releaseHome();
-      const sample = await crossfade;
-      expect(await sample.jsonValue()).toEqual({ strokeVisibility: 'visible' });
+      const { splashOpacity, contentOpacity, strokeVisibility } = await crossfade.evaluate(({ midpoint }) => midpoint);
+      for (const opacity of [splashOpacity, contentOpacity]) {
+        expect(opacity).toBeGreaterThan(0);
+        expect(opacity).toBeLessThan(1);
+      }
+      expect(strokeVisibility).toBe('visible');
     } else {
       releaseHome();
     }
@@ -211,6 +234,41 @@ test('exposes only the public Portfolio routes and sitemap entries', async ({ pa
   expect(xml).not.toContain('/learn/sitemap.xml');
   expect(xml).not.toContain('/ai-chatbot/sitemap.xml');
   expect(xml).not.toContain('/professional-experience/sitemap.xml');
+});
+
+test('declares the own URL of each page as its only canonical', async ({ page, request }) => {
+  const readUrls = () =>
+    page.evaluate(() => ({
+      canonicals: Array.from(document.querySelectorAll('link[rel="canonical"]'), (link) => link.href),
+      social: new URL(document.querySelector('meta[property="og:url"]').content).href,
+    }));
+
+  // A canonical in the original HTML would contradict the one that each page sets.
+  expect(await (await request.get('/')).text()).not.toContain('rel="canonical"');
+
+  for (const [name, path] of [
+    ['home', '/'],
+    ['experience', '/experience'],
+    ['skills', '/skills'],
+    ['projects', '/projects'],
+    ['contact', '/contact'],
+  ]) {
+    const url = `https://sebastien-lemouillour.fr${path}`;
+    const sitemap = await readFile(resolve(root, `packages/parcels/${name}/dist/sitemap.xml`), 'utf8');
+    expect(sitemap).toContain(`<loc>${url}</loc>`);
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect.poll(readUrls, path).toEqual({ canonicals: [url], social: url });
+  }
+
+  await page.goto('/experience/?utm_source=nav');
+  await expect(page.getByRole('heading', { level: 1, name: 'Expérience' })).toBeVisible();
+  const experience = 'https://sebastien-lemouillour.fr/experience';
+  await expect.poll(readUrls).toEqual({ canonicals: [experience], social: experience });
+  await page.getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(page.getByRole('main', { name: 'Contact' })).toBeFocused();
+  const contact = 'https://sebastien-lemouillour.fr/contact';
+  await expect.poll(readUrls).toEqual({ canonicals: [contact], social: contact });
 });
 
 test('keeps the Portfolio intro still and its shortcuts usable with reduced motion', async ({ page }) => {
@@ -505,6 +563,97 @@ test('keeps the language when navigating between Portfolio pages', async ({ page
   await expect(page.getByRole('heading', { name: 'Expérience', exact: true })).toBeVisible();
 });
 
+for (const { visitor, languages, saved, expected } of [
+  { visitor: 'an American English browser', languages: ['en-US'], expected: 'en' },
+  { visitor: 'a British English browser', languages: ['en-GB'], expected: 'en' },
+  { visitor: 'an English browser that also accepts French', languages: ['en-US', 'fr-FR', 'fr'], expected: 'en' },
+  { visitor: 'a Canadian French browser', languages: ['fr-CA'], expected: 'fr' },
+  { visitor: 'a German browser that also accepts English', languages: ['de-DE', 'en-US'], expected: 'en' },
+  { visitor: 'a browser without a supported language', languages: ['de-DE', 'es-ES'], expected: 'fr' },
+  { visitor: 'an English browser with French saved', languages: ['en-US'], saved: 'fr', expected: 'fr' },
+  { visitor: 'a French browser with English saved', languages: ['fr-FR'], saved: 'en', expected: 'en' },
+]) {
+  test.describe(`for ${visitor}`, () => {
+    // The locale also drives the default format of dates.
+    test.use({ locale: languages[0] });
+
+    test(`opens in ${expected === 'en' ? 'English' : 'French'}`, async ({ page }) => {
+      await page.addInitScript(
+        ({ languages, saved }) => {
+          Object.defineProperty(globalThis.Navigator.prototype, 'languages', { get: () => languages });
+          if (saved) globalThis.localStorage.setItem('i18nextLng', saved);
+        },
+        { languages, saved }
+      );
+      const isEnglish = expected === 'en';
+
+      await page.goto('/contact');
+      const cv = page.getByRole('link', { name: isEnglish ? 'Download CV (PDF)' : 'Télécharger le CV (PDF)' });
+      await expect(cv).toHaveAttribute('href', `/cv/${expected}.pdf`);
+
+      await page.goto('/experience');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(isEnglish ? 'Experience' : 'Expérience');
+      await expect(page.locator('html')).toHaveAttribute('lang', expected);
+      const pressed = page.getByRole('group').getByRole('button', { pressed: true });
+      await expect(pressed).toHaveAccessibleName(isEnglish ? 'EN — English' : 'FR — Français');
+      await expect(page.locator('time[datetime="2023-09"]')).toHaveText(isEnglish ? 'Sep 2023' : 'sept. 2023');
+    });
+  });
+}
+
+test('keeps the selected language button tinted in every interaction state', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/experience');
+  const selected = page.getByRole('button', { name: 'FR — Français' });
+  const other = page.getByRole('button', { name: 'EN — English' });
+  await expect(selected).toHaveAttribute('aria-pressed', 'true');
+  const [tint, text] = await page.locator('#lufa-home').evaluate((element) => {
+    const probe = element.appendChild(document.createElement('span'));
+    probe.style.backgroundColor = 'color-mix(in srgb, var(--portfolio-accent) 18%, var(--portfolio-surface))';
+    probe.style.color = 'var(--portfolio-text)';
+    const { backgroundColor, color } = getComputedStyle(probe);
+    probe.remove();
+    return [backgroundColor, color];
+  });
+
+  await expect.soft(selected, 'at rest').toHaveCSS('background-color', tint);
+  await expect.soft(other, 'at rest').not.toHaveCSS('background-color', tint);
+  await selected.focus();
+  await expect.soft(selected, 'on focus').toHaveCSS('background-color', tint);
+  await selected.hover();
+  await expect.soft(selected, 'on hover').toHaveCSS('background-color', tint);
+  await page.mouse.down();
+  await expect.soft(selected, 'while pressed').toHaveCSS('background-color', tint);
+  await page.mouse.up();
+
+  await other.hover();
+  await page.mouse.down();
+  await expect.soft(other, 'while pressed').toHaveCSS('color', text);
+  await expect.soft(other, 'while pressed').not.toHaveCSS('background-color', tint);
+});
+
+test('tells the selected language button apart in forced colors, even when focused', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+  await page.goto('/experience');
+  const buttons = page.getByRole('group', { name: 'Langue' }).getByRole('button');
+  await expect(buttons).toHaveCount(2);
+  const [selectedItem, selectedItemText] = await page.locator('#lufa-home').evaluate((element) => {
+    const probe = element.appendChild(document.createElement('span'));
+    probe.style.cssText = 'forced-color-adjust: none; background-color: SelectedItem; color: SelectedItemText';
+    const { backgroundColor, color } = getComputedStyle(probe);
+    probe.remove();
+    return [backgroundColor, color];
+  });
+  const selected = buttons.and(page.locator('[aria-pressed="true"]'));
+  const other = buttons.and(page.locator('[aria-pressed="false"]'));
+  for (const focused of [selected, other]) {
+    await focused.focus();
+    await expect(selected).toHaveCSS('background-color', selectedItem);
+    await expect(selected).toHaveCSS('color', selectedItemText);
+    await expect(other).not.toHaveCSS('background-color', selectedItem);
+  }
+});
+
 test('downloads the French and English application CVs only from Contact', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Expérience' })).toBeVisible();
@@ -730,6 +879,10 @@ test('plays a distinct motion for every skill icon', async ({ page }) => {
   const tiles = page.getByRole('region', { name: 'Compétences techniques' }).getByRole('listitem');
   await expect(tiles).toHaveCount(34);
   await expect(tiles.last()).toHaveCSS('opacity', '1');
+  // A motion created paused cannot finish, and leave getAnimations(), before the test reads it.
+  await page.addStyleTag({
+    content: '.portfolio-skill-icon, .portfolio-skill-icon * { animation-play-state: paused !important; }',
+  });
 
   const revised = new Set([
     'microfrontends',

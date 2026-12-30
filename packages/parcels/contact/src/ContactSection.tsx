@@ -6,7 +6,7 @@ import { PORTFOLIO_CONTACT } from '@grasdouble/slm_shared/portfolio';
 
 export function ContactSection({ headingId }: { headingId: string }) {
   const { t, i18n } = useTranslation('portfolio');
-  const cvLanguage = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'fr';
+  const cvLanguage = i18n.language.startsWith('en') ? 'en' : 'fr';
 
   return (
     <Container id="contact" as="section" size="lg" aria-labelledby={headingId}>

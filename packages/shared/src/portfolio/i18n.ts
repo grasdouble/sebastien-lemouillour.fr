@@ -2,6 +2,7 @@ import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
+import { languageOptions } from '../languageOptions';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
 
@@ -23,8 +24,7 @@ if (i18n.isInitialized) {
     .use(initReactI18next)
     .init({
       resources: { fr: { [NAMESPACE]: fr }, en: { [NAMESPACE]: en } },
-      fallbackLng: 'fr',
-      supportedLngs: ['fr', 'en'],
+      ...languageOptions,
       interpolation: { escapeValue: false },
     })
     .then(() => {

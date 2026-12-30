@@ -12,7 +12,7 @@ function resetGlobals() {
   delete window.gtag;
   delete window.dataLayer;
   document.getElementById('slm-google-analytics')?.remove();
-  document.querySelectorAll('meta').forEach((el) => el.remove());
+  document.querySelectorAll('meta, link[rel="canonical"]').forEach((el) => el.remove());
 }
 
 describe('usePageSeo', () => {
@@ -88,6 +88,29 @@ describe('usePageSeo', () => {
       expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(
         'https://example.com/about'
       );
+    });
+  });
+
+  describe('canonical link', () => {
+    const canonicalUrls = () =>
+      Array.from(document.querySelectorAll('link[rel="canonical"]'), (link) => link.getAttribute('href'));
+
+    it('creates the canonical link on mount', () => {
+      renderHook(() => usePageSeo({ title: 'Home', description: 'Desc', url: 'https://example.com/page' }));
+      expect(canonicalUrls()).toEqual(['https://example.com/page']);
+    });
+
+    it('updates the canonical link without creating a duplicate', () => {
+      const { rerender, unmount } = renderHook(
+        ({ url }: { url: string }) => usePageSeo({ title: 'Page', description: 'Desc', url }),
+        { initialProps: { url: 'https://example.com/' } }
+      );
+      rerender({ url: 'https://example.com/about' });
+      expect(canonicalUrls()).toEqual(['https://example.com/about']);
+
+      unmount();
+      renderHook(() => usePageSeo({ title: 'Contact', description: 'Desc', url: 'https://example.com/contact' }));
+      expect(canonicalUrls()).toEqual(['https://example.com/contact']);
     });
   });
 

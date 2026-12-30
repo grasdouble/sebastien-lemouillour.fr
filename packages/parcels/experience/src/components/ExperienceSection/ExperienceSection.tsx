@@ -12,7 +12,7 @@ function DateLabel({ value, format }: { value: string; format: Intl.DateTimeForm
 
 export function ExperienceSection({ headingId }: { headingId: string }) {
   const { t, i18n } = useTranslation('portfolio');
-  const format = new Intl.DateTimeFormat(i18n.resolvedLanguage, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const format = new Intl.DateTimeFormat(i18n.language, { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
   return (
     <Container id="experience" as="section" size="lg" aria-labelledby={headingId}>

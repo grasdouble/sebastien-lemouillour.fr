@@ -3,6 +3,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 afterEach(() => {
   vi.doUnmock('i18next');
   vi.resetModules();
+  vi.restoreAllMocks();
+  localStorage.clear();
   document.documentElement.lang = '';
 });
 
@@ -18,6 +20,18 @@ it('adds portfolio resources to the initialized container singleton', async () =
   expect(NAMESPACE).toBe('portfolio');
   expect(addResourceBundle).toHaveBeenNthCalledWith(1, 'fr', 'portfolio', expect.any(Object), true, true);
   expect(addResourceBundle).toHaveBeenNthCalledWith(2, 'en', 'portfolio', expect.any(Object), true, true);
+});
+
+it('starts the dev server in English for a regional English browser', async () => {
+  document.documentElement.lang = 'fr';
+  vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-US']);
+  vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US');
+
+  // Import after setting the browser languages, which i18next reads when it starts.
+  const { default: i18n } = await import('../i18n');
+
+  expect(i18n.language).toBe('en');
+  await vi.waitFor(() => expect(document.documentElement.lang).toBe('en'));
 });
 
 it('initializes the local instance and synchronizes document language changes', async () => {

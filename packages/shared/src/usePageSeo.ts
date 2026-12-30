@@ -23,6 +23,16 @@ function setMeta(selector: string, attr: string, content: string) {
   el.setAttribute(attr, content);
 }
 
+function setCanonical(url: string) {
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'canonical';
+    document.head.appendChild(link);
+  }
+  link.href = url;
+}
+
 export function usePageSeo({ title, description, url, trackPageView = true }: PageSeoConfig) {
   useEffect(() => {
     document.title = title;
@@ -30,6 +40,7 @@ export function usePageSeo({ title, description, url, trackPageView = true }: Pa
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[property="og:url"]', 'content', url);
+    setCanonical(url);
   }, [title, description, url]);
 
   useEffect(() => {
