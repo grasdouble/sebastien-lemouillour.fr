@@ -3,19 +3,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bootstrap, showStartupError } from '../bootstrap';
 
 describe('application bootstrap', () => {
+  const getItem = vi.fn();
   const setItem = vi.fn();
   const imports = { react: 'https://cdn.example.com/react.mjs' };
   beforeEach(() => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('fr-FR');
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['fr-FR']);
     document.head.innerHTML = '';
     document.body.innerHTML =
-      '<div id="startup-error" hidden><p role="alert"></p><button>Réessayer</button></div><div id="lufa-loader" class="visible"></div>';
-    vi.stubGlobal('localStorage', { getItem: vi.fn().mockReturnValue(null), setItem });
+      '<div id="startup-error" hidden><p role="alert"></p><button></button></div><div id="lufa-loader" class="visible"></div>';
+    getItem.mockReturnValue(null);
+    vi.stubGlobal('localStorage', { getItem, setItem });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({ imports }) }));
   });
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    window.history.replaceState(null, '', '/');
   });
 
   it('loads the import map before starting the application in production', async () => {
@@ -87,11 +90,41 @@ describe('application bootstrap', () => {
     expect(setItem).toHaveBeenCalledWith('devtools', 'true');
   });
 
-  it('localizes the fallback in English', () => {
-    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US');
+  it.each([
+    { languages: ['en-US'], saved: null, search: '' },
+    { languages: ['de-DE', 'es-ES'], saved: null, search: '' },
+    { languages: ['fr-FR'], saved: 'en', search: '' },
+    { languages: ['fr-FR'], saved: 'fr', search: '?lng=en' },
+  ])('localizes the fallback in English for %j', ({ languages, saved, search }) => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+    getItem.mockReturnValue(saved);
+    window.history.replaceState(null, '', `/${search}`);
     showStartupError();
     expect(document.querySelector('button')?.textContent).toBe('Try again');
     expect(document.querySelector('[role="alert"]')?.textContent).toContain('could not be loaded');
+    expect(document.getElementById('startup-error')?.lang).toBe('en');
+  });
+
+  it.each([
+    { languages: ['fr-CA'], saved: null },
+    { languages: ['de-DE', 'fr-FR'], saved: null },
+    { languages: ['en-US'], saved: 'fr' },
+    { languages: ['fr-FR'], saved: 'de' },
+  ])('localizes the fallback in French for %j', ({ languages, saved }) => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+    getItem.mockReturnValue(saved);
+    showStartupError();
+    expect(document.querySelector('button')?.textContent).toBe('Réessayer');
+    expect(document.querySelector('[role="alert"]')?.textContent).toContain('n’a pas pu être chargée');
+    expect(document.getElementById('startup-error')?.lang).toBe('fr');
+  });
+
+  it('localizes the fallback from the browser when storage is denied', () => {
+    getItem.mockImplementation(() => {
+      throw new DOMException('Denied', 'SecurityError');
+    });
+    showStartupError();
+    expect(document.querySelector('button')?.textContent).toBe('Réessayer');
   });
 
   it('tolerates a missing fallback or missing child elements', () => {

@@ -1,3 +1,5 @@
+import { languageOptions } from '@grasdouble/slm_shared/language-options';
+
 type ImportMap = { imports: Record<string, string> };
 
 async function loadImportMap(path: string): Promise<ImportMap> {
@@ -17,21 +19,40 @@ async function loadImportMap(path: string): Promise<ImportMap> {
   return map as ImportMap;
 }
 
+// Follows the order of languageOptions without i18next, which may be what failed to load.
+function getVisitorLanguage(): string {
+  const { fallbackLng, supportedLngs, detection } = languageOptions;
+  const requested = new URLSearchParams(window.location.search).get(detection.lookupQuerystring) ?? '';
+  let saved = '';
+  try {
+    saved = localStorage.getItem(detection.lookupLocalStorage) ?? '';
+  } catch {
+    /* Storage is optional. */
+  }
+  return (
+    [requested, saved, ...navigator.languages]
+      .map(detection.convertDetectedLanguage)
+      .find((language) => supportedLngs.includes(language)) ?? fallbackLng
+  );
+}
+
 // This fallback must work before React, translations or CDN styles have loaded.
 export function showStartupError(reload = () => window.location.reload()): void {
   document.getElementById('lufa-loader')?.classList.remove('visible');
   const error = document.getElementById('startup-error');
   if (!error) return;
+  const language = getVisitorLanguage();
+  const french = language === 'fr';
+  error.lang = language;
   error.hidden = false;
-  const english = navigator.language.startsWith('en');
   const message = error.querySelector('[role="alert"]');
   if (message)
-    message.textContent = english
-      ? 'The page could not be loaded. Please try again.'
-      : 'La page n’a pas pu être chargée. Réessaie dans quelques instants.';
+    message.textContent = french
+      ? 'La page n’a pas pu être chargée. Réessaie dans quelques instants.'
+      : 'The page could not be loaded. Please try again.';
   const button = error.querySelector('button');
   if (button) {
-    button.textContent = english ? 'Try again' : 'Réessayer';
+    button.textContent = french ? 'Réessayer' : 'Try again';
     button.onclick = reload;
   }
 }

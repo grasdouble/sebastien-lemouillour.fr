@@ -1,3 +1,4 @@
+import i18next from 'i18next';
 import { afterEach, expect, it, vi } from 'vitest';
 
 afterEach(() => {
@@ -22,16 +23,22 @@ it('adds portfolio resources to the initialized container singleton', async () =
   expect(addResourceBundle).toHaveBeenNthCalledWith(2, 'en', 'portfolio', expect.any(Object), true, true);
 });
 
-it('starts the dev server in English for a regional English browser', async () => {
-  document.documentElement.lang = 'fr';
-  vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-US']);
-  vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US');
+it.each([
+  { visitor: 'a regional English browser', languages: ['en-US'], htmlLang: 'fr', expected: 'en' },
+  { visitor: 'a browser without a supported language', languages: ['de-DE', 'es-ES'], htmlLang: 'fr', expected: 'en' },
+  { visitor: 'a German browser that accepts French', languages: ['de-DE', 'fr-FR'], htmlLang: 'en', expected: 'fr' },
+])('starts the dev server in "$expected" for $visitor', async ({ languages, htmlLang, expected }) => {
+  document.documentElement.lang = htmlLang;
+  vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+  vi.spyOn(navigator, 'language', 'get').mockReturnValue(languages[0]);
+  // The real singleton would stay initialized from one case to the next.
+  vi.doMock('i18next', () => ({ default: i18next.createInstance() }));
 
   // Import after setting the browser languages, which i18next reads when it starts.
   const { default: i18n } = await import('../i18n');
 
-  expect(i18n.language).toBe('en');
-  await vi.waitFor(() => expect(document.documentElement.lang).toBe('en'));
+  expect(i18n.language).toBe(expected);
+  await vi.waitFor(() => expect(document.documentElement.lang).toBe(expected));
 });
 
 it('initializes the local instance and synchronizes document language changes', async () => {
@@ -58,7 +65,7 @@ it('initializes the local instance and synchronizes document language changes', 
 
   expect(configuredI18n).toBe(i18n);
   expect(i18n.use).toHaveBeenCalledTimes(2);
-  expect(i18n.init).toHaveBeenCalledWith(expect.objectContaining({ fallbackLng: 'fr', supportedLngs: ['fr', 'en'] }));
+  expect(i18n.init).toHaveBeenCalledWith(expect.objectContaining({ fallbackLng: 'en', supportedLngs: ['fr', 'en'] }));
   expect(i18n.on).toHaveBeenCalledWith('languageChanged', expect.any(Function));
   await vi.waitFor(() => expect(document.documentElement.lang).toBe('fr'));
 

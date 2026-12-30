@@ -55,6 +55,21 @@ async function serveBuild(route) {
   await route.fulfill({ path, contentType: path.endsWith('.css') ? 'text/css' : 'application/javascript' });
 }
 
+async function setVisitorLanguages(page, languages, saved) {
+  await page.addInitScript(
+    ({ languages, saved }) => {
+      Object.defineProperty(globalThis.Navigator.prototype, 'languages', { get: () => languages });
+      if (saved) globalThis.localStorage.setItem('i18nextLng', saved);
+    },
+    { languages, saved }
+  );
+}
+
+async function readSeoTexts(language) {
+  const path = resolve(root, `packages/shared/src/portfolio/locales/${language}.json`);
+  return JSON.parse(await readFile(path, 'utf8')).seo;
+}
+
 test.beforeEach(async ({ page }) => {
   await page.route(`${cdn}/**`, serveBuild);
 });
@@ -197,6 +212,87 @@ test('offers a working retry after a CDN outage', async ({ page }) => {
   await expect(page.getByRole('progressbar')).toBeHidden();
   unavailable = false;
   await page.getByRole('button', { name: 'Réessayer' }).click();
+  await expect(page.locator('#lufa-container h1')).toBeVisible();
+});
+
+for (const { visitor, languages, saved, storageDenied, expected } of [
+  { visitor: 'a French browser', languages: ['fr-FR'], expected: 'fr' },
+  { visitor: 'an American English browser', languages: ['en-US'], expected: 'en' },
+  { visitor: 'a German browser that also accepts French', languages: ['de-DE', 'fr-FR'], expected: 'fr' },
+  { visitor: 'a browser without a supported language', languages: ['de-DE', 'es-ES'], expected: 'en' },
+  { visitor: 'an English browser with French saved', languages: ['en-US'], saved: 'fr', expected: 'fr' },
+  { visitor: 'a French browser with English saved', languages: ['fr-FR'], saved: 'en', expected: 'en' },
+  { visitor: 'a French browser that denies storage', languages: ['fr-FR'], storageDenied: true, expected: 'fr' },
+  { visitor: 'a German browser that denies storage', languages: ['de-DE'], storageDenied: true, expected: 'en' },
+]) {
+  test(`writes the startup error in ${expected === 'en' ? 'English' : 'French'} for ${visitor}`, async ({ page }) => {
+    await setVisitorLanguages(page, languages, saved);
+    if (storageDenied) {
+      await page.addInitScript(() => {
+        Object.defineProperty(globalThis, 'localStorage', {
+          get: () => {
+            throw new globalThis.DOMException('Denied', 'SecurityError');
+          },
+        });
+      });
+    }
+    await page.route(`${cdn}/**`, (route) => route.abort());
+    await page.goto('/');
+
+    await expect(page.getByRole('alert')).toHaveText(
+      expected === 'en'
+        ? 'The page could not be loaded. Please try again.'
+        : 'La page n’a pas pu être chargée. Réessaie dans quelques instants.'
+    );
+    await expect(page.getByRole('button')).toHaveText(expected === 'en' ? 'Try again' : 'Réessayer');
+    await expect(page.locator('#startup-error')).toHaveAttribute('lang', expected);
+  });
+}
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('declares and writes the served page in English', async ({ page }) => {
+    const { title, description } = await readSeoTexts('en');
+    for (const path of ['/', '/experience']) {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+      await expect(page.getByRole('progressbar', { name: 'Loading', exact: true })).toHaveAttribute('lang', 'en');
+      await expect(page.locator('#startup-error button')).toHaveText('Try again');
+      await expect(page.locator('[lang]:not([lang="en"])')).toHaveCount(0);
+    }
+  });
+});
+
+for (const { language, languages } of [
+  { language: 'fr', languages: ['fr-FR'] },
+  { language: 'en', languages: ['en-US'] },
+]) {
+  test(`describes the loaded home page in the language of a visitor from ${languages[0]}`, async ({ page }) => {
+    const { title, description } = await readSeoTexts(language);
+    await setVisitorLanguages(page, languages);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+  });
+}
+
+test('keeps the loader announced in the language of its own text', async ({ page }) => {
+  const { promise: homeGate, resolve: releaseHome } = Promise.withResolvers();
+  await page.route(`${cdn}/@grasdouble/slm_parcel_home@*`, async (route) => {
+    await homeGate;
+    await serveBuild(route);
+  });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.getByRole('progressbar', { name: 'Loading', exact: true })).toHaveAttribute('lang', 'en');
+  releaseHome();
   await expect(page.locator('#lufa-container h1')).toBeVisible();
 });
 
@@ -567,9 +663,11 @@ for (const { visitor, languages, saved, expected } of [
   { visitor: 'an American English browser', languages: ['en-US'], expected: 'en' },
   { visitor: 'a British English browser', languages: ['en-GB'], expected: 'en' },
   { visitor: 'an English browser that also accepts French', languages: ['en-US', 'fr-FR', 'fr'], expected: 'en' },
+  { visitor: 'a French browser', languages: ['fr-FR'], expected: 'fr' },
   { visitor: 'a Canadian French browser', languages: ['fr-CA'], expected: 'fr' },
+  { visitor: 'a German browser that also accepts French', languages: ['de-DE', 'fr-FR'], expected: 'fr' },
   { visitor: 'a German browser that also accepts English', languages: ['de-DE', 'en-US'], expected: 'en' },
-  { visitor: 'a browser without a supported language', languages: ['de-DE', 'es-ES'], expected: 'fr' },
+  { visitor: 'a browser without a supported language', languages: ['de-DE', 'es-ES'], expected: 'en' },
   { visitor: 'an English browser with French saved', languages: ['en-US'], saved: 'fr', expected: 'fr' },
   { visitor: 'a French browser with English saved', languages: ['fr-FR'], saved: 'en', expected: 'en' },
 ]) {
@@ -578,13 +676,7 @@ for (const { visitor, languages, saved, expected } of [
     test.use({ locale: languages[0] });
 
     test(`opens in ${expected === 'en' ? 'English' : 'French'}`, async ({ page }) => {
-      await page.addInitScript(
-        ({ languages, saved }) => {
-          Object.defineProperty(globalThis.Navigator.prototype, 'languages', { get: () => languages });
-          if (saved) globalThis.localStorage.setItem('i18nextLng', saved);
-        },
-        { languages, saved }
-      );
+      await setVisitorLanguages(page, languages, saved);
       const isEnglish = expected === 'en';
 
       await page.goto('/contact');
