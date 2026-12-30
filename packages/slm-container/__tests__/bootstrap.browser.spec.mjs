@@ -47,7 +47,9 @@ async function serveBuild(route) {
   if (!packages[name]) return route.abort();
   const packageRoot = resolve(root, packages[name]);
   const pkg = JSON.parse(await readFile(resolve(packageRoot, 'package.json'), 'utf8'));
-  const file = asset ? `dist/${asset}` : pkg.exports['.'].import;
+  // The CDN serves the single-file `cdn` build when a package has one.
+  const entry = pkg.exports['.'];
+  const file = asset ? `dist/${asset}` : (entry.cdn ?? entry.import);
   const path = resolve(packageRoot, file);
   if (!path.startsWith(`${packageRoot}${sep}`)) return route.abort();
   await route.fulfill({ path, contentType: path.endsWith('.css') ? 'text/css' : 'application/javascript' });
@@ -848,6 +850,36 @@ test('loads only the Skills and language parcels and keeps the catalog readable 
   await expect(page).toHaveURL('/skills');
   await expect(page.getByRole('main', { name: 'Technical skills' })).toBeFocused();
   await expect(page.getByRole('heading', { level: 1, name: 'Technical skills' })).toBeInViewport();
+});
+
+test('keeps the footer links in the readable accent color on hover', async ({ page }) => {
+  await page.goto('/experience');
+  const accent = await page.locator('#lufa-home').evaluate((element) => {
+    const probe = element.appendChild(document.createElement('span'));
+    probe.style.color = 'var(--portfolio-accent)';
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  });
+  for (const name of ['Code du site', 'Haut de page']) {
+    const link = page.getByRole('contentinfo').getByRole('link', { name });
+    await link.hover();
+    await expect.soft(link).toHaveCSS('color', accent);
+    await expect.soft(link).toHaveCSS('text-decoration-color', accent);
+    const contrast = await link.evaluate((element) => {
+      const luminance = (color) => {
+        const [red, green, blue] = color.match(/\d+/g).map((value) => {
+          const channel = value / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      };
+      const text = luminance(getComputedStyle(element).color);
+      const background = luminance(getComputedStyle(element.closest('#lufa-home')).backgroundColor);
+      return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
+    });
+    expect.soft(contrast, `Contrast of "${name}"`).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 test('offers a footer return link appropriate to each portfolio page', async ({ page }) => {
