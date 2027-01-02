@@ -1,5 +1,13 @@
 # @grasdouble/slm_parcel_skills
 
+## 1.0.2
+
+### Patch Changes
+
+- ccc1898: fix: offer the audience measurement privacy window.
+- Updated dependencies [ccc1898]
+  - @grasdouble/slm_shared@3.0.0
+
 ## 1.0.1
 
 ### Patch Changes
