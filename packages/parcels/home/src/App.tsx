@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Link } from '@grasdouble/lufa_design-system';
 import { usePageSeo } from '@grasdouble/slm_shared';
 import { PORTFOLIO_NAME } from '@grasdouble/slm_shared/portfolio';
 
@@ -24,6 +25,12 @@ function App() {
       <main id="hero" tabIndex={-1} aria-label={PORTFOLIO_NAME} className="portfolio-main" data-portfolio-home="">
         <HeroSection />
       </main>
+      <p className="portfolio-privacy">
+        {/* The measurement script opens its privacy window from this attribute. */}
+        <Link href="#" variant="underline" data-patoune-privacy="">
+          {t('footer.privacy')}
+        </Link>
+      </p>
     </div>
   );
 }

@@ -5,10 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { showStartupError } from '../bootstrap';
 
 vi.mock('single-spa', () => ({ registerApplication: vi.fn(), start: vi.fn(), addErrorHandler: vi.fn() }));
-vi.mock('@grasdouble/slm_shared', async (importOriginal) => ({
-  ...(await importOriginal<object>()),
-  initializeGoogleAnalytics: vi.fn(),
-}));
 vi.mock('../bootstrap', () => ({ showStartupError: vi.fn() }));
 vi.mock('../i18n', () => ({}));
 vi.mock('import-map-overrides', () => ({}));

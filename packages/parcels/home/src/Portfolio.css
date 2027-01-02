@@ -16,3 +16,20 @@
   color: var(--portfolio-text);
   pointer-events: none;
 }
+
+.portfolio-privacy {
+  position: absolute;
+  inset-block-end: var(--lufa-semantic-ui-spacing-compact);
+  inset-inline-end: var(--lufa-semantic-ui-spacing-default);
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+#lufa-home .portfolio-privacy a {
+  color: var(--portfolio-text);
+  text-underline-offset: 0.2em;
+}
+
+#lufa-home .portfolio-privacy a:hover {
+  color: var(--portfolio-accent);
+}
