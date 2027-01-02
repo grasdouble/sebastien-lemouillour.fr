@@ -1,5 +1,16 @@
 # @grasdouble/slm-container
 
+## 5.1.0
+
+### Minor Changes
+
+- ccc1898: feat: measure the audience with Patoune instead of Google Analytics, without a consent banner.
+
+### Patch Changes
+
+- Updated dependencies [ccc1898]
+  - @grasdouble/slm_shared@3.0.0
+
 ## 5.0.1
 
 ### Patch Changes

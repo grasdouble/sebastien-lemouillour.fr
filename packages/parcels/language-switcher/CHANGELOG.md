@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+### Patch Changes
+
+- Updated dependencies [ccc1898]
+  - @grasdouble/slm_shared@3.0.0
+
 ## 1.0.1
 
 ### Patch Changes

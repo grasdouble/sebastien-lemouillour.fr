@@ -1,5 +1,11 @@
 # @grasdouble/slm_shared
 
+## 3.0.0
+
+### Major Changes
+
+- ccc1898: feat!: remove Google Analytics helpers and the `trackPageView` option of `usePageSeo`; add the audience measurement link to the portfolio footer.
+
 ## 2.0.1
 
 ### Patch Changes
