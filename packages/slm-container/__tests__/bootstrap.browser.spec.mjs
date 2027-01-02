@@ -92,7 +92,7 @@ test('starts the production application without enabling devtools', async ({ pag
   const startupRequests = [];
   page.on('request', (request) => {
     // The measurement is a classic deferred script: only modules have to wait for the import map.
-    if (request.url().startsWith(measurement)) return;
+    if (new URL(request.url()).origin === measurement) return;
     if (request.url() === `${cdn}/importMap.json` || request.resourceType() === 'script') {
       startupRequests.push(request.url());
     }
