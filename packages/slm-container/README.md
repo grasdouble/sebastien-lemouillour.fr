@@ -34,9 +34,9 @@ pnpm app:mf:build
 pnpm app:mf:preview
 ```
 
-## Google Analytics
+## Audience measurement
 
-Set `VITE_GOOGLE_ANALYTICS_ID` in the container environment to enable Google Analytics. When configured, the container initializes `gtag.js` once and parcels using `@grasdouble/slm_shared`'s `usePageSeo` hook automatically emit page views.
+`index.html` loads [Patoune](https://patoune.grasdouble.fr), a self-hosted measurement that needs no consent banner, with the key `sebastien-lemouillour-fr`. It records one page view per path, following client-side navigation, and no clicks. Links marked `data-patoune-privacy` (the portfolio footer and the home page) open its privacy window.
 
 ## Microfrontend Integration
 

@@ -160,7 +160,8 @@
   },
   "footer": {
     "source": "Site source code",
-    "top": "Back to top"
+    "top": "Back to top",
+    "privacy": "Audience measurement"
   },
   "seo": {
     "title": "Sébastien Le Mouillour — Principal Software Engineer",

@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test';
 
 const root = resolve(import.meta.dirname, '../../..');
 const cdn = 'https://cdn.sebastien-lemouillour.fr';
+const measurement = 'https://patoune.grasdouble.fr';
 
 const localParcelNames = new Map([
   ['4100', 'language-switcher'],
@@ -72,11 +73,26 @@ async function readSeoTexts(language) {
 
 test.beforeEach(async ({ page }) => {
   await page.route(`${cdn}/**`, serveBuild);
+  // The real script would measure these test visits; its own project tests it.
+  await page.route(`${measurement}/**`, (route) => route.fulfill({ body: '', contentType: 'application/javascript' }));
+});
+
+test('measures the audience of every page and offers the privacy window', async ({ page }) => {
+  for (const path of ['/', '/experience', '/skills', '/projects', '/contact']) {
+    await page.goto(path);
+    await expect(page.locator('#lufa-container [data-patoune-privacy]'), path).toBeVisible();
+    await expect(page.locator(`script[src="${measurement}/patoune.js"]`)).toHaveAttribute(
+      'data-site',
+      'sebastien-lemouillour-fr'
+    );
+  }
 });
 
 test('starts the production application without enabling devtools', async ({ page }) => {
   const startupRequests = [];
   page.on('request', (request) => {
+    // The measurement is a classic deferred script: only modules have to wait for the import map.
+    if (request.url().startsWith(measurement)) return;
     if (request.url() === `${cdn}/importMap.json` || request.resourceType() === 'script') {
       startupRequests.push(request.url());
     }

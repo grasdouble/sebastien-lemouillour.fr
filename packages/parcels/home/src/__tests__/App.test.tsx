@@ -27,6 +27,15 @@ describe('App', () => {
     expect(screen.queryByRole('contentinfo')).toBeNull();
   });
 
+  it('offers the audience measurement window', async () => {
+    const { default: App } = await import('../App');
+    render(<App />);
+
+    const link = screen.getByRole('link', { name: 'footer.privacy' });
+
+    expect(link.hasAttribute('data-patoune-privacy')).toBe(true);
+  });
+
   it('calls usePageSeo with the correct metadata', async () => {
     const { default: App } = await import('../App');
     render(<App />);

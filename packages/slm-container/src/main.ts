@@ -1,7 +1,6 @@
 import type { LifeCycles, SingleSpaCustomEventDetail } from 'single-spa';
 import { addErrorHandler, registerApplication, start } from 'single-spa';
 
-import { initializeGoogleAnalytics } from '@grasdouble/slm_shared';
 import { isPortfolioPath } from '@grasdouble/slm_shared/portfolio-routes';
 
 import './i18n';
@@ -13,8 +12,6 @@ import { PARCELS } from './parcels';
 import { installPortfolioNavigation } from './portfolio/navigation';
 
 if (isPortfolioPath(window.location.pathname)) document.documentElement.dataset.portfolioStyle = 'portfolio';
-
-initializeGoogleAnalytics(import.meta.env.VITE_GOOGLE_ANALYTICS_ID);
 
 window.addEventListener('single-spa:before-app-change', (event) => {
   const { oldUrl, newUrl } = (event as CustomEvent<SingleSpaCustomEventDetail>).detail;

@@ -1,24 +1,15 @@
 import { renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import * as googleAnalytics from '../googleAnalytics';
-import { initializeGoogleAnalytics } from '../googleAnalytics';
 import { usePageSeo } from '../usePageSeo';
 
-const mockTrackPageView = vi.spyOn(googleAnalytics, 'trackGoogleAnalyticsPageView').mockImplementation(() => undefined);
-
 function resetGlobals() {
-  delete window.__slmGoogleAnalyticsMeasurementId;
-  delete window.gtag;
-  delete window.dataLayer;
-  document.getElementById('slm-google-analytics')?.remove();
   document.querySelectorAll('meta, link[rel="canonical"]').forEach((el) => el.remove());
 }
 
 describe('usePageSeo', () => {
   beforeEach(() => {
     resetGlobals();
-    mockTrackPageView.mockClear();
     document.title = '';
   });
   afterEach(resetGlobals);
@@ -111,47 +102,6 @@ describe('usePageSeo', () => {
       unmount();
       renderHook(() => usePageSeo({ title: 'Contact', description: 'Desc', url: 'https://example.com/contact' }));
       expect(canonicalUrls()).toEqual(['https://example.com/contact']);
-    });
-  });
-
-  describe('GA page view tracking', () => {
-    beforeEach(() => {
-      initializeGoogleAnalytics('G-TESTID1234');
-    });
-
-    it('tracks a page view on mount when trackPageView is true (default)', () => {
-      renderHook(() => usePageSeo({ title: 'Home', description: 'Desc', url: 'https://example.com/' }));
-      expect(mockTrackPageView).toHaveBeenCalledOnce();
-      expect(mockTrackPageView).toHaveBeenCalledWith({ title: 'Home', url: 'https://example.com/' });
-    });
-
-    it('does not track a page view when trackPageView is false', () => {
-      renderHook(() =>
-        usePageSeo({ title: 'Home', description: 'Desc', url: 'https://example.com/', trackPageView: false })
-      );
-      expect(mockTrackPageView).not.toHaveBeenCalled();
-    });
-
-    it('tracks a new page view when url changes', () => {
-      const { rerender } = renderHook(
-        ({ url }: { url: string }) => usePageSeo({ title: 'Page', description: 'Desc', url }),
-        { initialProps: { url: 'https://example.com/' } }
-      );
-      rerender({ url: 'https://example.com/about' });
-
-      expect(mockTrackPageView).toHaveBeenCalledTimes(2);
-      expect(mockTrackPageView).toHaveBeenLastCalledWith({ title: 'Page', url: 'https://example.com/about' });
-    });
-
-    it('does not re-track when only the title changes', () => {
-      const { rerender } = renderHook(
-        ({ title }: { title: string }) => usePageSeo({ title, description: 'Desc', url: 'https://example.com/' }),
-        { initialProps: { title: 'Home' } }
-      );
-      rerender({ title: 'Home — Updated' });
-
-      // Only the initial mount should have triggered tracking.
-      expect(mockTrackPageView).toHaveBeenCalledOnce();
     });
   });
 });
